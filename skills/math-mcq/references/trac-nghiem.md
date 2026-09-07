@@ -4,7 +4,7 @@ Tài liệu này chỉ nói về **cách viết câu hỏi**. Bốn mức độ 
 luật Trả lời ngắn, thang chấm và cấu trúc đề: xem `../../math-worksheet/references/dinh-dang-de.md`.
 Ngữ cảnh, tên nhân vật, số liệu thật: `../../math-knowledge/references/ngu-canh.md`.
 Các trường JSON (`options`, `statements`, `answer`, `solution`, `check`, `level`, `source`):
-`../../calcifer-core/references/schema.md`.
+`../../howls-core/references/schema.md`.
 
 ## 1. Ba định dạng và khi nào dùng
 

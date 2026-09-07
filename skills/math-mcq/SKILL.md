@@ -5,7 +5,7 @@ description: Soạn câu hỏi trắc nghiệm Toán tiếng Việt đúng chu�
 
 # math-mcq — soạn câu trắc nghiệm Toán
 
-Đọc `../calcifer-core/SKILL.md` (quy trình, schema, nguồn) và tra `../math-knowledge` (chương trình lớp, dạng toán, ngữ cảnh) trước. Skill này chỉ lo **chất lượng từng câu trắc nghiệm**; ghép câu thành đề/phiếu là việc của `../math-worksheet`.
+Đọc `../howls-core/SKILL.md` (quy trình, schema, nguồn) và tra `../math-knowledge` (chương trình lớp, dạng toán, ngữ cảnh) trước. Skill này chỉ lo **chất lượng từng câu trắc nghiệm**; ghép câu thành đề/phiếu là việc của `../math-worksheet`.
 
 ## Điều gì làm một câu trắc nghiệm Toán tốt
 

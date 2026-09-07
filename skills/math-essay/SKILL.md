@@ -5,7 +5,7 @@ description: Soạn bài tập tự luận Toán tiếng Việt (lớp 1–12 v�
 
 # math-essay — soạn bài tự luận Toán
 
-Đọc `../calcifer-core/SKILL.md` (quy trình, schema, nguồn, ngữ cảnh cụ thể) và tra `../math-knowledge` trước. Skill này lo **chất lượng từng bài tự luận và lời giải mẫu**; ghép thành phiếu/đề/giáo án là việc của `../math-worksheet` và `../math-lesson-plan`.
+Đọc `../howls-core/SKILL.md` (quy trình, schema, nguồn, ngữ cảnh cụ thể) và tra `../math-knowledge` trước. Skill này lo **chất lượng từng bài tự luận và lời giải mẫu**; ghép thành phiếu/đề/giáo án là việc của `../math-worksheet` và `../math-lesson-plan`.
 
 ## Bốn kiểu bài và cấp dùng
 

@@ -3,15 +3,16 @@
 """Đọc cấu hình signature của giáo viên (tên, thương hiệu lớp, liên hệ...).
 
 Thứ tự tìm file config:
-  1. $CALCIFER_CONFIG
-  2. calcifer.config.json trong thư mục hiện tại hoặc thư mục cha (đi lên tới /)
-  3. ~/.config/calcifer/config.json
+  1. $HOWLS_CONFIG
+  2. howls.config.json trong thư mục hiện tại hoặc thư mục cha (đi lên tới /)  ← scope project (mặc định)
+  3. ~/.config/howls/config.json                                            ← scope user (fallback)
 
 Dùng:
-  python config.py            # in config đang có hiệu lực (JSON)
-  python config.py --path     # in đường dẫn file config đang dùng
-  python config.py --init     # hỏi tương tác rồi ghi ~/.config/calcifer/config.json
-  python config.py --set teacher="GV Nguyễn Văn A" brand="LỚP TOÁN ..."
+  python config.py                   # in config đang có hiệu lực (JSON)
+  python config.py --path            # in đường dẫn file config đang dùng
+  python config.py --init            # hỏi tương tác rồi ghi ./howls.config.json (thư mục hiện tại)
+  python config.py --init --global   # ... ghi ~/.config/howls/config.json
+  python config.py --set teacher="GV Nguyễn Văn A" brand="LỚP TOÁN ..."   # ghi vào file đang dùng, chưa có thì ./howls.config.json
 """
 import json
 import os
@@ -20,7 +21,7 @@ from pathlib import Path
 
 DEFAULTS = {
     "teacher": "",            # VD: "GV Nguyễn Văn A"  (header phải mọi trang)
-    "brand": "",              # VD: "LỚP TOÁN THẦY CALCIFER" (góc trái khối tiêu đề)
+    "brand": "",              # VD: "LỚP TOÁN THẦY HOWL" (góc trái khối tiêu đề)
     "contact": "",            # VD: "Zalo 09xx xxx xxx" (tuỳ chọn, dòng dưới brand)
     "header_text": "",        # rỗng => dùng teacher
     "footer_text": "",        # rỗng => chỉ số trang
@@ -30,12 +31,13 @@ DEFAULTS = {
     "answers_default": "inline",   # inline | separate  (đề kiểm tra luôn separate)
 }
 
-USER_CONFIG = Path.home() / ".config" / "calcifer" / "config.json"
-LOCAL_NAME = "calcifer.config.json"
+USER_CONFIG = Path.home() / ".config" / "howls" / "config.json"
+LOCAL_NAME = "howls.config.json"
+LOCAL_CONFIG = Path.cwd() / LOCAL_NAME
 
 
 def find_config_path(start: Path | None = None) -> Path | None:
-    env = os.environ.get("CALCIFER_CONFIG")
+    env = os.environ.get("HOWLS_CONFIG")
     if env and Path(env).is_file():
         return Path(env)
     cur = (start or Path.cwd()).resolve()
@@ -64,7 +66,7 @@ def load_config(path: Path | None = None) -> dict:
     return cfg
 
 
-def save_config(values: dict, path: Path = USER_CONFIG) -> Path:
+def save_config(values: dict, path: Path = LOCAL_CONFIG) -> Path:
     path.parent.mkdir(parents=True, exist_ok=True)
     current = {}
     if path.is_file():
@@ -77,13 +79,13 @@ def save_config(values: dict, path: Path = USER_CONFIG) -> Path:
     return path
 
 
-def interactive_init(path: Path = USER_CONFIG) -> Path:
+def interactive_init(path: Path = LOCAL_CONFIG) -> Path:
     print("Cấu hình signature cho tài liệu (Enter để bỏ trống / giữ giá trị cũ).")
     old = load_config(path if path.is_file() else None)
     vals = {}
     prompts = [
         ("teacher", "Tên giáo viên in trên header (VD: GV Nguyễn Văn A)"),
-        ("brand", "Tên lớp / thương hiệu (VD: LỚP TOÁN THẦY CALCIFER)"),
+        ("brand", "Tên lớp / thương hiệu (VD: LỚP TOÁN THẦY HOWL)"),
         ("contact", "Liên hệ (SĐT/Zalo, có thể bỏ trống)"),
         ("footer_text", "Dòng footer thêm (bỏ trống = chỉ số trang)"),
     ]
@@ -98,16 +100,16 @@ def interactive_init(path: Path = USER_CONFIG) -> Path:
 
 def main(argv):
     if "--init" in argv:
-        interactive_init()
+        interactive_init(USER_CONFIG if "--global" in argv else LOCAL_CONFIG)
         return 0
     if "--path" in argv:
         p = find_config_path()
         print(p or "")
         return 0 if p else 1
     if "--set" in argv:
-        pairs = [a for a in argv[argv.index("--set") + 1:] if "=" in a]
+        pairs = [a for a in argv[argv.index("--set") + 1:] if "=" in a and not a.startswith("--")]
         vals = dict(a.split("=", 1) for a in pairs)
-        target = find_config_path() or USER_CONFIG
+        target = find_config_path() or (USER_CONFIG if "--global" in argv else LOCAL_CONFIG)
         print(f"Đã ghi {save_config(vals, Path(target))}")
         return 0
     cfg = load_config()

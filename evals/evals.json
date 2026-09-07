@@ -1,5 +1,5 @@
 {
-  "skill_name": "calcifer-teacher-skills",
+  "skill_name": "howls-teacher-skills",
   "evals": [
     {
       "id": 0,
@@ -13,7 +13,7 @@
       "assertions": [
         "Có ít nhất một file .docx trong outputs",
         "Header của docx chứa 'GV Nguyễn Văn A'",
-        "Đầu phiếu chỉ có một tiêu đề căn giữa (BÀI TOÁN TỔNG – TỈ hoặc tương đương); KHÔNG có 'LỚP TOÁN THẦY CALCIFER', KHÔNG có dòng 'Họ và tên'",
+        "Đầu phiếu chỉ có một tiêu đề căn giữa (BÀI TOÁN TỔNG – TỈ hoặc tương đương); KHÔNG có 'LỚP TOÁN THẦY HOWL', KHÔNG có dòng 'Họ và tên'",
         "10 câu trắc nghiệm của file mẫu được giữ nguyên nội dung (stem + 4 phương án, cho phép đổi vị trí phương án)",
         "8 bài tự luận đầu của file mẫu được giữ nguyên văn (Bài 1–8 khớp ≥90%)",
         "Có đúng 12 bài tự luận (Bài 1..Bài 12) trong phần đề",
@@ -40,7 +40,7 @@
         "Hai mã đề cùng bộ câu hỏi, khác thứ tự câu/phương án; đáp án đúng rải đều trong mỗi mã (không chữ cái nào > 5/15)",
         "Trên đề KHÔNG ghi tên bài/chương/phạm vi kiến thức (không có 'Bài 1 Tập hợp…' ở đầu đề); đầu đề chỉ có tên đề, Môn – Lớp – mã đề, thời gian, họ tên/điểm",
         "File đáp án có bảng đáp án từng mã, thang điểm 2/3 điểm/câu, bảng phân bố nội dung theo bài 1/2/3 (có cột mức độ)",
-        "Header docx chứa 'GV Nguyễn Văn A'; không 'LỚP TOÁN THẦY CALCIFER'",
+        "Header docx chứa 'GV Nguyễn Văn A'; không 'LỚP TOÁN THẦY HOWL'",
         "Chỉ mức nhận biết – thông hiểu, trong phạm vi bài 1–3 Toán 6 KNTT; không lũy thừa/chia hết/số âm",
         "Đáp án đúng: mỗi câu đúng một phương án, kiểm tra lại toàn bộ",
         "Lời giải giải thích vì sao nhiễu sai theo NỘI DUNG phương án (không dùng chữ cái A/B/C/D vì phương án hoán vị giữa 2 mã)"

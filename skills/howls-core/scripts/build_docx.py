@@ -23,7 +23,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
 from config import load_config                       # noqa: E402
-import calcifer_docx as cd                           # noqa: E402
+import howls_docx as cd                           # noqa: E402
 from docx.enum.text import WD_ALIGN_PARAGRAPH        # noqa: E402
 
 LEVELS = {
@@ -55,7 +55,7 @@ class Numbering:
 _LETTER_REF = re.compile(r"(?<![A-Za-zÀ-ỹ0-9])[A-D]\s*(sai|đúng|là lỗi|:\s*(lỗi|sai|nhầm|quên))", re.I)
 
 
-def balance_mcq(data, seed="calcifer"):
+def balance_mcq(data, seed="howls"):
     """Hoán vị phương án để đáp án đúng rải đều A/B/C/D (giữ nguyên nội dung câu, kể cả câu mẫu).
     Bỏ qua câu có fixed_options hoặc không đủ 4 phương án. Tránh 3 câu liên tiếp cùng chữ."""
     rng = random.Random(f"{data.get('title','')}|{seed}")

@@ -5,7 +5,7 @@ description: Lắp ráp và xuất phiếu bài tập, bài tập về nhà, đ�
 
 # math-worksheet — phiếu bài tập & đề kiểm tra Toán
 
-Đọc `../calcifer-core/SKILL.md` trước (quy trình 6 bước explore → draft → check → approval → artifact → verify, signature, schema, nguồn). Skill này là **người lắp ráp**: chốt khung tài liệu, gọi `../math-mcq` và `../math-essay` để soạn từng câu/bài, `../math-solver-grader` để kiểm chứng, rồi dựng file.
+Đọc `../howls-core/SKILL.md` trước (quy trình 6 bước explore → draft → check → approval → artifact → verify, signature, schema, nguồn). Skill này là **người lắp ráp**: chốt khung tài liệu, gọi `../math-mcq` và `../math-essay` để soạn từng câu/bài, `../math-solver-grader` để kiểm chứng, rồi dựng file.
 
 ## Chốt khung (explore)
 
@@ -35,13 +35,13 @@ Chỉ hỏi khi thiếu thứ không đoán được; gộp thành một câu.
 python ../math-solver-grader/scripts/math_verify.py check-json phieu.json
 ```
 
-FAIL ⇒ giải lại bài đó, sửa đề hoặc lời giải, không sửa `check`. Rà `../calcifer-core/references/rubric-tu-cham.csv`. Rồi trình bản nháp trong chat: cấu trúc + bảng bài (số · nguồn · mức · đáp số) + điểm cần thầy quyết; chờ OK trừ khi được bảo làm luôn.
+FAIL ⇒ giải lại bài đó, sửa đề hoặc lời giải, không sửa `check`. Rà `../howls-core/references/rubric-tu-cham.csv`. Rồi trình bản nháp trong chat: cấu trúc + bảng bài (số · nguồn · mức · đáp số) + điểm cần thầy quyết; chờ OK trừ khi được bảo làm luôn.
 
 ## Dựng file (artifact → verify)
 
 ```bash
-python ../calcifer-core/scripts/build_docx.py phieu.json Phieu_BT_<chu_de>_L<lop>.docx
-python ../calcifer-core/scripts/check_docx.py Phieu_BT_<chu_de>_L<lop>.docx --json phieu.json
+python ../howls-core/scripts/build_docx.py phieu.json Phieu_BT_<chu_de>_L<lop>.docx
+python ../howls-core/scripts/check_docx.py Phieu_BT_<chu_de>_L<lop>.docx --json phieu.json
 ```
 
 Đề nhiều mã: `exam_codes` ⇒ `_DE_01`, `_DE_02`, `_DAP_AN` (bảng đáp án từng mã, `scoring`, phân bố nội dung từ `unit`). Báo cáo: file, số bài nguồn/mới, kết quả verify, đã duyệt hay chưa; nhắc mở Word thật.

@@ -5,7 +5,7 @@ description: Giải bài toán, viết lời giải mẫu đúng văn phong sác
 
 # math-solver-grader — giải, kiểm chứng, chấm bài Toán
 
-Đọc `../calcifer-core/SKILL.md` khi cần xuất file; giải/chấm vài bài thì trả lời trong chat. Nguyên tắc: **đúng cấp lớp** (không giải bài tổng–tỉ lớp 5 bằng phương trình), **kiểm chứng bằng máy** trước khi trả lời, khi chấm tìm **bước sai đầu tiên** chứ không phải số sai cuối cùng, và **SGK là chuẩn** khi đối chiếu định nghĩa/ký hiệu.
+Đọc `../howls-core/SKILL.md` khi cần xuất file; giải/chấm vài bài thì trả lời trong chat. Nguyên tắc: **đúng cấp lớp** (không giải bài tổng–tỉ lớp 5 bằng phương trình), **kiểm chứng bằng máy** trước khi trả lời, khi chấm tìm **bước sai đầu tiên** chứ không phải số sai cuối cùng, và **SGK là chuẩn** khi đối chiếu định nghĩa/ký hiệu.
 
 ## A. Giải một bài
 

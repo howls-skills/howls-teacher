@@ -1,9 +1,9 @@
 ---
-name: calcifer-core
+name: howls-core
 description: Lõi dùng chung của bộ skill soạn tài liệu dạy học tiếng Việt (mọi môn, mọi cấp) — quy trình explore → draft → check → approval → artifact → verify, cấu hình signature giáo viên, quy cách .docx in ấn, schema JSON, script dựng/kiểm tra tài liệu, nguyên tắc dùng nguồn (tin SGK, kiểm tra tài liệu tham khảo), bám đề mẫu, ngữ cảnh cụ thể, rubric tự chấm. Dùng skill này bất cứ khi nào cần tạo tài liệu dạy học dạng .docx (phiếu bài tập, đề kiểm tra, giáo án, đề cương, bài tập về nhà) cho lớp học thêm hoặc trường học Việt Nam, khi người dùng nhắc "soạn", "ra đề", "làm phiếu", "in cho học sinh", "giữ nguyên đề mẫu", "theo SGK", "ký tên trên tài liệu", hoặc khi một skill môn học (math-*) yêu cầu đọc lõi này. Không dùng để soạn tài liệu tiếng Anh theo chuẩn nước ngoài.
 ---
 
-# calcifer-core — lõi soạn tài liệu dạy học
+# howls-core — lõi soạn tài liệu dạy học
 
 Skill này không biết gì về môn học. Nó lo phần mọi tài liệu đều cần: **quy trình** (có bước duyệt), **nguồn** (tin gì, kiểm gì), **ai ký** (signature), **trông thế nào** (quy cách .docx), **nội dung nằm ở đâu** (schema JSON), **có đúng không** (verify + rubric). Skill môn (ví dụ `../math-worksheet`) thêm kiến thức, cách giải và văn phong của môn đó.
 
@@ -11,10 +11,10 @@ Skill này không biết gì về môn học. Nó lo phần mọi tài liệu đ
 
 ```bash
 python scripts/config.py          # in config hiệu lực; exit 1 nếu chưa có tên giáo viên
-python scripts/config.py --init   # hỏi tương tác rồi ghi ~/.config/calcifer/config.json
+python scripts/config.py --init   # hỏi tương tác rồi ghi ./howls.config.json (scope project); thêm --global để ghi ~/.config/howls/config.json
 ```
 
-Thứ tự tìm: `$CALCIFER_CONFIG` → `calcifer.config.json` ở thư mục hiện tại hoặc cha → `~/.config/calcifer/config.json`. Trường: `teacher` (header mọi trang), `brand`, `contact`, `header_text`, `footer_text`, `font`, `font_size`, `margin_cm`, `answers_default`. Chưa có ⇒ hỏi người dùng **một lần** rồi ghi bằng `--init` hoặc `--set teacher="…"`. Không hardcode tên vào JSON hay script.
+Thứ tự tìm: `$HOWLS_CONFIG` → `howls.config.json` ở thư mục hiện tại hoặc cha (scope project, mặc định) → `~/.config/howls/config.json` (scope user). Trường: `teacher` (header mọi trang), `brand`, `contact`, `header_text`, `footer_text`, `font`, `font_size`, `margin_cm`, `answers_default`. Chưa có ⇒ hỏi người dùng **một lần** rồi ghi bằng `--init` hoặc `--set teacher="…"`. Không hardcode tên vào JSON hay script.
 
 Mặc định chỉ in `teacher` ở header; `brand` chỉ xuất hiện khi JSON đặt `show_brand: true` (thầy không muốn tên lớp trên phiếu thường).
 
@@ -54,18 +54,18 @@ explore → draft → check answers → approval → artifact → verify
 | `scripts/build_docx.py in.json out.docx` | JSON → .docx. Tự cân bằng đáp án A/B/C/D; `exam` có `exam_codes` ⇒ mỗi mã một file + `_DAP_AN.docx` gộp |
 | `scripts/check_docx.py out.docx --json in.json` | Không highlight/nền màu, header đúng, số trang, số bài khớp, có đáp án |
 | `scripts/extract_text.py file` | Trích text đề mẫu / SGK docx, pdf, txt (ảnh: dùng Read) |
-| `scripts/calcifer_docx.py` | Thư viện python-docx khi cần bố cục đặc biệt — import và dùng `base_doc(cfg)` để giữ signature và quy cách |
+| `scripts/howls_docx.py` | Thư viện python-docx khi cần bố cục đặc biệt — import và dùng `base_doc(cfg)` để giữ signature và quy cách |
 
 Phụ thuộc: `python-docx`, `sympy`, `pypdf`; cài bằng `install.sh` ở gốc repo.
 
 ## 4. Bộ skill và cách mở rộng
 
 ```
-calcifer-core        lõi (file này)
+howls-core        lõi (file này)
 math-knowledge       kiến thức Toán: chương trình + dạng toán + cách trình bày lời giải, chia theo cấp và mạch
 math-mcq             kỹ thuật soạn câu trắc nghiệm      math-essay        kỹ thuật soạn bài tự luận
 math-worksheet       lắp ráp phiếu / đề kiểm tra        math-lesson-plan  giáo án chuyên đề + phân hóa
 math-solver-grader   giải, kiểm chứng (math_verify.py), chấm, chẩn đoán lỗi
 ```
 
-Môn khác: tạo `skills/<mon>-knowledge/` (chương trình, cách trình bày) và `skills/<mon>-<viec>/SKILL.md` mở đầu bằng "Đọc `../calcifer-core/SKILL.md`"; nếu cần kiểm chứng máy thì thêm `scripts/<mon>_verify.py` với subcommand `check-json` cùng giao diện (PASS/FAIL theo nhãn bài, exit 1 khi FAIL). Schema JSON và build_docx dùng chung.
+Môn khác: tạo `skills/<mon>-knowledge/` (chương trình, cách trình bày) và `skills/<mon>-<viec>/SKILL.md` mở đầu bằng "Đọc `../howls-core/SKILL.md`"; nếu cần kiểm chứng máy thì thêm `scripts/<mon>_verify.py` với subcommand `check-json` cùng giao diện (PASS/FAIL theo nhãn bài, exit 1 khi FAIL). Schema JSON và build_docx dùng chung.

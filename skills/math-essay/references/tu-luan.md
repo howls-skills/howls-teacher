@@ -4,7 +4,7 @@ Tài liệu này chỉ nói về **cách nghĩ ra và viết một bài tự lu�
 thang chấm, cấu trúc phiếu/đề: `../../math-worksheet/references/dinh-dang-de.md`.
 Nhân vật, địa điểm, giá cả, vận tốc thật: `../../math-knowledge/references/ngu-canh.md`.
 Trường JSON (`parts`, `points`, `hint`, `answer`, `solution`, `check`, `level`, `source`):
-`../../calcifer-core/references/schema.md`.
+`../../howls-core/references/schema.md`.
 
 ## 1. Bốn kiểu bài tự luận
 

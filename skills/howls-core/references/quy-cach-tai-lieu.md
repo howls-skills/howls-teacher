@@ -7,7 +7,7 @@ Mọi tài liệu phát cho học sinh đều đi qua máy in đen trắng của
 - Khổ A4, lề Narrow 1,27 cm (config `margin_cm`), font Times New Roman 12 pt (config `font`, `font_size`), giãn dòng 1,25.
 - **Không highlight, không màu nền** ô/đoạn — in đen trắng thành mảng xám bẩn. Nhấn mạnh bằng **đậm**, *nghiêng*, màu chữ xanh navy cho tiêu đề, viền bảng mảnh.
 - Header căn phải: signature giáo viên (config `header_text`, mặc định = `teacher`). Footer căn phải: số trang; thêm `footer_text` nếu muốn dòng liên hệ.
-- Tất cả do `scripts/calcifer_docx.py::base_doc(cfg)` lo — không tự tạo `Document()` trần.
+- Tất cả do `scripts/howls_docx.py::base_doc(cfg)` lo — không tự tạo `Document()` trần.
 
 ## Khối tiêu đề
 
