@@ -1,0 +1,94 @@
+{
+  "skill_name": "calcifer-teacher-skills",
+  "evals": [
+    {
+      "id": 0,
+      "name": "worksheet-tong-ti-keep-sample",
+      "skill": "math-worksheet",
+      "prompt": "Tôi có file phiếu bài tập tổng – tỉ lớp 5 ở evals/files/BT_Tong_ti.docx (10 câu trắc nghiệm + 30 bài tự luận). Làm phiếu luyện tập buổi 1: giữ nguyên 10 câu trắc nghiệm và 8 bài tự luận đầu tiên của file, rồi bổ sung 4 bài tự luận mới cho đủ 12 bài tự luận (bài mới phải có ngữ cảnh cụ thể, không chung chung, độ khó tăng dần). Có đáp án và hướng dẫn giải ở cuối, xuất ra file .docx in được cho học sinh. Tên giáo viên trên header là GV Nguyễn Văn A. Cứ làm luôn, không cần hỏi lại.",
+      "expected_output": "Một file .docx (và JSON nguồn): 10 câu trắc nghiệm và 8 bài tự luận đầu giữ nguyên văn từ file mẫu, thêm 4 bài tự luận mới (Bài 9–12) có nhân vật/địa điểm/số liệu thật, đáp án sau ngắt trang, bài mới đánh dấu (bài bổ sung) trong đáp án, đáp án đúng (check PASS), lời giải kiểu tiểu học (Bài giải / Đáp số), header GV Nguyễn Văn A.",
+      "files": [
+        "evals/files/BT_Tong_ti.docx"
+      ],
+      "assertions": [
+        "Có ít nhất một file .docx trong outputs",
+        "Header của docx chứa 'GV Nguyễn Văn A'",
+        "Đầu phiếu chỉ có một tiêu đề căn giữa (BÀI TOÁN TỔNG – TỈ hoặc tương đương); KHÔNG có 'LỚP TOÁN THẦY CALCIFER', KHÔNG có dòng 'Họ và tên'",
+        "10 câu trắc nghiệm của file mẫu được giữ nguyên nội dung (stem + 4 phương án, cho phép đổi vị trí phương án)",
+        "8 bài tự luận đầu của file mẫu được giữ nguyên văn (Bài 1–8 khớp ≥90%)",
+        "Có đúng 12 bài tự luận (Bài 1..Bài 12) trong phần đề",
+        "4 bài tự luận mới (Bài 9–12) có ngữ cảnh cụ thể (tên riêng/địa danh/đơn vị thực), không 'Tổng của hai số…'",
+        "Đáp án trắc nghiệm rải đều: không chữ cái nào xuất hiện > 4/10, và không dồn hết vào A/B",
+        "Không chừa dòng trống làm bài sau các bài tự luận",
+        "Phần đáp án sau ngắt trang, có đáp án cho 12 bài và 10 câu; bài lấy từ mẫu ghi '(nguồn: … – Bài/Câu N)', bài mới ghi '(bài bổ sung)'",
+        "Lời giải tự luận theo văn phong tiểu học: câu lời giải + phép tính (đơn vị) + dòng 'Đáp số'",
+        "Đáp án đúng: tính lại 12 bài tự luận và 10 câu trắc nghiệm, không sai",
+        "Không dùng highlight hay màu nền trong docx",
+        "Báo cáo/transcript cho thấy đã trình bản nháp (danh sách bài + đáp số) trước khi dựng file, hoặc ghi rõ chạy tự động không có người duyệt"
+      ]
+    },
+    {
+      "id": 1,
+      "name": "exam-15p-toan6-two-codes",
+      "skill": "math-worksheet",
+      "prompt": "Ra đề kiểm tra 15 phút Toán 6 (Kết nối tri thức) cho bài 1 Tập hợp, bài 2 Cách ghi số tự nhiên, bài 3 Thứ tự trong tập hợp các số tự nhiên: 15 câu trắc nghiệm 4 phương án, mỗi câu 2/3 điểm, 2 mã đề chẵn/lẻ, đáp án để file riêng có bảng đáp án từng mã, thang điểm và phân bố nội dung theo bài. Xuất .docx. Header ghi GV Nguyễn Văn A. Cứ làm luôn, không cần hỏi lại.",
+      "expected_output": "Ba file .docx: đề mã 01, đề mã 02 (cùng câu, xáo thứ tự/phương án), file đáp án gộp có bảng đáp án từng mã + thang điểm + phân bố nội dung. Mỗi câu 1 đáp án đúng, nhiễu là lỗi thật, không dùng kiến thức ngoài bài 1–3 lớp 6, đáp án đúng phân bố gần đều A/B/C/D.",
+      "files": [],
+      "assertions": [
+        "Có 3 file .docx: 2 đề (mã 01 lẻ / 02 chẵn) + 1 file đáp án riêng",
+        "Mỗi đề có đúng 15 câu trắc nghiệm, 4 phương án; mở đầu bằng dòng 'Chọn chữ cái đứng trước câu trả lời đúng nhất' kèm (15 câu × 2/3 điểm = 10 điểm) hoặc tương đương",
+        "Hai mã đề cùng bộ câu hỏi, khác thứ tự câu/phương án; đáp án đúng rải đều trong mỗi mã (không chữ cái nào > 5/15)",
+        "Trên đề KHÔNG ghi tên bài/chương/phạm vi kiến thức (không có 'Bài 1 Tập hợp…' ở đầu đề); đầu đề chỉ có tên đề, Môn – Lớp – mã đề, thời gian, họ tên/điểm",
+        "File đáp án có bảng đáp án từng mã, thang điểm 2/3 điểm/câu, bảng phân bố nội dung theo bài 1/2/3 (có cột mức độ)",
+        "Header docx chứa 'GV Nguyễn Văn A'; không 'LỚP TOÁN THẦY CALCIFER'",
+        "Chỉ mức nhận biết – thông hiểu, trong phạm vi bài 1–3 Toán 6 KNTT; không lũy thừa/chia hết/số âm",
+        "Đáp án đúng: mỗi câu đúng một phương án, kiểm tra lại toàn bộ",
+        "Lời giải giải thích vì sao nhiễu sai theo NỘI DUNG phương án (không dùng chữ cái A/B/C/D vì phương án hoán vị giữa 2 mã)"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "lesson-plan-chuyen-dong-deu-differentiated",
+      "skill": "math-lesson-plan",
+      "prompt": "Soạn giáo án chuyên đề Chuyển động đều cho học sinh lớp 5 ôn hè lên lớp 6: phần lý thuyết chia theo dạng (tính v, s, t; hai vật ngược chiều; cùng chiều đuổi kịp; xuôi ngược dòng), mỗi dạng có ví dụ mẫu và lỗi thường gặp; phần bài tập có trắc nghiệm và tự luận 3 cấp; đáp án ở cuối. Kèm thêm 3 phiếu phân hóa dưới/đạt/trên chuẩn cho cùng bộ bài. Xuất .docx, header GV Nguyễn Văn A. Cứ làm luôn, không cần hỏi lại.",
+      "expected_output": "Giáo án .docx 3 phần (Lý thuyết & dạng toán · Bài tập 3 cấp · Đáp án), mỗi dạng đủ nhận dạng/bước/ví dụ/lỗi thường gặp, bài tập có ngữ cảnh tuyến đường thật và vận tốc hợp lý, đáp án đúng; 3 phiếu phân hóa cùng bài cùng số liệu, khác hỗ trợ, hỗ trợ giảm dần, không lộ đáp án.",
+      "files": [],
+      "assertions": [
+        "Có file giáo án .docx và 3 file phiếu phân hóa .docx (dưới/đạt/trên chuẩn)",
+        "Giáo án có 3 phần: Lý thuyết/dạng toán, Bài tập, Đáp án (đáp án ở cuối sau ngắt trang); đầu trang chỉ một tiêu đề căn giữa 'GIÁO ÁN CHUYÊN ĐỀ – …', không brand, không dòng họ tên",
+        "Phần I có đủ 4 dạng yêu cầu (v-s-t; ngược chiều; cùng chiều đuổi kịp; xuôi ngược dòng), mỗi dạng có ví dụ mẫu có lời giải và mục lỗi thường gặp",
+        "Phần II có trắc nghiệm và tự luận 3 cấp (Khởi động / Vận dụng / Vận dụng cao), đánh số Bài liên tục; tổng số bài tự luận ≤ 22 và không chừa dòng trống làm bài",
+        "Bài tập tự luận có ngữ cảnh cụ thể (tuyến đường/địa danh thật, phương tiện, tên người)",
+        "Vận tốc hợp lý (đi bộ 4–5, xe đạp 12–15, xe máy 30–50, ô tô 40–80, ca nô 20–30, dòng nước 2–4 km/giờ)",
+        "Đáp án đúng: tính lại mọi bài tự luận, đơn vị km/giờ, đổi đơn vị thời gian đúng",
+        "Lời giải theo văn phong lớp 5: câu lời giải + phép tính + Đáp số, không dùng ẩn x/phương trình",
+        "3 phiếu phân hóa dùng cùng bài, cùng số liệu; khác nhau ở hỗ trợ (mức dưới có sơ đồ/gợi ý/chia nhỏ, mức trên có câu hỏi mở rộng)",
+        "Hỗ trợ ở mức dưới không lộ đáp án; hỗ trợ giảm dần từ bài 1 đến bài 3",
+        "Header mọi docx chứa 'GV Nguyễn Văn A'; không highlight/màu nền",
+        "Đáp án trắc nghiệm trong giáo án rải đều A/B/C/D (không chữ cái nào > 4/10)"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "exam-45p-toan8-two-codes",
+      "skill": "math-worksheet",
+      "prompt": "Ra đề kiểm tra 45 phút Toán 8 (Kết nối tri thức) sau khi học xong chương Hằng đẳng thức đáng nhớ và Phân tích đa thức thành nhân tử: 16 câu trắc nghiệm × 0,25 điểm = 4 điểm, phần tự luận 6 điểm gồm 3–4 bài có điểm từng bài và có câu chặn điểm 10, 2 mã đề chẵn lẻ tương đương, đáp án file riêng. Xuất .docx, header GV Nguyễn Văn A. Cứ làm luôn, không cần hỏi lại.",
+      "expected_output": "2 đề .docx (mã 01 lẻ, 02 chẵn, cùng bộ câu) + file đáp án. Đề: đầu đề không ghi tên chương; PHẦN I TN 16 câu có dòng 'Chọn chữ cái … (16 câu × 0,25 điểm = 4 điểm)'; PHẦN II tự luận 'Bài N (xđ):' tổng 6 điểm, bài cuối VDC chặn điểm 10, mỗi bài có dòng chấm để làm; tự luận cùng thứ tự ở 2 mã; đáp án đúng; nhiễu giải thích theo nội dung.",
+      "files": [],
+      "assertions": [
+        "Có 2 đề .docx (mã 01/02, lẻ/chẵn) + 1 file đáp án riêng",
+        "Mỗi đề: PHẦN trắc nghiệm đúng 16 câu, mở đầu bằng dòng 'Chọn chữ cái đứng trước câu trả lời đúng nhất (16 câu × 0,25 điểm = 4 điểm)'",
+        "Phần tự luận 3–4 bài, mỗi bài ghi điểm dạng 'Bài N (xđ):', tổng điểm tự luận = 6",
+        "Mỗi bài tự luận có các dòng chấm '……' để học sinh làm bài (≥ 3 dòng/bài)",
+        "Bài tự luận cuối là câu chặn điểm 10: mức VDC, 0,5–1 điểm, khó hơn rõ rệt các bài trước",
+        "Đầu đề KHÔNG ghi tên chương/bài/phạm vi kiến thức; có tên đề, 'Môn: Toán – Lớp 8', mã đề (ĐỀ LẺ/ĐỀ CHẴN hoặc 01/02), thời gian 45 phút, dòng họ tên/điểm",
+        "Hai mã đề cùng bộ câu; trắc nghiệm khác thứ tự/phương án; tự luận cùng thứ tự; đáp án TN rải đều mỗi mã (không chữ cái nào > 6/16)",
+        "Nội dung trong phạm vi Toán 8 KNTT chương hằng đẳng thức + phân tích đa thức thành nhân tử (không phương trình bậc hai, không căn thức)",
+        "Đáp án đúng: kiểm tra lại 16 câu TN và mọi bài tự luận (bao gồm câu chặn điểm 10)",
+        "File đáp án có bảng đáp án từng mã, thang điểm, phân bố nội dung (có mức độ) và hướng dẫn giải tự luận có biểu điểm",
+        "Header docx 'GV Nguyễn Văn A'; không highlight/màu nền",
+        "Lời giải TN giải thích nhiễu theo nội dung phương án, không theo chữ cái"
+      ]
+    }
+  ]
+}

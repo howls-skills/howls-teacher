@@ -1,0 +1,370 @@
+# -*- coding: utf-8 -*-
+"""Thư viện python-docx dùng chung cho mọi tài liệu dạy học của bộ skill.
+
+Ràng buộc in ấn: A4, lề Narrow, Times New Roman, KHÔNG highlight / KHÔNG màu nền
+(in đen trắng vẫn rõ) — chỉ tô màu qua màu chữ và viền bảng.
+
+API chính (giữ tương thích với Tin_hoc/_lib/common_docx.py):
+  base_doc(cfg)              -> Document đã set trang, header signature, footer số trang
+  para / run / bullet / heading / boxed / table / page_break / mcq
+  title_block(doc, cfg, left, right)   -> khối tiêu đề 2 cột (brand | tên đề)
+  problem(doc, label, text, parts, space, hint)
+  solution_lines(doc, lines)           -> dòng "Đáp số:" tự căn phải
+Text hỗ trợ **đậm** và *nghiêng* (markup nhẹ), xử lý trong rich().
+"""
+import re
+from docx import Document
+from docx.shared import Pt, RGBColor, Inches, Cm
+from docx.enum.text import WD_ALIGN_PARAGRAPH, WD_BREAK
+from docx.enum.table import WD_TABLE_ALIGNMENT
+from docx.oxml.ns import qn
+from docx.oxml import OxmlElement
+
+INK   = RGBColor(0x22, 0x2B, 0x35)
+NAVY  = RGBColor(0x1F, 0x3A, 0x5F)
+BLUE  = RGBColor(0x2E, 0x6F, 0xB0)
+GREY  = RGBColor(0x55, 0x5F, 0x6B)
+GREY2 = RGBColor(0x70, 0x70, 0x70)
+GREEN = RGBColor(0x2E, 0x7D, 0x46)
+RED   = RGBColor(0xC0, 0x39, 0x2B)
+LINE  = "BFC7D1"
+
+_STATE = {"font": "Times New Roman", "size": 12}
+
+
+def FONT():
+    return _STATE["font"]
+
+
+def BODY():
+    return _STATE["size"]
+
+
+# ---------- run / paragraph ----------
+
+def style_run(r, size=None, bold=False, italic=False, color=INK, font=None):
+    font = font or FONT()
+    r.font.name = font
+    r.font.size = Pt(size or BODY())
+    r.font.bold = bold
+    r.font.italic = italic
+    r.font.color.rgb = color
+    rpr = r._element.get_or_add_rPr()
+    rfonts = rpr.find(qn('w:rFonts'))
+    if rfonts is None:
+        rfonts = OxmlElement('w:rFonts')
+        rpr.append(rfonts)
+    for k in ('w:ascii', 'w:hAnsi', 'w:cs', 'w:eastAsia'):
+        rfonts.set(qn(k), font)
+    return r
+
+
+def run(p, text, size=None, bold=False, italic=False, color=INK, font=None):
+    return style_run(p.add_run(text), size, bold, italic, color, font)
+
+
+_MARK = re.compile(r"(\*\*[^*]+\*\*|\*[^*]+\*)")
+
+
+_ESC = "\u0000"
+
+
+def rich(p, text, size=None, bold=False, italic=False, color=INK):
+    r"""Thêm text có markup **đậm** / *nghiêng* vào paragraph p. Viết `\*` để in dấu * thật (ℕ\*, x\*y);
+    *nghiêng* chỉ được nhận khi dấu * không dính chữ/số ở phía ngoài (3*4*5 giữ nguyên)."""
+    text = text.replace("\\*", _ESC)
+    last = 0
+    for m in _MARK.finditer(text):
+        tok = m.group(0)
+        inner = tok[2:-2] if tok.startswith("**") else tok[1:-1]
+        if not tok.startswith("**"):
+            before = text[m.start() - 1] if m.start() > 0 else " "
+            after = text[m.end()] if m.end() < len(text) else " "
+            if before.isalnum() or after.isalnum() or inner.startswith(" ") or inner.endswith(" "):
+                continue
+        if m.start() > last:
+            run(p, text[last:m.start()].replace(_ESC, "*"), size, bold, italic, color)
+        if tok.startswith("**"):
+            run(p, inner.replace(_ESC, "*"), size, True, italic, color)
+        else:
+            run(p, inner.replace(_ESC, "*"), size, bold, True, color)
+        last = m.end()
+    if last < len(text):
+        run(p, text[last:].replace(_ESC, "*"), size, bold, italic, color)
+    return p
+
+
+def para(doc, text="", size=None, bold=False, italic=False, color=INK,
+         align=None, space_after=6, space_before=0, indent=None, keep_next=False):
+    p = doc.add_paragraph()
+    if align is not None:
+        p.alignment = align
+    pf = p.paragraph_format
+    pf.space_after = Pt(space_after)
+    pf.space_before = Pt(space_before)
+    pf.line_spacing = 1.25
+    pf.keep_with_next = keep_next
+    if indent is not None:
+        pf.left_indent = Inches(indent)
+    if text:
+        rich(p, text, size, bold, italic, color)
+    return p
+
+
+def bullet(doc, text, size=None, color=INK, bold_lead=None):
+    p = doc.add_paragraph(style="List Bullet")
+    p.paragraph_format.space_after = Pt(3)
+    p.paragraph_format.line_spacing = 1.25
+    if bold_lead:
+        run(p, bold_lead, size, True, False, color)
+    rich(p, text, size, False, False, color)
+    return p
+
+
+def heading(doc, text, level=1):
+    p = doc.add_paragraph()
+    p.paragraph_format.space_before = Pt(14 if level == 1 else 8)
+    p.paragraph_format.space_after = Pt(6)
+    p.paragraph_format.keep_with_next = True
+    size = {1: 15, 2: 13, 3: 12.5}.get(level, 12)
+    style_run(p.add_run(text), size, True, level == 3, NAVY)
+    if level == 1:
+        pPr = p._p.get_or_add_pPr()
+        pbdr = OxmlElement('w:pBdr')
+        bottom = OxmlElement('w:bottom')
+        bottom.set(qn('w:val'), 'single'); bottom.set(qn('w:sz'), '6')
+        bottom.set(qn('w:space'), '4'); bottom.set(qn('w:color'), '2E6FB0')
+        pbdr.append(bottom); pPr.append(pbdr)
+    return p
+
+
+def page_break(doc):
+    p = doc.add_paragraph()
+    p.add_run().add_break(WD_BREAK.PAGE)
+    return p
+
+
+# ---------- table helpers ----------
+
+def set_cell_border(cell, color=LINE, sz=4):
+    tcPr = cell._tc.get_or_add_tcPr()
+    borders = OxmlElement('w:tcBorders')
+    for edge in ('top', 'left', 'bottom', 'right'):
+        el = OxmlElement(f'w:{edge}')
+        el.set(qn('w:val'), 'single'); el.set(qn('w:sz'), str(sz))
+        el.set(qn('w:space'), '0'); el.set(qn('w:color'), color)
+        borders.append(el)
+    tcPr.append(borders)
+
+
+def _no_borders(t):
+    tblPr = t._tbl.tblPr
+    borders = OxmlElement('w:tblBorders')
+    for edge in ('top', 'left', 'bottom', 'right', 'insideH', 'insideV'):
+        e = OxmlElement(f'w:{edge}')
+        e.set(qn('w:val'), 'none'); e.set(qn('w:sz'), '0')
+        e.set(qn('w:space'), '0'); e.set(qn('w:color'), 'auto')
+        borders.append(e)
+    tblPr.append(borders)
+
+
+def boxed(doc, title, lines, accent=BLUE):
+    t = doc.add_table(rows=1, cols=1)
+    t.alignment = WD_TABLE_ALIGNMENT.CENTER
+    cell = t.cell(0, 0)
+    set_cell_border(cell, color="2E6FB0", sz=8)
+    cell.paragraphs[0].clear()
+    p0 = cell.paragraphs[0]
+    p0.paragraph_format.space_after = Pt(4)
+    style_run(p0.add_run(title), BODY(), True, False, accent)
+    for ln in lines:
+        p = cell.add_paragraph()
+        p.paragraph_format.space_after = Pt(2)
+        p.paragraph_format.line_spacing = 1.2
+        rich(p, ln, BODY() - 0.5)
+    doc.add_paragraph().paragraph_format.space_after = Pt(2)
+    return t
+
+
+def table(doc, headers, rows, widths=None, header_size=None, body_size=None):
+    header_size = header_size or BODY() - 0.5
+    body_size = body_size or BODY() - 1
+    t = doc.add_table(rows=1, cols=len(headers))
+    t.alignment = WD_TABLE_ALIGNMENT.CENTER
+    t.autofit = True
+    hdr = t.rows[0].cells
+    for i, h in enumerate(headers):
+        set_cell_border(hdr[i])
+        hdr[i].paragraphs[0].clear()
+        p = hdr[i].paragraphs[0]
+        p.alignment = WD_ALIGN_PARAGRAPH.CENTER
+        p.paragraph_format.space_after = Pt(2)
+        style_run(p.add_run(str(h)), header_size, True, False, NAVY)
+    for row in rows:
+        cells = t.add_row().cells
+        for i, val in enumerate(row):
+            set_cell_border(cells[i])
+            cells[i].paragraphs[0].clear()
+            parts = val if isinstance(val, list) else [val]
+            for j, part in enumerate(parts):
+                p = cells[i].paragraphs[0] if j == 0 else cells[i].add_paragraph()
+                p.paragraph_format.space_after = Pt(2)
+                p.paragraph_format.line_spacing = 1.15
+                rich(p, str(part), body_size, bold=(i == 0 and len(headers) > 2))
+    if widths:
+        for i, w in enumerate(widths):
+            for r in t.rows:
+                r.cells[i].width = Inches(w)
+    doc.add_paragraph().paragraph_format.space_after = Pt(2)
+    return t
+
+
+# ---------- document ----------
+
+def _add_page_field(p):
+    fld = OxmlElement('w:fldSimple'); fld.set(qn('w:instr'), 'PAGE')
+    r = OxmlElement('w:r'); rpr = OxmlElement('w:rPr')
+    rf = OxmlElement('w:rFonts')
+    rf.set(qn('w:ascii'), FONT()); rf.set(qn('w:hAnsi'), FONT()); rpr.append(rf)
+    sz = OxmlElement('w:sz'); sz.set(qn('w:val'), '20'); rpr.append(sz)
+    r.append(rpr); t = OxmlElement('w:t'); t.text = '1'; r.append(t)
+    fld.append(r); p._p.append(fld)
+
+
+def base_doc(cfg: dict | None = None, header: bool = True):
+    """A4, lề Narrow, Times New Roman; header = signature từ cfg, footer = số trang."""
+    cfg = cfg or {}
+    _STATE["font"] = cfg.get("font") or "Times New Roman"
+    _STATE["size"] = float(cfg.get("font_size") or 12)
+    margin = float(cfg.get("margin_cm") or 1.27)
+    doc = Document()
+    st = doc.styles['Normal']
+    st.font.name = FONT(); st.font.size = Pt(BODY()); st.font.color.rgb = INK
+    rpr = st._element.get_or_add_rPr()
+    rf = rpr.find(qn('w:rFonts'))
+    if rf is None:
+        rf = OxmlElement('w:rFonts'); rpr.append(rf)
+    for k in ('w:ascii', 'w:hAnsi', 'w:cs', 'w:eastAsia'):
+        rf.set(qn(k), FONT())
+    for s in doc.sections:
+        s.page_width = Cm(21.0); s.page_height = Cm(29.7)
+        s.top_margin = s.bottom_margin = Cm(margin)
+        s.left_margin = s.right_margin = Cm(margin)
+        s.header_distance = s.footer_distance = Cm(0.3)
+        if header:
+            htxt = cfg.get("header_text") or cfg.get("teacher") or ""
+            hp = s.header.paragraphs[0]; hp.alignment = WD_ALIGN_PARAGRAPH.RIGHT
+            if htxt:
+                style_run(hp.add_run(htxt), 10, False, True, GREY2)
+            fp = s.footer.paragraphs[0]; fp.alignment = WD_ALIGN_PARAGRAPH.RIGHT
+            ftxt = cfg.get("footer_text") or ""
+            if ftxt:
+                style_run(fp.add_run(ftxt + "   "), 10, False, True, GREY2)
+            _add_page_field(fp)
+    return doc
+
+
+def title_block(doc, left_lines, right_lines, right_align=WD_ALIGN_PARAGRAPH.CENTER):
+    """Khối tiêu đề 2 cột không viền: trái = brand/lớp, phải = tên đề/mã đề/thời gian.
+    Dòng đầu mỗi cột in đậm."""
+    t = doc.add_table(rows=1, cols=2)
+    _no_borders(t)
+    t.alignment = WD_TABLE_ALIGNMENT.CENTER
+    for cell, lines, align, w in ((t.rows[0].cells[0], left_lines, WD_ALIGN_PARAGRAPH.LEFT, 2.9),
+                                  (t.rows[0].cells[1], right_lines, right_align, 4.3)):
+        cell.width = Inches(w)
+        cell.paragraphs[0].clear()
+        for i, ln in enumerate(lines):
+            p = cell.paragraphs[0] if i == 0 else cell.add_paragraph()
+            p.alignment = align
+            p.paragraph_format.space_after = Pt(1)
+            rich(p, ln, BODY() + (0.5 if i == 0 else 0), bold=(i == 0))
+    doc.add_paragraph().paragraph_format.space_after = Pt(4)
+    return t
+
+
+def student_line(doc, with_score=False):
+    txt = "Họ và tên: ......................................................   Lớp: .........."
+    if with_score:
+        txt = "Họ và tên: .........................................   Lớp: ..........   Điểm: .........."
+    return para(doc, txt, space_after=8, space_before=2)
+
+
+DOTS = "." * 118
+
+
+def dotted_lines(doc, n):
+    """n dòng chấm '…………' kín chiều ngang để học sinh làm bài (đề kiểm tra)."""
+    for _ in range(int(n or 0)):
+        para(doc, DOTS, space_after=0, color=GREY2, size=BODY() - 1)
+
+
+def problem(doc, label, text, parts=None, space=0, hint=None, level_tag=None, points=None,
+            points_style="điểm", lines="blank"):
+    """Nhãn + đề bài. points_style: 'điểm' -> 'Bài 1. (2 điểm) ...' (phiếu);
+    'đ' -> 'Bài 1 (2đ): ...' (đề kiểm tra). lines: 'blank' = dòng trống, 'dots' = dòng chấm."""
+    p = para(doc, space_after=3, space_before=5, keep_next=True)
+    if points is not None and points_style == "đ":
+        pts = f"{points}".replace(".", ",")
+        run(p, f"{label.rstrip('.')} ({pts}đ): ", bold=True, color=NAVY)
+    else:
+        run(p, f"{label} ", bold=True, color=NAVY)
+        if points is not None:
+            run(p, f"({points} điểm) ".replace(".", ","), bold=True)
+    if level_tag:
+        run(p, f"[{level_tag}] ", italic=True, color=GREY2, size=BODY() - 1)
+    rich(p, text)
+    for part in parts or []:
+        para(doc, part, space_after=2, indent=0.3)
+    if hint:
+        para(doc, f"*Gợi ý: {hint}*", space_after=2, indent=0.3, color=GREY)
+    if lines == "dots":
+        dotted_lines(doc, space)
+    else:
+        for _ in range(int(space or 0)):
+            para(doc, "", space_after=0)
+    return p
+
+
+def _opt_par(cell, first, letter, text):
+    p = cell.paragraphs[0] if first else cell.add_paragraph()
+    pf = p.paragraph_format
+    pf.space_after = Pt(1); pf.line_spacing = 1.25; pf.left_indent = Inches(0.3)
+    run(p, f"{letter}. ", bold=True); rich(p, text)
+
+
+def mcq(doc, label, q, opts, level_tag=None, points=None):
+    """Câu trắc nghiệm 4 phương án: A C trái, B D phải, bảng 2x2 không viền."""
+    p = para(doc, space_after=2, space_before=4, keep_next=True)
+    run(p, f"{label} ", bold=True, color=NAVY)
+    if points is not None:
+        run(p, f"({points} điểm) ", bold=True)
+    if level_tag:
+        run(p, f"[{level_tag}] ", italic=True, color=GREY2, size=BODY() - 1)
+    rich(p, q)
+    if len(opts) != 4:
+        for i, o in enumerate(opts):
+            para(doc, f"**{chr(65 + i)}.** {o}", space_after=1, indent=0.3)
+        return p
+    t = doc.add_table(rows=1, cols=2)
+    _no_borders(t)
+    left, right = t.rows[0].cells
+    for c in (left, right):
+        c.width = Inches(3.6)
+    _opt_par(left, True, "A", opts[0]); _opt_par(left, False, "C", opts[2])
+    _opt_par(right, True, "B", opts[1]); _opt_par(right, False, "D", opts[3])
+    return p
+
+
+def solution_lines(doc, lines, indent=0.3):
+    """Lời giải: mỗi phần tử một dòng. Dòng bắt đầu 'Đáp số' căn phải; dòng bắt đầu
+    bằng 2 khoảng trắng thụt thêm (phép tính)."""
+    if isinstance(lines, str):
+        lines = [lines]
+    for ln in lines:
+        if ln.strip().startswith("Đáp số"):
+            para(doc, ln.strip(), align=WD_ALIGN_PARAGRAPH.RIGHT, space_after=4, bold=False)
+        elif ln.startswith("  "):
+            para(doc, ln.strip(), space_after=1, indent=indent + 0.4)
+        else:
+            para(doc, ln, space_after=1, indent=indent)

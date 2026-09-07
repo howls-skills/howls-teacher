@@ -1,0 +1,32 @@
+{
+  "doc_type": "exam",
+  "title": "ĐỀ KIỂM TRA 45 PHÚT",
+  "subject_line": "Môn: Toán – Lớp 8",
+  "grade": 8,
+  "time_minutes": 45,
+  "exam_codes": ["01", "02"],
+  "scoring": "Trắc nghiệm 16 câu × 0,25 điểm = 4 điểm; tự luận 6 điểm (Bài 1: 2đ, Bài 2: 2đ, Bài 3: 1,5đ, Bài 4: 0,5đ – câu chặn điểm 10).",
+  "sections": [
+    {
+      "title": "PHẦN I. TRẮC NGHIỆM (4 điểm)",
+      "kind": "mcq",
+      "points_each": 0.25,
+      "problems": [
+        {"level": "NB", "unit": "Hằng đẳng thức", "source": "moi", "text": "Khai triển (x + 3)² ta được:", "options": ["x² + 9", "x² + 6x + 9", "x² + 3x + 9", "x² − 6x + 9"], "answer": "B", "solution": "(a + b)² = a² + 2ab + b². Phương án x² + 9 sai: quên số hạng 2ab. Phương án x² + 3x + 9 sai: 2ab = 2·x·3 = 6x, không phải 3x. Phương án x² − 6x + 9 sai: đó là (x − 3)².", "check": "(x+3)^2 == x^2+6x+9"},
+        {"level": "NB", "unit": "Hằng đẳng thức", "source": "moi", "text": "Biểu thức 4x² − 25 bằng:", "options": ["(2x − 5)²", "(4x − 25)(4x + 25)", "(2x − 5)(2x + 5)", "(2x + 5)²"], "answer": "C", "solution": "a² − b² = (a − b)(a + b) với a = 2x, b = 5. Phương án (2x − 5)² sai: bình phương một hiệu có số hạng −20x. Phương án (4x − 25)(4x + 25) sai: không lấy căn của 4x² và 25.", "check": "4x^2-25 == (2x-5)(2x+5)"},
+        {"level": "TH", "unit": "Phân tích đa thức thành nhân tử", "source": "moi", "text": "Phân tích x² − 5x + 6 thành nhân tử ta được:", "options": ["(x − 2)(x − 3)", "(x + 2)(x + 3)", "(x − 1)(x − 6)", "(x − 2)(x + 3)"], "answer": "A", "solution": "Tìm hai số có tổng −5, tích 6: −2 và −3. Phương án (x + 2)(x + 3) sai dấu (cho x² + 5x + 6). Phương án (x − 1)(x − 6) sai: tổng −7. Phương án (x − 2)(x + 3) sai: tích −6.", "check": "x^2-5x+6 == (x-2)(x-3)"},
+        {"level": "TH", "unit": "Hằng đẳng thức", "source": "moi", "text": "Giá trị của biểu thức 101² − 99² là:", "options": ["2", "200", "400", "20 000"], "answer": "C", "solution": "101² − 99² = (101 − 99)(101 + 99) = 2 · 200 = 400. Phương án 200 sai: quên nhân với hiệu 2. Phương án 2 sai: chỉ lấy hiệu. Phương án 20 000 sai: tính 101·99 nhầm.", "check": "101^2-99^2 == 400"}
+      ]
+    },
+    {
+      "title": "PHẦN II. TỰ LUẬN (6 điểm)",
+      "kind": "essay",
+      "problems": [
+        {"level": "TH", "unit": "Phân tích đa thức thành nhân tử", "source": "moi", "points": 2, "text": "Phân tích các đa thức sau thành nhân tử:", "parts": ["a) 3x² − 12x", "b) x² − 2xy + y² − 9"], "answer": "a) 3x(x − 4); b) (x − y − 3)(x − y + 3)", "solution": ["a) 3x² − 12x = 3x(x − 4).", "b) x² − 2xy + y² − 9 = (x − y)² − 3² = (x − y − 3)(x − y + 3).", "Vậy a) 3x(x − 4); b) (x − y − 3)(x − y + 3)."], "check": ["3x^2-12x == 3x(x-4)", "x^2-2x*y+y^2-9 == (x-y-3)(x-y+3)"]},
+        {"level": "VD", "unit": "Hằng đẳng thức", "source": "moi", "points": 2, "text": "Tính nhanh giá trị biểu thức A = x² − 6x + 9 tại x = 103.", "answer": "10 000", "solution": ["A = x² − 6x + 9 = (x − 3)².", "Tại x = 103: A = (103 − 3)² = 100² = 10 000.", "Vậy A = 10 000."], "check": "103^2-6*103+9 == 10000"},
+        {"level": "VD", "unit": "Phân tích đa thức thành nhân tử", "source": "moi", "points": 1.5, "text": "Tìm x, biết: x³ − 4x = 0.", "answer": "x ∈ {0; −2; 2}", "solution": ["x³ − 4x = 0 ⇔ x(x² − 4) = 0 ⇔ x(x − 2)(x + 2) = 0", "⇔ x = 0 hoặc x = 2 hoặc x = −2.", "Vậy x ∈ {−2; 0; 2}."], "check": ["x^3-4x = 0 ; x=0", "x^3-4x = 0 ; x=2", "x^3-4x = 0 ; x=-2"]},
+        {"level": "VDC", "unit": "Hằng đẳng thức", "source": "moi", "points": 0.5, "text": "Chứng minh rằng với mọi số thực x, biểu thức B = x² − 4x + 7 luôn dương.", "answer": "B = (x − 2)² + 3 ≥ 3 > 0", "solution": ["B = x² − 4x + 4 + 3 = (x − 2)² + 3.", "Vì (x − 2)² ≥ 0 với mọi x nên B ≥ 3 > 0 với mọi x.", "Vậy B luôn dương (đpcm)."], "check": "x^2-4x+7 == (x-2)^2+3"}
+      ]
+    }
+  ]
+}

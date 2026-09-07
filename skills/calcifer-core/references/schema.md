@@ -1,0 +1,90 @@
+# Schema JSON tài liệu (đầu vào của `scripts/build_docx.py`)
+
+Một file JSON = một tài liệu. Viết nội dung vào JSON rồi chạy
+`python scripts/build_docx.py tai_lieu.json tai_lieu.docx`. Mẫu đầy đủ trong `assets/samples/`.
+
+## Khoá cấp tài liệu
+
+| Khoá | Bắt buộc | Ý nghĩa |
+|---|---|---|
+| `doc_type` | ✔ | `worksheet` (phiếu bài tập) · `exam` (đề kiểm tra) · `lesson_plan` (giáo án chuyên đề 3 phần) |
+| `title` | ✔ | Tiêu đề in đậm: `PHIẾU BÀI TẬP – CHUYỂN ĐỘNG ĐỀU`, `ĐỀ KIỂM TRA 15 PHÚT`, tên chuyên đề |
+| `subtitle` | | Dòng phụ (phiếu/giáo án): `Toán lớp 5 – Vận tốc, quãng đường, thời gian`. **Không in ở `exam`** — đề kiểm tra không ghi tên chương/bài/phạm vi |
+| `grade`, `subject`, `topic` | | Siêu dữ liệu (không in), dùng để kiểm tra chương trình |
+| `student_line` | | Dòng "Họ và tên … Lớp …". Mặc định **false** cho phiếu/giáo án (thầy chỉ cần với bài kiểm tra), **true** cho `exam` (kèm "Điểm") |
+| `show_brand` | | `true` ⇒ khối tiêu đề 2 cột brand \| tên đề. Mặc định **false**: một tiêu đề in đậm căn giữa (+ `subtitle` nếu có). Signature giáo viên vẫn ở header mọi trang |
+| `balance_mcq` | | Mặc định `true`: script hoán vị phương án để đáp án đúng rải đều A/B/C/D (giữ nguyên nội dung câu, kể cả câu mẫu; bỏ qua câu `fixed_options`). Đặt `false` khi muốn giữ đúng thứ tự phương án của đề gốc |
+| `show_levels` | | `true` in nhãn `[NB]/[TH]/[VD]/[VDC]` cạnh số bài (bản giáo viên) |
+| `show_source` | | Ghi "(bài bổ sung)" trong đáp án cho bài `source: "moi"`. Mặc định: tự bật khi tài liệu có ít nhất một bài `source: "mau"` (trộn mẫu + mới), tắt khi toàn bộ là bài mới. Bài có `source_ref` luôn được ghi "(nguồn: …)" |
+| `notes` | | Danh sách dòng "Kiến thức cần nhớ" (phiếu: mục A; giáo án: mục 1 phần I) |
+| `theory` | | Chỉ `lesson_plan`: các khối lý thuyết/dạng toán (xem dưới) |
+| `objectives` | | Chỉ `lesson_plan`: 2–4 dòng mục tiêu, in trong khung |
+| `sections` | ✔ | Danh sách phần bài tập (xem dưới) |
+| `answers` | | `inline` (đáp án cuối tài liệu, sau ngắt trang – mặc định phiếu/giáo án) · `separate` (file `_DAP_AN.docx` riêng – mặc định đề kiểm tra) · `none` |
+| `footer_note` | | Dòng cuối, VD `--- Hết ---` |
+| `time_minutes` | | Đề kiểm tra: thời gian làm bài |
+| `subject_line` | | Đề kiểm tra: `Môn: Toán – Lớp 6` |
+| `exam_codes` | | Đề kiểm tra: mặc định `["01","02"]` (01 = ĐỀ LẺ, 02 = ĐỀ CHẴN, đổi tên qua `exam_code_names`) ⇒ mỗi mã một file `_DE_01.docx`, `_DE_02.docx`; xáo thứ tự câu trắc nghiệm và phương án theo mã, tự luận giữ thứ tự; đáp án gộp trong `_DAP_AN.docx` |
+| `exam_code` | | Một mã đề duy nhất (không xáo) |
+| `instructions` | | Đề kiểm tra: dòng hướng dẫn in nghiêng |
+| `scoring` | | Đề kiểm tra: mô tả thang điểm in trong file đáp án |
+| `part1_title`, `part2_title`, `part3_title` | | Giáo án: đổi tên 3 phần nếu cần |
+
+## `sections[]`
+
+```json
+{ "title": "B. TỰ LUẬN – CẤP 1. KHỞI ĐỘNG",
+  "kind": "essay",            // essay (Bài N.) · mcq (Câu N., 4 phương án) · truefalse (Câu N., 4 ý Đ/S) · fill (Bài N., điền chỗ chấm)
+  "intro": "…",               // tuỳ chọn, in nghiêng dưới tiêu đề phần
+  "numbering": "restart",     // tuỳ chọn: đánh số lại từ 1 (mặc định: tiếp tục xuyên suốt tài liệu)
+  "shuffle": true,            // đề nhiều mã: xáo thứ tự bài trong phần (mặc định: mcq/truefalse true, essay false)
+  "points_each": 0.25,        // đề kiểm tra: điểm mỗi câu ⇒ tự sinh dòng "Chọn chữ cái … (16 câu × 0,25 điểm = 4 điểm)."
+  "problems": [ … ] }
+```
+
+Số thứ tự: `Bài` cho essay/fill, `Câu` cho mcq/truefalse; mỗi loại đếm riêng và **tiếp tục qua các phần** (giáo án: Bài 1–20 chạy liên tục qua CẤP 1/2/3). Muốn đặt nhãn tay: `"label": "Bài 3*."`.
+
+## `problems[]`
+
+| Khoá | Ý nghĩa |
+|---|---|
+| `text` ✔ | Đề bài. Hỗ trợ `**đậm**`, `*nghiêng*`. Ký hiệu: `×`, `:`, `−`, `3,5`, `12.000 đồng`, `cm²`, `∈`, `≤` |
+| `level` | `NB` · `TH` · `VD` · `VDC` (hoặc viết đầy đủ) |
+| `source` | `mau` = lấy nguyên văn từ đề mẫu / SGK · `moi` = tự soạn |
+| `source_ref` | Vị trí ở tài liệu gốc, in trong đáp án "(nguồn: …)": `"BT Tổng tỉ.docx – Bài 3"`, `"SGK Toán 5 KNTT tập 2, tr. 12, Bài 2"`. Bắt buộc với mọi bài `source: "mau"` — thầy cần tra lại tài liệu gốc khi chữa |
+| `unit` | Bài/chủ đề gốc (đề kiểm tra: dùng cho bảng "Phân bố nội dung") |
+| `parts` | `["a) …", "b) …"]` các ý nhỏ, in thụt vào |
+| `hint` | Gợi ý in nghiêng dưới đề (bài thử thách) |
+| `space` | Phiếu/giáo án: số dòng trống, mặc định 0 (làm vào vở). Đề kiểm tra tự luận: số **dòng chấm** `……`, mặc định theo điểm (≤1đ: 4, 2đ: 6, ≥3đ: 8) |
+| `points` | Điểm. Phiếu: `Bài 1. (2 điểm)`; đề kiểm tra: `Bài 1 (2đ):` |
+| `options` | MCQ: đúng 4 chuỗi, thứ tự A B C D |
+| `fixed_options` | MCQ: `true` = không xáo phương án khi tạo nhiều mã đề (VD "Cả A và B") |
+| `statements` | truefalse: `[{"text": "…", "answer": true}, …]` đúng 4 ý |
+| `answer` | Đáp số ngắn (essay) · chữ cái `"B"` (mcq) |
+| `solution` | Lời giải: danh sách dòng (essay) hoặc một chuỗi (mcq: giải thích + vì sao phương án nhiễu sai). Dòng bắt đầu `Đáp số:` tự căn phải; dòng bắt đầu 2 khoảng trắng = phép tính, thụt thêm |
+| `check` | Chuỗi hoặc danh sách biểu thức kiểm chứng máy chạy: `"48/(1+3)*1 == 12"`, `"x^2-5x+6 = 0 ; x=2"` (quan hệ ; gán biến), `"a+b==48 and a==3b ; a=36 b=12"`. Chạy bằng `math_verify.py check-json`. Mọi bài có tính toán **phải** có `check` |
+
+## `theory[]` (giáo án)
+
+```json
+{ "heading": "Dạng 2. Cho tổng và tỉ số gián tiếp", "level": 3,
+  "lines": ["**Nhận dạng:** …", "**Các bước:** (1) … (2) …", "- gạch đầu dòng", "**Lỗi thường gặp:** …"],
+  "table": {"headers": ["Đại lượng", "Công thức"], "rows": [["Vận tốc", "v = s : t"]]},
+  "box": {"title": "Mẹo", "lines": ["…"]},
+  "examples": [{"text": "…", "solution": ["…", "Đáp số: …"]}] }
+```
+
+`level` 2 = mục lớn (2. Các dạng toán), 3 = từng dạng. Dòng trong `lines` bắt đầu `- ` thành gạch đầu dòng.
+
+## Ví dụ tối thiểu
+
+```json
+{ "doc_type": "worksheet", "title": "PHIẾU BÀI TẬP – PHÉP NHÂN", "subtitle": "Toán lớp 3",
+  "notes": ["Muốn gấp một số lên nhiều lần, ta lấy số đó nhân với số lần."],
+  "sections": [{ "kind": "essay", "problems": [
+    { "level": "NB", "source": "moi",
+      "text": "Bạn Lan có 6 viên bi, bạn Hùng có số bi gấp 4 lần bạn Lan. Hỏi bạn Hùng có bao nhiêu viên bi?",
+      "space": 4, "answer": "24 viên bi",
+      "solution": ["Số viên bi của bạn Hùng là:", "  6 × 4 = 24 (viên)", "Đáp số: 24 viên bi."],
+      "check": "6*4 == 24" } ] }] }
+```

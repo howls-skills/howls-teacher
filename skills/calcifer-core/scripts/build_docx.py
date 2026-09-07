@@ -1,0 +1,501 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""Dựng tài liệu .docx từ JSON (schema: ../references/schema.md).
+
+Dùng:
+  python build_docx.py input.json [output.docx] [--answers inline|separate|none]
+                       [--config path.json] [--no-header]
+
+doc_type:
+  worksheet    -> phiếu bài tập: tiêu đề, Kiến thức cần nhớ, Bài tập, (ngắt trang) Đáp án
+  exam         -> đề kiểm tra: khối tiêu đề + mã đề; nhiều mã đề (exam_codes) => mỗi mã 1 file
+                  đề + 1 file đáp án gộp (mặc định --answers separate)
+  lesson_plan  -> giáo án chuyên đề 3 phần: I. Lý thuyết · II. Bài tập · III. Đáp án
+
+Kết quả: in ra đường dẫn các file đã ghi. Thoát khác 0 nếu JSON sai schema.
+"""
+import copy
+import json
+import random
+import re
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).parent))
+from config import load_config                       # noqa: E402
+import calcifer_docx as cd                           # noqa: E402
+from docx.enum.text import WD_ALIGN_PARAGRAPH        # noqa: E402
+
+LEVELS = {
+    "nb": "NB", "nhận biết": "NB", "nhan biet": "NB",
+    "th": "TH", "thông hiểu": "TH", "thong hieu": "TH",
+    "vd": "VD", "vận dụng": "VD", "van dung": "VD",
+    "vdc": "VDC", "vận dụng cao": "VDC", "van dung cao": "VDC",
+}
+PREFIX = {"essay": "Bài", "fill": "Bài", "mcq": "Câu", "truefalse": "Câu"}
+
+
+def level_tag(p):
+    lv = str(p.get("level", "")).strip().lower()
+    return LEVELS.get(lv, p.get("level", "") or "")
+
+
+class Numbering:
+    def __init__(self):
+        self.n = {"Bài": 0, "Câu": 0}
+
+    def label(self, sec, p):
+        if p.get("label"):
+            return p["label"]
+        prefix = PREFIX.get(sec.get("kind", "essay"), "Bài")
+        self.n[prefix] += 1
+        return f"{prefix} {self.n[prefix]}."
+
+
+_LETTER_REF = re.compile(r"(?<![A-Za-zÀ-ỹ0-9])[A-D]\s*(sai|đúng|là lỗi|:\s*(lỗi|sai|nhầm|quên))", re.I)
+
+
+def balance_mcq(data, seed="calcifer"):
+    """Hoán vị phương án để đáp án đúng rải đều A/B/C/D (giữ nguyên nội dung câu, kể cả câu mẫu).
+    Bỏ qua câu có fixed_options hoặc không đủ 4 phương án. Tránh 3 câu liên tiếp cùng chữ."""
+    rng = random.Random(f"{data.get('title','')}|{seed}")
+    count = {c: 0 for c in "ABCD"}
+    last = []
+    for sec in data.get("sections", []):
+        if sec.get("kind") != "mcq":
+            continue
+        for p in sec.get("problems", []):
+            opts = p.get("options", [])
+            if len(opts) != 4 or p.get("fixed_options"):
+                continue
+            ans = str(p.get("answer", "A")).strip().upper()
+            if ans not in "ABCD":
+                continue
+            correct = opts["ABCD".index(ans)]
+            others = [o for i, o in enumerate(opts) if i != "ABCD".index(ans)]
+            rng.shuffle(others)
+            m = min(count.values())
+            cands = [c for c in "ABCD" if count[c] == m and not (len(last) >= 2 and last[-1] == last[-2] == c)]
+            target = rng.choice(cands or [c for c in "ABCD" if count[c] == m])
+            new = []
+            for c in "ABCD":
+                new.append(correct if c == target else others.pop())
+            p["options"], p["answer"] = new, target
+            count[target] += 1
+            last.append(target)
+            sol = p.get("solution") if isinstance(p.get("solution"), str) else " ".join(p.get("solution") or [])
+            if _LETTER_REF.search(sol):
+                print(f"[build] CẢNH BÁO: lời giải câu '{p.get('text','')[:50]}…' nhắc chữ cái A/B/C/D "
+                      f"nhưng phương án đã được hoán vị — hãy giải thích theo NỘI DUNG phương án "
+                      f"(hoặc đặt fixed_options: true).", file=sys.stderr)
+
+
+def source_note(p, mixed):
+    """Chú thích nguồn in trong đáp án: bài mẫu ghi vị trí ở tài liệu gốc, bài mới ghi 'bài bổ sung' khi có trộn."""
+    if p.get("source_ref"):
+        return f"(nguồn: {p['source_ref']})"
+    if p.get("source") == "moi" and mixed:
+        return "(bài bổ sung)"
+    return ""
+
+
+def assign_labels(data):
+    """Gán nhãn cố định cho mọi bài (để phần đáp án khớp phần đề)."""
+    num = Numbering()
+    for sec in data.get("sections", []):
+        if sec.get("numbering") == "restart":
+            num = Numbering()
+        for p in sec.get("problems", []):
+            p["_label"] = num.label(sec, p)
+
+
+# ---------- các khối ----------
+
+def render_notes(doc, data, title="A. KIẾN THỨC CẦN NHỚ"):
+    notes = data.get("notes") or []
+    if not notes:
+        return
+    cd.heading(doc, title, 2)
+    for n in notes:
+        cd.bullet(doc, n)
+
+
+def _fmt_pts(x):
+    return (f"{x:g}" if isinstance(x, (int, float)) else str(x)).replace(".", ",")
+
+
+def exam_space(p):
+    """Đề kiểm tra: số dòng chấm làm bài mặc định theo điểm (thầy yêu cầu tự luận phải có dòng ......)."""
+    if p.get("space") is not None:
+        return p["space"]
+    pts = p.get("points") or 1
+    try:
+        pts = float(pts)
+    except (TypeError, ValueError):
+        pts = 1
+    return 4 if pts <= 1 else (6 if pts <= 2 else 8)
+
+
+def render_problem(doc, sec, p, show_levels, is_exam=False):
+    kind = sec.get("kind", "essay")
+    tag = level_tag(p) if show_levels else None
+    pts = p.get("points")
+    if kind == "mcq":
+        cd.mcq(doc, p["_label"], p["text"], p.get("options", []), tag, pts if not is_exam else None)
+    elif kind == "truefalse":
+        cd.problem(doc, p["_label"], p["text"], level_tag=tag, points=pts if not is_exam else None)
+        for i, st in enumerate(p.get("statements", [])):
+            cd.para(doc, f"{chr(97 + i)}) {st['text']}", space_after=1, indent=0.3)
+    elif is_exam:
+        cd.problem(doc, p["_label"], p["text"], p.get("parts"), exam_space(p), p.get("hint"), tag, pts,
+                   points_style="đ", lines="dots")
+    else:
+        cd.problem(doc, p["_label"], p["text"], p.get("parts"), p.get("space", 0),
+                   p.get("hint"), tag, pts)
+
+
+def section_intro(sec, is_exam):
+    """Dòng hướng dẫn phần: đề kiểm tra trắc nghiệm tự sinh
+    'Chọn chữ cái đứng trước câu trả lời đúng nhất (16 câu × 0,25 điểm = 4 điểm).'"""
+    if sec.get("intro"):
+        return sec["intro"]
+    if not is_exam:
+        return ""
+    probs = sec.get("problems", [])
+    kind = sec.get("kind", "essay")
+    pts = sec.get("points_each")
+    if pts is None and probs and all(p.get("points") is not None for p in probs) and len({p["points"] for p in probs}) == 1:
+        pts = probs[0]["points"]
+    total = None
+    if pts is not None:
+        total = round(float(pts) * len(probs), 2)
+    if kind == "mcq":
+        if pts is None:
+            return "Chọn chữ cái đứng trước câu trả lời đúng nhất."
+        return f"Chọn chữ cái đứng trước câu trả lời đúng nhất ({len(probs)} câu × {_fmt_pts(pts)} điểm = {_fmt_pts(total)} điểm)."
+    if kind == "truefalse":
+        return "Trong mỗi ý a), b), c), d) ở mỗi câu, chọn đúng hoặc sai."
+    if kind == "fill":
+        return "Ghi kết quả vào chỗ chấm."
+    if kind == "essay" and probs and all(p.get("points") is not None for p in probs):
+        tot = round(sum(float(p["points"]) for p in probs), 2)
+        return f"Trình bày lời giải ({_fmt_pts(tot)} điểm)."
+    return ""
+
+
+def render_sections(doc, data, heading_level=2, is_exam=False):
+    show_levels = bool(data.get("show_levels", False))
+    secs = data.get("sections", [])
+    for sec in secs:
+        if sec.get("title"):
+            cd.heading(doc, sec["title"], heading_level)
+        intro = section_intro(sec, is_exam)
+        if intro:
+            cd.para(doc, intro, italic=True, space_after=4)
+        for p in sec.get("problems", []):
+            render_problem(doc, sec, p, show_levels, is_exam)
+
+
+def _problem_answer(doc, kind, p, show_source):
+    """Một mục đáp án: nhãn + đáp số/đáp án + lời giải. Trả về False nếu không có gì để in."""
+    if kind == "truefalse":
+        ans = "; ".join(f"{chr(97 + i)}) {'Đ' if st.get('answer') else 'S'}"
+                       for i, st in enumerate(p.get("statements", [])))
+    elif not (p.get("solution") or (kind != "mcq" and p.get("answer") is not None)):
+        return False
+    para = cd.para(doc, space_after=2, space_before=4, keep_next=True)
+    cd.run(para, f"{p['_label']} ", bold=True, color=cd.NAVY)
+    note = source_note(p, show_source)
+    if note:
+        cd.run(para, note + " ", italic=True, color=cd.GREY2, size=cd.BODY() - 1)
+    if kind == "mcq":
+        cd.run(para, f"Đáp án {p.get('answer', '')}. ", bold=True)
+    elif kind == "truefalse":
+        cd.run(para, ans + ". ", bold=True)
+    elif p.get("answer") is not None and not p.get("solution"):
+        cd.rich(para, f"**Đáp số:** {p['answer']}")
+    sol = p.get("solution")
+    if sol:
+        if kind in ("mcq", "truefalse") and isinstance(sol, str):
+            cd.rich(para, sol)
+        else:
+            cd.solution_lines(doc, sol)
+    return True
+
+
+def has_sample(data):
+    """Tài liệu có trộn bài mẫu và bài mới không — chỉ khi đó nhãn '(bài bổ sung)' mới có nghĩa."""
+    return any(p.get("source") == "mau" for s in data.get("sections", []) for p in s.get("problems", []))
+
+
+def render_answers(doc, data, title="ĐÁP ÁN – HƯỚNG DẪN GIẢI", with_break=True, key_tables=True):
+    if with_break:
+        cd.page_break(doc)
+    if title:
+        cd.heading(doc, title, 1)
+    show_source = data.get("show_source", has_sample(data))
+    secs = data.get("sections", [])
+    for sec in secs:
+        if sec.get("title") and len(secs) > 1:
+            cd.heading(doc, sec["title"], 2)
+        kind = sec.get("kind", "essay")
+        probs = sec.get("problems", [])
+        if kind == "mcq" and key_tables:
+            nums = [p["_label"].rstrip(".").replace("Câu ", "") for p in probs]
+            cd.table(doc, ["Câu"] + nums, [["Đáp án"] + [str(p.get("answer", "")) for p in probs]])
+        for p in probs:
+            _problem_answer(doc, kind, p, show_source)
+
+
+# ---------- worksheet ----------
+
+def doc_title(doc, data, cfg, lines_right):
+    """Khối tiêu đề: mặc định 1 tiêu đề căn giữa (+ dòng phụ nếu có); show_brand=true => bảng 2 cột brand | tiêu đề."""
+    if data.get("show_brand") and cfg.get("brand"):
+        left = [ln for ln in [cfg.get("brand"), cfg.get("contact")] if ln]
+        cd.title_block(doc, left, lines_right)
+        return
+    for i, ln in enumerate(lines_right):
+        cd.para(doc, f"**{ln}**" if i == 0 else ln, size=cd.BODY() + (3 if i == 0 else 0),
+                align=WD_ALIGN_PARAGRAPH.CENTER, space_after=2 if i < len(lines_right) - 1 else 8)
+
+
+def render_worksheet(doc, data, cfg, answers_mode):
+    doc_title(doc, data, cfg, [data["title"]] + ([data["subtitle"]] if data.get("subtitle") else []))
+    if data.get("student_line", False):
+        cd.student_line(doc)
+    render_notes(doc, data)
+    if data.get("notes"):
+        cd.heading(doc, data.get("problems_title", "B. BÀI TẬP"), 2)
+    render_sections(doc, data, heading_level=3 if data.get("notes") else 2)
+    if data.get("footer_note"):
+        cd.para(doc, data["footer_note"], align=WD_ALIGN_PARAGRAPH.CENTER, space_before=8, italic=True)
+    if answers_mode == "inline":
+        render_answers(doc, data)
+
+
+# ---------- exam ----------
+
+def shuffle_variant(data, code):
+    """Bản sao đề: xáo thứ tự câu theo seed = mã đề, rồi cân bằng lại A/B/C/D cho mã đó."""
+    v = copy.deepcopy(data)
+    rng = random.Random(f"{data.get('title','')}|{code}")
+    for sec in v.get("sections", []):
+        probs = sec.get("problems", [])
+        # mặc định chỉ xáo trắc nghiệm; tự luận giữ thứ tự tăng dần độ khó (câu chặn điểm 10 ở cuối)
+        default_shuffle = sec.get("kind") in ("mcq", "truefalse")
+        if sec.get("shuffle", default_shuffle) and len(probs) > 1:
+            rng.shuffle(probs)
+    if v.get("balance_mcq", True):
+        balance_mcq(v, seed=code)
+    assign_labels(v)
+    return v
+
+
+CODE_NAMES = {"01": "ĐỀ LẺ", "02": "ĐỀ CHẴN"}
+
+
+def exam_header(doc, data, cfg, code=None):
+    """Đầu đề kiểm tra: tên đề · Môn – Lớp – ĐỀ LẺ (Mã đề 01) · thời gian. KHÔNG in tên chương/bài/phạm vi
+    (thầy yêu cầu đề không ghi phạm vi kiến thức; `subtitle` chỉ dùng cho phiếu/giáo án)."""
+    lines = [data["title"]]
+    sub = data.get("subject_line", "")
+    if code:
+        name = (data.get("exam_code_names") or CODE_NAMES).get(code)
+        tag = f"{name} (Mã đề {code})" if name else f"Mã đề {code}"
+        sub = f"{sub} – {tag}" if sub else tag
+    if sub:
+        lines.append(sub)
+    if data.get("time_minutes"):
+        lines.append(f"Thời gian làm bài: {data['time_minutes']} phút (không kể thời gian giao đề)")
+    doc_title(doc, data, cfg, lines)
+
+
+def render_exam_variant(doc, v, data, cfg, code):
+    exam_header(doc, data, cfg, code)
+    if data.get("student_line", True):
+        cd.student_line(doc, with_score=True)
+    if data.get("instructions"):
+        cd.para(doc, f"*{data['instructions']}*", space_after=4)
+    render_sections(doc, v, heading_level=2, is_exam=True)
+    cd.para(doc, data.get("footer_note", "--------- HẾT ---------"),
+            align=WD_ALIGN_PARAGRAPH.CENTER, space_before=10, bold=True)
+
+
+def render_exam_answers(doc, data, cfg, variants):
+    cd.heading(doc, f"ĐÁP ÁN – {data['title']}", 1)
+    if data.get("subject_line"):
+        cd.para(doc, data["subject_line"], italic=True)
+    for code, v in variants:
+        for sec in v.get("sections", []):
+            if sec.get("kind") in ("mcq", "truefalse"):
+                probs = sec["problems"]
+                nums = [p["_label"].rstrip(".").replace("Câu ", "") for p in probs]
+                if sec.get("kind") == "mcq":
+                    ans = [str(p.get("answer", "")) for p in probs]
+                else:
+                    ans = ["".join("Đ" if s.get("answer") else "S" for s in p.get("statements", [])) for p in probs]
+                cd.para(doc, f"**Mã đề {code}** – {sec.get('title') or 'Trắc nghiệm'}", space_before=6)
+                cd.table(doc, ["Câu"] + nums, [["Đáp án"] + ans])
+    if data.get("scoring"):
+        cd.para(doc, f"**Thang điểm:** {data['scoring']}")
+    units = {}
+    order = [p.get("unit") for sec in data.get("sections", []) for p in sec["problems"] if p.get("unit")]
+    base = variants[0][1]
+    for sec in base.get("sections", []):
+        for p in sec["problems"]:
+            if p.get("unit"):
+                u = units.setdefault(p["unit"], {"labels": [], "NB": 0, "TH": 0, "VD": 0, "VDC": 0})
+                u["labels"].append(p["_label"].rstrip(".:").split(" (")[0])   # "Câu 3" / "Bài 1" — không trộn số
+                lv = level_tag(p)
+                if lv in u:
+                    u[lv] += 1
+    if units:
+        cd.para(doc, "**Phân bố nội dung** (số câu theo mã đề %s)" % variants[0][0], space_before=6)
+        rows = []
+        for u in dict.fromkeys(order):
+            if u in units:
+                d = units[u]
+                rows.append([u, str(d["NB"]), str(d["TH"]), str(d["VD"]), str(d["VDC"]),
+                             str(len(d["labels"])), ", ".join(d["labels"])])
+        cd.table(doc, ["Nội dung", "NB", "TH", "VD", "VDC", "Tổng", "Câu"], rows,
+                 widths=[2.4, 0.5, 0.5, 0.5, 0.5, 0.6, 2.2])
+    cd.heading(doc, f"HƯỚNG DẪN GIẢI (theo mã đề {variants[0][0]})", 2)
+    render_answers(doc, base, title="", with_break=False, key_tables=False)
+
+
+def build_exam(data, cfg, out, answers_mode, header):
+    codes = data.get("exam_codes") or (["01", "02"] if data.get("exam_code") is None else [data["exam_code"]])
+    variants = []
+    for code in codes:
+        v = shuffle_variant(data, code) if len(codes) > 1 else copy.deepcopy(data)
+        if len(codes) == 1:
+            assign_labels(v)
+        variants.append((code, v))
+    written = []
+    for code, v in variants:
+        doc = cd.base_doc(cfg, header)
+        render_exam_variant(doc, v, data, cfg, code if len(codes) > 1 else data.get("exam_code"))
+        if answers_mode == "inline":
+            cd.page_break(doc)
+            render_exam_answers(doc, data, cfg, [(code, v)])
+        path = out if len(codes) == 1 else out.with_name(f"{out.stem}_DE_{code}{out.suffix}")
+        doc.save(path); written.append(path)
+    if answers_mode == "separate":
+        doc = cd.base_doc(cfg, header)
+        render_exam_answers(doc, data, cfg, variants)
+        path = out.with_name(f"{out.stem}_DAP_AN{out.suffix}")
+        doc.save(path); written.append(path)
+    return written
+
+
+# ---------- lesson plan ----------
+
+def render_theory(doc, data):
+    for ent in data.get("theory", []):
+        lvl = int(ent.get("level", 2))
+        if ent.get("heading"):
+            cd.heading(doc, ent["heading"], lvl)
+        for ln in ent.get("lines", []):
+            if ln.startswith("- "):
+                cd.bullet(doc, ln[2:])
+            else:
+                cd.para(doc, ln, space_after=3)
+        if ent.get("table"):
+            cd.table(doc, ent["table"]["headers"], ent["table"]["rows"], ent["table"].get("widths"))
+        if ent.get("box"):
+            cd.boxed(doc, ent["box"].get("title", ""), ent["box"].get("lines", []))
+        for i, ex in enumerate(ent.get("examples", []), 1):
+            p = cd.para(doc, space_after=2, space_before=4, keep_next=True)
+            cd.run(p, ex.get("label") or f"Ví dụ {i}. ", bold=True, italic=True)
+            cd.rich(p, ex["text"])
+            if ex.get("solution"):
+                cd.para(doc, "**Lời giải**", space_after=1, indent=0.3)
+                cd.solution_lines(doc, ex["solution"])
+
+
+def render_lesson_plan(doc, data, cfg, answers_mode):
+    doc_title(doc, data, cfg, ["GIÁO ÁN CHUYÊN ĐỀ – " + data["title"]] + ([data["subtitle"]] if data.get("subtitle") else []))
+    if data.get("objectives"):
+        cd.boxed(doc, "Mục tiêu", data["objectives"])
+    cd.heading(doc, data.get("part1_title", "PHẦN I. LÝ THUYẾT VÀ CÁC DẠNG TOÁN"), 1)
+    render_notes(doc, data, title="1. Kiến thức cần nhớ")
+    render_theory(doc, data)
+    cd.heading(doc, data.get("part2_title", "PHẦN II. HỆ THỐNG BÀI TẬP"), 1)
+    render_sections(doc, data, heading_level=2)
+    if answers_mode == "inline":
+        render_answers(doc, data, title=data.get("part3_title", "PHẦN III. ĐÁP ÁN – HƯỚNG DẪN GIẢI"))
+
+
+# ---------- main ----------
+
+REQUIRED = {"doc_type", "title", "sections"}
+
+
+def validate(data):
+    missing = REQUIRED - set(data)
+    if missing:
+        raise SystemExit(f"JSON thiếu khoá bắt buộc: {sorted(missing)}")
+    if data["doc_type"] not in ("worksheet", "exam", "lesson_plan"):
+        raise SystemExit("doc_type phải là worksheet | exam | lesson_plan")
+    for si, sec in enumerate(data["sections"]):
+        for pi, p in enumerate(sec.get("problems", [])):
+            where = f"sections[{si}].problems[{pi}]"
+            if "text" not in p:
+                raise SystemExit(f"{where}: thiếu 'text'")
+            if sec.get("kind") == "mcq":
+                if len(p.get("options", [])) < 2:
+                    raise SystemExit(f"{where}: MCQ cần 'options'")
+                if str(p.get("answer", "")).upper() not in "ABCDEFGH"[:len(p["options"])]:
+                    raise SystemExit(f"{where}: 'answer' MCQ phải là chữ cái A/B/C/D")
+            if sec.get("kind") == "truefalse" and not p.get("statements"):
+                raise SystemExit(f"{where}: Đúng/Sai cần 'statements'")
+
+
+def main(argv):
+    args = [a for a in argv if not a.startswith("--")]
+    if not args:
+        print(__doc__); return 2
+    inp = Path(args[0])
+    data = json.loads(inp.read_text(encoding="utf-8"))
+    validate(data)
+    out = Path(args[1]) if len(args) > 1 else inp.with_suffix(".docx")
+    cfg_path = None
+    answers_mode = None
+    for i, a in enumerate(argv):
+        if a == "--config":
+            cfg_path = argv[i + 1]
+        if a == "--answers":
+            answers_mode = argv[i + 1]
+    header = "--no-header" not in argv
+    cfg = load_config(cfg_path)
+    if not cfg["configured"]:
+        print("[build] Cảnh báo: chưa cấu hình tên giáo viên (python config.py --init). Header sẽ trống.",
+              file=sys.stderr)
+    dt = data["doc_type"]
+    if answers_mode is None:
+        answers_mode = data.get("answers") or ("separate" if dt == "exam" else cfg.get("answers_default", "inline"))
+    out.parent.mkdir(parents=True, exist_ok=True)
+
+    if data.get("balance_mcq", True):
+        balance_mcq(data)
+    if dt == "exam":
+        written = build_exam(data, cfg, out, answers_mode, header)
+    else:
+        assign_labels(data)
+        doc = cd.base_doc(cfg, header)
+        (render_worksheet if dt == "worksheet" else render_lesson_plan)(doc, data, cfg, answers_mode)
+        doc.save(out); written = [out]
+        if answers_mode == "separate":
+            adoc = cd.base_doc(cfg, header)
+            render_answers(adoc, data, with_break=False,
+                           title=f"ĐÁP ÁN – {data['title']}")
+            p = out.with_name(f"{out.stem}_DAP_AN{out.suffix}")
+            adoc.save(p); written.append(p)
+    for w in written:
+        print("SAVED", w)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))
