@@ -37,11 +37,11 @@ Yêu cầu: Python ≥ 3.10; Node ≥ 18 nếu muốn cài qua `npx`. Hỗ trợ
 | Antigravity | `antigravity` | `.agents/skills/` | `~/.gemini/antigravity/skills/` |
 
 ```bash
-git clone <repo-url> howls-teacher-skills
+git clone https://scm.howlpendragon.io.vn/howlpendragon/howls-skills   # monorepo, package này ở howls-skills/howls-teacher-skills
 cd <thư-mục-dự-án-của-bạn>      # nơi đặt tài liệu (VD: ~/Documents/Toan)
-bash ../howls-teacher-skills/install.sh                              # hỏi agent (mặc định claude), cài deps, hỏi signature → ./howls.config.json
-bash ../howls-teacher-skills/install.sh --agent codex --agent claude  # cài nhiều agent cùng lúc, không hỏi
-bash ../howls-teacher-skills/install.sh -g                            # hoặc cài user-level: ~/.claude/skills + ~/.config/howls/config.json
+bash ../howls-skills/howls-teacher-skills/install.sh                              # hỏi agent (mặc định claude), cài deps, hỏi signature → ./howls.config.json
+bash ../howls-skills/howls-teacher-skills/install.sh --agent codex --agent claude  # cài nhiều agent cùng lúc, không hỏi
+bash ../howls-skills/howls-teacher-skills/install.sh -g                            # hoặc cài user-level: ~/.claude/skills + ~/.config/howls/config.json
 ```
 
 Không hỏi tương tác:
@@ -53,15 +53,15 @@ bash install.sh --teacher "GV Nguyễn Văn A" --brand "LỚP TOÁN THẦY A" --
 Cách khác — cài trực tiếp bằng `npx skills` cho một agent (chỉ chép skill, không cài deps/signature):
 
 ```bash
-npx skills add <owner>/howls-teacher-skills --skill '*' -a codex     # đổi -a theo bảng trên (-g: user-level)
-bash install.sh --no-npx                                              # rồi cài deps + signature
+npx skills add https://scm.howlpendragon.io.vn/howlpendragon/howls-skills --skill '*' -a codex   # đổi -a theo bảng trên (-g: user-level); repo có thêm skill howls-claude-init, dùng -s để chọn riêng
+bash howls-skills/howls-teacher-skills/install.sh --no-npx                                              # rồi cài deps + signature
 ```
 
 Lưu ý: `openclaw` cài vào `skills/` ở scope project — đừng chạy lệnh này ngay trong thư mục repo (trùng `skills/` nguồn), chạy từ thư mục dự án của bạn.
 
 ```bash
 # Dạng Claude Code plugin
-claude plugin marketplace add ./howls-teacher-skills
+claude plugin marketplace add ./howls-skills/howls-teacher-skills
 claude plugin install howls-teacher@howls-teacher-skills
 ```
 
