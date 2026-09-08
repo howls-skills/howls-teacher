@@ -36,6 +36,9 @@ def inspect(path: Path):
         "page_break_count": body.count('w:type="page"'),
         "bai_labels_in_de": sorted(set(int(x) for x in re.findall(r"\bBài (\d+)\s*[.(:]", de))),
         "cau_labels_in_de": sorted(set(int(x) for x in re.findall(r"\bCâu (\d+)\s*[.(:]", de))),
+        "mcq_tables_1x4": len(re.findall(r"<w:tbl>(?:(?!</w:tbl>).)*?<w:tblGrid>(?:<w:gridCol[^>]*/>){4}</w:tblGrid>", body, re.S)),
+        "mcq_tables_2x2": len(re.findall(r"<w:tbl>(?:(?!</w:tbl>).)*?<w:tblGrid>(?:<w:gridCol[^>]*/>){2}</w:tblGrid>", body, re.S)),
+        "student_line": next((l for l in text.splitlines() if l.startswith("Họ và tên")), ""),
         "n_chars": len(text),
         "text": text,
     }

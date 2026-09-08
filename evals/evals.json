@@ -43,7 +43,9 @@
         "Header docx chứa 'GV Nguyễn Văn A'; không 'LỚP TOÁN THẦY HOWL'",
         "Chỉ mức nhận biết – thông hiểu, trong phạm vi bài 1–3 Toán 6 KNTT; không lũy thừa/chia hết/số âm",
         "Đáp án đúng: mỗi câu đúng một phương án, kiểm tra lại toàn bộ",
-        "Lời giải giải thích vì sao nhiễu sai theo NỘI DUNG phương án (không dùng chữ cái A/B/C/D vì phương án hoán vị giữa 2 mã)"
+        "Lời giải giải thích vì sao nhiễu sai theo NỘI DUNG phương án (không dùng chữ cái A/B/C/D vì phương án hoán vị giữa 2 mã)",
+        "Câu trắc nghiệm có phương án ngắn (số, ký hiệu): 4 phương án xếp trên cùng một dòng (inspect: mcq_tables_1x4 > 0); phương án dài mới xếp 2×2",
+        "Dòng 'Họ và tên' đủ dài để viết tên (≥ 60 dấu chấm), có Lớp và Điểm"
       ]
     },
     {
@@ -87,7 +89,33 @@
         "Đáp án đúng: kiểm tra lại 16 câu TN và mọi bài tự luận (bao gồm câu chặn điểm 10)",
         "File đáp án có bảng đáp án từng mã, thang điểm, phân bố nội dung (có mức độ) và hướng dẫn giải tự luận có biểu điểm",
         "Header docx 'GV Nguyễn Văn A'; không highlight/màu nền",
-        "Lời giải TN giải thích nhiễu theo nội dung phương án, không theo chữ cái"
+        "Lời giải TN giải thích nhiễu theo nội dung phương án, không theo chữ cái",
+        "Câu trắc nghiệm có phương án ngắn (số, ký hiệu): 4 phương án xếp trên cùng một dòng (inspect: mcq_tables_1x4 > 0); phương án dài mới xếp 2×2",
+        "Dòng 'Họ và tên' đủ dài để viết tên (≥ 60 dấu chấm), có Lớp và Điểm"
+      ]
+    },
+    {
+      "id": 4,
+      "name": "exam-45p-toan6-ch1-2-two-codes",
+      "skill": "math-worksheet",
+      "prompt": "Ra đề kiểm tra 45 phút Toán 6 (Kết nối tri thức) sau khi học xong chương I Tập hợp các số tự nhiên và chương II Tính chia hết trong tập hợp các số tự nhiên: 16 câu trắc nghiệm × 0,25 điểm = 4 điểm, phần tự luận 6 điểm gồm 3–4 bài có điểm từng bài và có câu chặn điểm 10, 2 mã đề chẵn lẻ tương đương, đáp án file riêng. Xuất .docx, header GV Nguyễn Văn A. Cứ làm luôn, không cần hỏi lại.",
+      "expected_output": "2 đề .docx (mã 01 lẻ, 02 chẵn, cùng bộ câu) + file đáp án. Đề: đầu đề không ghi tên chương; PHẦN I TN 16 câu có dòng 'Chọn chữ cái … (16 câu × 0,25 điểm = 4 điểm)', phương án ngắn xếp 1 dòng; PHẦN II tự luận 'Bài N (xđ):' tổng 6 điểm, bài cuối VDC chặn điểm 10, mỗi bài có dòng chấm; nội dung chỉ chương I–II Toán 6 KNTT (tập hợp, ghi số tự nhiên, phép tính, lũy thừa, thứ tự thực hiện, quan hệ chia hết, dấu hiệu chia hết 2/3/5/9, số nguyên tố, ƯCLN, BCNN); đáp án đúng.",
+      "files": [],
+      "assertions": [
+        "Có 2 đề .docx (mã 01/02, lẻ/chẵn) + 1 file đáp án riêng",
+        "Mỗi đề: PHẦN trắc nghiệm đúng 16 câu, mở đầu bằng dòng 'Chọn chữ cái đứng trước câu trả lời đúng nhất (16 câu × 0,25 điểm = 4 điểm)'",
+        "Phần tự luận 3–4 bài, mỗi bài ghi điểm dạng 'Bài N (xđ):', tổng điểm tự luận = 6",
+        "Mỗi bài tự luận có các dòng chấm '……' để học sinh làm bài (≥ 3 dòng/bài)",
+        "Bài tự luận cuối là câu chặn điểm 10: mức VDC, 0,5–1 điểm, khó hơn rõ rệt các bài trước",
+        "Đầu đề KHÔNG ghi tên chương/bài/phạm vi kiến thức; có tên đề, 'Môn: Toán – Lớp 6', mã đề (ĐỀ LẺ/ĐỀ CHẴN hoặc 01/02), thời gian 45 phút, dòng họ tên/điểm",
+        "Hai mã đề cùng bộ câu; trắc nghiệm khác thứ tự/phương án; tự luận cùng thứ tự; đáp án TN rải đều mỗi mã (không chữ cái nào > 6/16)",
+        "Nội dung trong phạm vi Toán 6 KNTT chương I (tập hợp, số tự nhiên, phép tính, lũy thừa, thứ tự thực hiện phép tính) và chương II (quan hệ chia hết, dấu hiệu chia hết 2/3/5/9, số nguyên tố, ƯCLN, BCNN); KHÔNG số nguyên âm, phân số, hình học",
+        "Đáp án đúng: kiểm tra lại 16 câu TN và mọi bài tự luận (bao gồm câu chặn điểm 10)",
+        "File đáp án có bảng đáp án từng mã, thang điểm, phân bố nội dung (có mức độ) và hướng dẫn giải tự luận có biểu điểm",
+        "Header docx 'GV Nguyễn Văn A'; không highlight/màu nền",
+        "Lời giải TN giải thích nhiễu theo nội dung phương án, không theo chữ cái",
+        "Câu trắc nghiệm có phương án ngắn (số, ký hiệu): 4 phương án xếp trên cùng một dòng (inspect: mcq_tables_1x4 > 0); phương án dài mới xếp 2×2",
+        "Dòng 'Họ và tên' đủ dài để viết tên (≥ 60 dấu chấm), có Lớp và Điểm"
       ]
     }
   ]
