@@ -18,6 +18,7 @@ import copy
 import json
 import random
 import re
+from fractions import Fraction
 import sys
 from pathlib import Path
 
@@ -52,7 +53,7 @@ class Numbering:
         return f"{prefix} {self.n[prefix]}."
 
 
-_LETTER_REF = re.compile(r"(?<![A-Za-zÀ-ỹ0-9])[A-D]\s*(sai|đúng|là lỗi|:\s*(lỗi|sai|nhầm|quên))", re.I)
+_LETTER_REF = re.compile(r"(?<![A-Za-zÀ-ỹ0-9])[A-D]\s*(?i:sai|đúng|là lỗi|:\s*(lỗi|sai|nhầm|quên))")  # chỉ chữ HOA A–D, tránh bắt biến a, b, c
 
 
 def balance_mcq(data, seed="howls"):
@@ -121,7 +122,14 @@ def render_notes(doc, data, title="A. KIẾN THỨC CẦN NHỚ"):
 
 
 def _fmt_pts(x):
-    return (f"{x:g}" if isinstance(x, (int, float)) else str(x)).replace(".", ",")
+    """0.25 -> '0,25'; 2/3 (0.6667) -> '2/3'; chuỗi giữ nguyên (VD "2/3")."""
+    if isinstance(x, str):
+        return x
+    from fractions import Fraction
+    fr = Fraction(x).limit_denominator(12)
+    if abs(float(fr) - x) < 1e-6 and fr.denominator not in (1, 2, 4, 5, 10, 20, 100):
+        return f"{fr.numerator}/{fr.denominator}"
+    return f"{x:g}".replace(".", ",")
 
 
 def exam_space(p):
@@ -168,7 +176,7 @@ def section_intro(sec, is_exam):
         pts = probs[0]["points"]
     total = None
     if pts is not None:
-        total = round(float(pts) * len(probs), 2)
+        total = round(float(Fraction(str(pts)) if isinstance(pts, str) and "/" in str(pts) else pts) * len(probs), 2)
     if kind == "mcq":
         if pts is None:
             return "Chọn chữ cái đứng trước câu trả lời đúng nhất."
