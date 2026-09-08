@@ -2,6 +2,18 @@
 
 Format theo [Keep a Changelog](https://keepachangelog.com), version theo [Semantic Versioning](https://semver.org).
 
+## [1.1.0] - 2026-09-08
+
+### Added
+- Marketplace `howls-skills` ở root repo (`.claude-plugin/marketplace.json`, track git) khai báo 2 plugin `howls-claude-init` và `howls-teacher` với danh sách skill tường minh: `npx skills add <repo>.git` tìm thấy đủ 8 skill không cần `--full-depth`, màn hình chọn tương tác gom nhóm "Howls Teacher" để bấm một lần lấy cả bộ.
+- `claude plugin marketplace add <url repo>` rồi `claude plugin install howls-teacher@howls-skills` dùng được với clone mới; `.claude-plugin/plugin.json` được track lại.
+
+### Changed
+- Lệnh cài plugin đổi thành `howls-teacher@howls-skills` (trước là `@howls-teacher-skills`); `install.sh --plugin` đăng ký marketplace root thay vì marketplace con (đã xoá).
+
+### Fixed
+- README và `install.sh` ghi đúng tên 8 skill để dùng với `-s`; `howls-teacher-skills` là tên package, không phải tên skill nên `--skill howls-teacher-skills` không cài được.
+
 ## [1.0.1] - 2026-09-08
 
 ### Fixed

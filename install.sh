@@ -11,8 +11,10 @@
 #   bash install.sh --copy               # copy thay vì symlink/npx (khi không dùng npx skills)
 #   bash install.sh --no-deps            # bỏ qua pip install
 #
-# Cũng chạy được qua:  npx skills add <owner>/howls-teacher-skills --skill '*' -a claude-code   (thêm -g nếu muốn user-level)
-# (npx skills chỉ cài SKILL.md; vẫn cần chạy install.sh --no-npx để cài deps + signature).
+# Cũng chạy được qua npx skills (chỉ chép SKILL.md; vẫn cần install.sh --no-npx để cài deps + signature):
+#   npx skills add https://scm.howlpendragon.io.vn/howlpendragon/howls-skills.git -a claude-code   # tương tác: chọn header nhóm "Howls Teacher" để lấy cả bộ
+#   ... -s howls-core howls-signature math-knowledge math-mcq math-essay math-worksheet math-lesson-plan math-solver-grader   # không tương tác
+#   -s '*' cài cả howls-claude-init; thêm -g nếu muốn user-level.
 # Chạy từ thư mục dự án của bạn (nơi đặt tài liệu). Chạy ngay trong thư mục repo => symlink (dev).
 set -euo pipefail
 
@@ -159,9 +161,9 @@ if [ "$COPY" -eq 1 ]; then
 fi
 
 if [ "$PLUGIN" -eq 1 ] && command -v claude >/dev/null 2>&1; then
-  say "Đăng ký marketplace local và cài plugin"
-  claude plugin marketplace add "$HERE" || true
-  claude plugin install howls-teacher@howls-teacher-skills || true
+  say "Đăng ký marketplace howls-skills (root repo) và cài plugin howls-teacher"
+  claude plugin marketplace add "$HERE/.." || true
+  claude plugin install howls-teacher@howls-skills || true
 fi
 
 # ---- 3. Signature ----

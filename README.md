@@ -53,16 +53,17 @@ bash install.sh --teacher "GV Nguyễn Văn A" --brand "LỚP TOÁN THẦY A" --
 Cách khác — cài trực tiếp bằng `npx skills` cho một agent (chỉ chép skill, không cài deps/signature):
 
 ```bash
-npx skills add https://scm.howlpendragon.io.vn/howlpendragon/howls-skills.git --full-depth --skill '*' -a codex   # đổi -a theo bảng trên (-g: user-level); repo có thêm skill howls-claude-init, dùng -s để chọn riêng
-bash howls-skills/howls-teacher-skills/install.sh --no-npx                                              # rồi cài deps + signature
+npx skills add https://scm.howlpendragon.io.vn/howlpendragon/howls-skills.git -a codex   # tương tác: bấm space trên header nhóm "Howls Teacher" để chọn cả bộ; đổi -a theo bảng trên (-g: user-level)
+npx skills add https://scm.howlpendragon.io.vn/howlpendragon/howls-skills.git -a codex -s howls-core howls-signature math-knowledge math-mcq math-essay math-worksheet math-lesson-plan math-solver-grader   # không tương tác; -s '*' cài kèm cả howls-claude-init
+bash howls-skills/howls-teacher-skills/install.sh --no-npx                                # rồi cài deps + signature
 ```
 
 Lưu ý: `openclaw` cài vào `skills/` ở scope project — đừng chạy lệnh này ngay trong thư mục repo (trùng `skills/` nguồn), chạy từ thư mục dự án của bạn.
 
 ```bash
-# Dạng Claude Code plugin
-claude plugin marketplace add ./howls-skills/howls-teacher-skills
-claude plugin install howls-teacher@howls-teacher-skills
+# Dạng Claude Code plugin (marketplace howls-skills nằm ở root repo)
+claude plugin marketplace add https://scm.howlpendragon.io.vn/howlpendragon/howls-skills.git   # hoặc ./howls-skills nếu đã clone
+claude plugin install howls-teacher@howls-skills
 ```
 
 Signature mặc định theo dự án: `./howls.config.json` (xem `skills/howls-core/assets/config.example.json`); user-level: `~/.config/howls/config.json` (fallback), dùng chung cho mọi agent. Đổi bất cứ lúc nào bằng cách nói với Claude ("ký tên GV Trần Thị B, thêm Zalo 09xx", "dùng tên này cho mọi dự án") — skill `howls-signature` tự ghi config; hoặc `bash install.sh --reconfigure`.
