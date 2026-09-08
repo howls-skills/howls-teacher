@@ -1,14 +1,14 @@
-# HANDOFF — howls-teacher-skills (cập nhật 2026-09-08)
+# HANDOFF — howls-teacher-skills (cập nhật 2026-09-08, phiên 2)
 
 Tài liệu bàn giao để phiên Claude Code khác (tài khoản khác) tiếp tục. Đọc file này trước, sau đó đọc `README.md` và `skills/howls-core/SKILL.md`.
 
 ## 1. Trạng thái hiện tại
 
-- **Repo**: `/Users/howlpendragon/Documents/Day_hoc/howls-teacher-skills/` — phiên bản `0.3.0` (chưa có git; cân nhắc `git init` trước khi làm tiếp).
+- **Repo**: `/Users/howlpendragon/Documents/Day_hoc/howls-teacher-skills/` — phiên bản `0.3.0`, đã có git (branch `main`). Phiên 2 đã **đổi tên toàn bộ `calcifer` → `howls`** (skill `howls-core`, module `howls_docx.py`, config `howls.config.json` / `~/.config/howls/`, env `HOWLS_CONFIG`, plugin `howls-teacher@howls-teacher-skills`). Thư mục workspace eval vẫn tên cũ `calcifer-teacher-skills-workspace` (giữ để viewer/iteration cũ không gãy).
 - **7 skill** đã hoàn chỉnh trong `skills/`: `howls-core`, `math-knowledge`, `math-mcq`, `math-essay`, `math-worksheet`, `math-lesson-plan`, `math-solver-grader`. `claude plugin validate .` pass; `npx skills add . -l` liệt kê đủ 7.
-- **Đã cài** vào máy này: `bash install.sh --no-deps` → copy vào `~/.claude-work/skills/` (máy này dùng `CLAUDE_CONFIG_DIR=~/.claude-work`). Mỗi lần sửa skill phải chạy lại `bash install.sh --no-deps` để cập nhật bản cài.
-- **Chưa nhập signature**: `~/.config/howls/config.json` chưa tồn tại. Thầy muốn tự nhập: `python3 skills/howls-core/scripts/config.py --init` (tên GV: `GV Nguyễn Văn A`; brand `LỚP TOÁN THẦY HOWL` nhưng brand mặc định **không in** trên tài liệu).
-- **Eval workspace**: `/Users/howlpendragon/Documents/Day_hoc/howls-teacher-skills-workspace/` (ngoài repo). Có `howls.config.json` tạm để chạy eval mà không đụng `~/.config`.
+- **Cài đặt** (quyết định phiên 2): mặc định **scope project** — chạy `bash <repo>/install.sh` từ thư mục dự án (VD `~/Documents/Day_hoc/Toan`) ⇒ copy/npx vào `<dự án>/.claude/skills/` và signature ghi `<dự án>/howls.config.json`; `-g/--global` mới cài `~/.claude/skills` + `~/.config/howls/config.json`. Chạy trong thư mục repo sẽ bị chặn. Phiên 1 từng cài vào `~/.claude-work/skills/` (bản cũ tên calcifer, nên xoá: `rm -rf ~/.claude-work/skills/{calcifer-core,math-*}`). Phiên 2 dùng `~/.claude` (không đặt `CLAUDE_CONFIG_DIR`). Mỗi lần sửa skill phải chạy lại install để cập nhật bản cài.
+- **Chưa nhập signature thật**: thầy tự nhập trong thư mục dự án: `python3 <repo>/skills/howls-core/scripts/config.py --init` (ghi `./howls.config.json`; thêm `--global` nếu muốn user-level). Tên GV lấy từ config (VD `GV Nguyễn Văn A`); brand tuỳ thầy, mặc định **không in** trên tài liệu.
+- **Eval workspace**: `/Users/howlpendragon/Documents/Day_hoc/calcifer-teacher-skills-workspace/` (ngoài repo). Có `howls.config.json` (và bản cũ `calcifer.config.json`) tạm để chạy eval mà không đụng config thật.
 
 ## 2. Kết quả eval đến nay
 
@@ -17,6 +17,15 @@ Tài liệu bàn giao để phiên Claude Code khác (tài khoản khác) tiếp
 | 1 | phiếu tổng–tỉ / đề 15' / giáo án + phân hóa | 30/30 | 23/30 | assertion cũ |
 | 2 | như trên, assertion viết lại theo feedback thầy | 36/36 | 23/36 | viewer đã xem, feedback đã nhận |
 | 3 | đề 15' (eval 1) + đề 45' Toán 8 (eval 3, mới) | 21/21 (eval 1: 9/9, eval 3: 12/12) | 12/21 (6/9, 6/12) | benchmark + viewer đã tạo; **thầy chưa duyệt vòng 3** |
+
+**2b. Trigger eval (phiên 2, 2026-09-08)** — `math-worksheet`, harness skill-creator đã vá, `claude-sonnet-5`, 20 câu (12 train / 8 test), 3 lượt/câu:
+
+| Vòng | Train (36 lượt) | Test (24 lượt) | Ghi chú |
+|---|---|---|---|
+| 1 (description cũ) | 31/36, recall 72%, precision 100% | 22/24 | fail: "từ ảnh đề… làm lại đề chẵn lẻ", "thêm 5 bài tương tự bài 7" |
+| 2 (description mới, **đã ghi vào SKILL.md**) | 35/36, recall 94%, precision 100% | 23/24 | loop dừng sớm: all_passed |
+
+Kết quả gốc: `evals/trigger/results/math-worksheet-2026-09-08.json`.
 
 Grader (subagent opus) tự giải lại mọi bài: toán đúng 100% ở mọi lượt; delta đến từ kỷ luật trình bày và quy trình.
 
@@ -28,22 +37,27 @@ Grader (subagent opus) tự giải lại mọi bài: toán đúng 100% ở mọi
 4. Feedback vòng 1 (đã làm): phiếu chỉ **1 tiêu đề căn giữa**, không brand, không dòng họ tên (trừ đề kiểm tra); **không chừa dòng trống**; đáp án trắc nghiệm **rải đều A/B/C/D** kể cả câu mẫu (script tự hoán vị phương án, giữ nội dung); đáp án ghi **vị trí ở tài liệu gốc** (`source_ref` → "(nguồn: …)"); workflow **explore → draft → check → approval → artifact → verify**; **tin SGK tuyệt đối**, tài liệu tham khảo phải giải lại; tách skill trắc nghiệm / tự luận; kho kiến thức chia theo cấp (tiểu học/THCS/THPT/ĐH) và mạch (đại số/hình/giải tích/XSTK).
 5. Feedback vòng 2 về **đề kiểm tra** (đã làm): 3 loại đề — 15' (chỉ TN, NB–TH, bài vừa học), 45' (TN 16×0,25 = 4đ + TL 6đ, 1–2 chương gần, **câu chặn điểm 10**), định kỳ (format hiện hành, cả kì/nửa kì); **ưu tiên tài liệu tham khảo**, bài tự soạn phải có preview được duyệt; mặc định **2 mã 01 (lẻ) / 02 (chẵn)**, độ khó tương đương; tự luận có **dòng chấm `……`** để làm bài và ghi điểm `Bài 1 (2đ):`; **không ghi tên chương/bài/phạm vi** trên đề; TN có dòng "Chọn chữ cái đứng trước câu trả lời đúng nhất (16 câu × 0,25 điểm = 4 điểm)".
 
+6. Phiên 2 (2026-09-08): đổi tên toàn bộ `calcifer` → `howls`; **cài skill mặc định scope project** (`./.claude/skills`, agent claude-code), `-g` mới user-level; **config mặc định scope project** (`./howls.config.json`), `~/.config/howls/config.json` chỉ là fallback; tên GV/brand luôn lấy từ config, không hard-code.
+
 ## 4. Việc đang dở / bước tiếp theo
 
 1. **Nhận feedback vòng 3**: viewer đã mở tại http://localhost:3117 (`generate_review.py iteration-3 --previous-workspace iteration-2`). Khi thầy bấm "Submit All Reviews" ⇒ `iteration-3/feedback.json`. Đọc, sửa skill, chạy vòng 4 theo quy trình ở mục 7. Nếu viewer tắt: chạy lại lệnh dưới.
    ```bash
-   SC=~/.claude-work/plugins/cache/claude-plugins-official/skill-creator/*/skills/skill-creator
-   W=~/Documents/Day_hoc/howls-teacher-skills-workspace
+   SC=~/.claude/plugins/cache/claude-plugins-official/skill-creator/*/skills/skill-creator
+   W=~/Documents/Day_hoc/calcifer-teacher-skills-workspace
    python3 $SC/eval-viewer/generate_review.py $W/iteration-3 --skill-name howls-teacher-skills \
      --benchmark $W/iteration-3/benchmark.json --previous-workspace $W/iteration-2 &
    ```
-2. **Tối ưu description** (chưa chạy): bộ 20 câu ở `evals/trigger/math-worksheet.json`; trang duyệt HTML đã mở cho thầy (export ra `~/Downloads/eval_set.json`). Chạy:
+2. **Tối ưu description** `math-worksheet` — **đã xong** (mục 2b). Bộ 20 câu ở `evals/trigger/math-worksheet.json` (thầy đã duyệt, trùng `~/Downloads/eval_set.json`). Phiên 2 đã chạy — kết quả ở mục 2b. Cách chạy (từ một thư mục tạm có `.claude/` để command file tạm không rơi vào `~/.claude/commands`):
    ```bash
-   cd $SC && python -m scripts.run_loop --eval-set <eval_set.json> \
-     --skill-path ~/Documents/Day_hoc/howls-teacher-skills/skills/math-worksheet \
-     --model <model id của phiên> --max-iterations 5 --verbose
+   SC=~/.claude/plugins/cache/claude-plugins-official/skill-creator/*/skills/skill-creator
+   mkdir -p /tmp/trigger/.claude && cd /tmp/trigger
+   cp -R $SC/scripts /tmp/trigger/patched/scripts && patch -d /tmp/trigger/patched -p0 < <repo>/evals/trigger/skill-creator-run_eval.patch
+   PYTHONPATH=/tmp/trigger/patched python3 -m scripts.run_loop --eval-set <repo>/evals/trigger/math-worksheet.json \
+     --skill-path <repo>/skills/math-worksheet --model claude-sonnet-5 \
+     --max-iterations 5 --timeout 150 --num-workers 5 --results-dir /tmp/trigger/results --report none --verbose
    ```
-   Lấy `best_description` ghi vào frontmatter `skills/math-worksheet/SKILL.md`. Có thể làm tương tự cho `math-lesson-plan`, `math-solver-grader` (cần viết bộ trigger riêng).
+   **Bắt buộc vá harness** (`evals/trigger/skill-creator-run_eval.patch`): `run_eval.py` gốc cho N worker dùng chung `.claude/commands/`, model gọi command của worker khác ⇒ chỉ 1/N lượt được đếm ⇒ recall giả ≈ 17% với 5 worker (đã tái hiện: 5 process cùng gọi `math-worksheet-skill-02286a1f`). Bản vá cho mỗi lượt một project root tạm riêng. **`--timeout 150`** vì máy này có 7 hook SessionStart làm `claude -p` khởi động chậm. Có thể làm tương tự cho `math-lesson-plan`, `math-solver-grader` (cần viết bộ trigger riêng, thầy duyệt câu hỏi trước).
 3. **Nhập signature thật** (thầy tự làm) rồi chạy thử một lệnh thật trong Claude Code: "soạn phiếu 10 bài hiệu – tỉ lớp 5".
 4. Việc thầy có thể muốn tiếp: bộ skill Tin học dùng lại `howls-core` (`skills/tin-knowledge/`, `skills/tin-worksheet/`), đề định kỳ THPT theo cấu trúc 2025 (đã có reference, chưa có eval), đóng gói `.skill` (`python -m scripts.package_skill <skill-dir>`).
 
@@ -75,6 +89,7 @@ Quy ước tham chiếu chéo giữa skill: đường dẫn tương đối `../<
 - Aggregate script của skill-creator lấy tokens từ `execution_metrics.output_chars` nếu `grading.json.timing` không có `total_tokens`; sau khi grade, chạy đoạn Python chèn `total_tokens` từ `timing.json` vào `grading.json` rồi sửa lại `benchmark.json` (xem cách làm ở iteration-2: `run_summary[cfg].tokens`, `runs[].result.tokens`).
 - Cấu trúc workspace mỗi vòng: `iteration-N/eval-<id>-<name>/{eval_metadata.json, with_skill/, without_skill/}`, mỗi config có `eval_metadata.json` + `run-1/{outputs/, timing.json, inspect.json, grading.json}`. Subagent chạy eval nhận: skill path, `--config` trỏ `workspace/howls.config.json`, prompt kết bằng "Cứ làm luôn, không cần hỏi lại." để bỏ bước approval.
 - Chương trình đã rà theo SGK KNTT: tổng–tỉ/hiệu–tỉ thuộc **lớp 5**, dấu hiệu chia hết **lớp 6**, quy tắc chuyển vế gọi tên ở **lớp 7**, lớp 3 có công thức diện tích HCN/HV. Không còn số phức trong chương trình 2018.
+- **Bẫy trigger eval**: khi tài khoản chạm "session limit" (`claude -p` trả về text "You've hit your session limit · resets …"), harness `run_eval.py` đếm là *không trigger* ⇒ recall giả (0–17%), precision vẫn 100%. Dấu hiệu: Train chạy nhanh bất thường (~20s/câu) và recall thấp dù description tốt. Kiểm tra bằng `claude -p "ok" --model claude-sonnet-5` trước khi chạy loop; chờ reset rồi chạy lại từ đầu.
 - Memory của phiên trước (Claude Code tài khoản này) nằm ở `~/.claude-work/projects/-Users-howlpendragon-Documents-Day-hoc/memory/` — tài khoản khác không có; nội dung chính đã gom vào mục 3 và 6 của file này.
 
 ## 7. Quy trình chạy một vòng eval (đã dùng 3 vòng)
