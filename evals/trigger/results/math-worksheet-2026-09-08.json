@@ -1,0 +1,565 @@
+{
+  "exit_reason": "all_passed (iteration 2)",
+  "original_description": "L\u1eafp r\u00e1p v\u00e0 xu\u1ea5t phi\u1ebfu b\u00e0i t\u1eadp, b\u00e0i t\u1eadp v\u1ec1 nh\u00e0, \u0111\u1ec1 ki\u1ec3m tra (15 ph\u00fat, gi\u1eefa k\u00ec, cu\u1ed1i k\u00ec, kh\u1ea3o s\u00e1t, nhi\u1ec1u m\u00e3 \u0111\u1ec1), \u0111\u1ec1 c\u01b0\u01a1ng \u00f4n t\u1eadp m\u00f4n To\u00e1n ti\u1ebfng Vi\u1ec7t l\u1edbp 1\u201312 theo Ch\u01b0\u01a1ng tr\u00ecnh GDPT 2018 th\u00e0nh file .docx \u0111\u00fang quy c\u00e1ch l\u1edbp h\u1ecdc th\u00eam v\u1edbi signature gi\u00e1o vi\u00ean \u2014 d\u00f9ng math-mcq cho ph\u1ea7n tr\u1eafc nghi\u1ec7m, math-essay cho ph\u1ea7n t\u1ef1 lu\u1eadn, math-knowledge cho ch\u01b0\u01a1ng tr\u00ecnh, math-solver-grader \u0111\u1ec3 ki\u1ec3m ch\u1ee9ng \u0111\u00e1p \u00e1n. D\u00f9ng skill n\u00e0y b\u1ea5t c\u1ee9 khi n\u00e0o ng\u01b0\u1eddi d\u00f9ng nh\u1eafc b\u00e0i t\u1eadp to\u00e1n, \u0111\u1ec1 to\u00e1n, phi\u1ebfu b\u00e0i t\u1eadp, \u0111\u1ec1 ki\u1ec3m tra, \u00f4n t\u1eadp, d\u1ea1y th\u00eam, gia s\u01b0, \"h\u1ecdc sinh l\u1edbp X\", \"ra \u0111\u1ec1\", \"so\u1ea1n b\u00e0i t\u1eadp\", \"t\u1ea1o \u0111\u1ec1 ch\u1eb5n l\u1ebb\", \"in cho h\u1ecdc sinh\", ho\u1eb7c c\u00e1c ch\u1ee7 \u0111\u1ec1 to\u00e1n ph\u1ed5 th\u00f4ng Vi\u1ec7t Nam (t\u1ed5ng\u2013t\u1ec9, hi\u1ec7u\u2013t\u1ec9, chuy\u1ec3n \u0111\u1ed9ng \u0111\u1ec1u, t\u1ec9 s\u1ed1 ph\u1ea7n tr\u0103m, ph\u00e2n s\u1ed1, t\u00ecm x, s\u1ed1 nguy\u00ean, h\u1eb1ng \u0111\u1eb3ng th\u1ee9c, ph\u01b0\u01a1ng tr\u00ecnh, h\u1ec7 ph\u01b0\u01a1ng tr\u00ecnh, h\u00ecnh h\u1ecdc, \u0111\u1ea1o h\u00e0m, t\u00edch ph\u00e2n, x\u00e1c su\u1ea5t\u2026) \u2014 k\u1ec3 c\u1ea3 khi kh\u00f4ng n\u00f3i r\u00f5 ch\u1eef \"b\u00e0i t\u1eadp\" hay \"file\". C\u00f3 \u0111\u1ec1 m\u1eabu / SGK k\u00e8m theo th\u00ec c\u00e0ng ph\u1ea3i d\u00f9ng skill n\u00e0y \u0111\u1ec3 gi\u1eef nguy\u00ean n\u1ed9i dung m\u1eabu. Kh\u00f4ng d\u00f9ng cho gi\u00e1o \u00e1n (math-lesson-plan) hay ch\u1ec9 gi\u1ea3i/ch\u1ea5m m\u1ed9t b\u00e0i (math-solver-grader).",
+  "best_description": "L\u1eafp r\u00e1p v\u00e0 xu\u1ea5t phi\u1ebfu b\u00e0i t\u1eadp, b\u00e0i t\u1eadp v\u1ec1 nh\u00e0, \u0111\u1ec1 ki\u1ec3m tra (15 ph\u00fat, gi\u1eefa k\u00ec, cu\u1ed1i k\u00ec, kh\u1ea3o s\u00e1t, nhi\u1ec1u m\u00e3 \u0111\u1ec1), \u0111\u1ec1 c\u01b0\u01a1ng \u00f4n t\u1eadp m\u00f4n To\u00e1n ti\u1ebfng Vi\u1ec7t l\u1edbp 1\u201312 theo Ch\u01b0\u01a1ng tr\u00ecnh GDPT 2018 th\u00e0nh file .docx \u0111\u00fang quy c\u00e1ch l\u1edbp h\u1ecdc th\u00eam v\u1edbi signature gi\u00e1o vi\u00ean \u2014 d\u00f9ng math-mcq cho ph\u1ea7n tr\u1eafc nghi\u1ec7m, math-essay cho ph\u1ea7n t\u1ef1 lu\u1eadn, math-knowledge cho ch\u01b0\u01a1ng tr\u00ecnh, math-solver-grader \u0111\u1ec3 ki\u1ec3m ch\u1ee9ng \u0111\u00e1p \u00e1n. D\u00f9ng skill n\u00e0y b\u1ea5t c\u1ee9 khi n\u00e0o ng\u01b0\u1eddi d\u00f9ng nh\u1eafc b\u00e0i t\u1eadp to\u00e1n, \u0111\u1ec1 to\u00e1n, phi\u1ebfu b\u00e0i t\u1eadp, \u0111\u1ec1 ki\u1ec3m tra, \u00f4n t\u1eadp, d\u1ea1y th\u00eam, gia s\u01b0, \"h\u1ecdc sinh l\u1edbp X\", \"ra \u0111\u1ec1\", \"so\u1ea1n b\u00e0i t\u1eadp\", \"t\u1ea1o \u0111\u1ec1 ch\u1eb5n l\u1ebb\", \"in cho h\u1ecdc sinh\", ho\u1eb7c c\u00e1c ch\u1ee7 \u0111\u1ec1 to\u00e1n ph\u1ed5 th\u00f4ng Vi\u1ec7t Nam (t\u1ed5ng\u2013t\u1ec9, hi\u1ec7u\u2013t\u1ec9, chuy\u1ec3n \u0111\u1ed9ng \u0111\u1ec1u, t\u1ec9 s\u1ed1 ph\u1ea7n tr\u0103m, ph\u00e2n s\u1ed1, t\u00ecm x, s\u1ed1 nguy\u00ean, h\u1eb1ng \u0111\u1eb3ng th\u1ee9c, ph\u01b0\u01a1ng tr\u00ecnh, h\u1ec7 ph\u01b0\u01a1ng tr\u00ecnh, h\u00ecnh h\u1ecdc, \u0111\u1ea1o h\u00e0m, t\u00edch ph\u00e2n, x\u00e1c su\u1ea5t\u2026) \u2014 k\u1ec3 c\u1ea3 khi kh\u00f4ng n\u00f3i r\u00f5 ch\u1eef \"b\u00e0i t\u1eadp\" hay \"file\". C\u00f3 \u0111\u1ec1 m\u1eabu / SGK k\u00e8m theo th\u00ec c\u00e0ng ph\u1ea3i d\u00f9ng skill n\u00e0y \u0111\u1ec3 gi\u1eef nguy\u00ean n\u1ed9i dung m\u1eabu. Kh\u00f4ng d\u00f9ng cho gi\u00e1o \u00e1n (math-lesson-plan) hay ch\u1ec9 gi\u1ea3i/ch\u1ea5m m\u1ed9t b\u00e0i (math-solver-grader).",
+  "best_score": "8/8",
+  "best_train_score": "10/12",
+  "best_test_score": "8/8",
+  "final_description": "D\u00f9ng khi so\u1ea1n ho\u1eb7c ch\u1ec9nh s\u1eeda phi\u1ebfu b\u00e0i t\u1eadp, BTVN, \u0111\u1ec1 ki\u1ec3m tra (15 ph\u00fat, gi\u1eefa k\u00ec, cu\u1ed1i k\u00ec, kh\u1ea3o s\u00e1t, nhi\u1ec1u m\u00e3 \u0111\u1ec1), \u0111\u1ec1 c\u01b0\u01a1ng \u00f4n t\u1eadp To\u00e1n ti\u1ebfng Vi\u1ec7t l\u1edbp 1\u201312 (GDPT 2018) ra file .docx chu\u1ea9n l\u1edbp h\u1ecdc th\u00eam, c\u00f3 signature gi\u00e1o vi\u00ean. G\u1ed3m c\u1ea3 vi\u1ec7c ch\u1ec9nh s\u1eeda/m\u1edf r\u1ed9ng phi\u1ebfu-\u0111\u1ec1 \u0111\u00e3 c\u00f3: th\u00eam b\u00e0i t\u01b0\u01a1ng t\u1ef1 b\u00e0i X, \u0111\u1ed5i ng\u1eef c\u1ea3nh gi\u1eef s\u1ed1 li\u1ec7u, l\u00e0m l\u1ea1i \u0111\u1ec1 ch\u1eb5n l\u1ebb ho\u1eb7c chuy\u1ec3n file .docx m\u1edbi t\u1eeb \u1ea3nh ch\u1ee5p/\u1ea3nh \u0111\u1ec1 c\u0169 m\u00e0 kh\u00f4ng \u0111\u1ed5i s\u1ed1 li\u1ec7u, th\u00eam m\u00e3 \u0111\u1ec1 m\u1edbi. D\u00f9ng cho m\u1ecdi y\u00eau c\u1ea7u ra \u0111\u1ec1, so\u1ea1n b\u00e0i t\u1eadp, \u00f4n t\u1eadp, d\u1ea1y th\u00eam, gia s\u01b0, \"h\u1ecdc sinh l\u1edbp X\", \"t\u1ea1o \u0111\u1ec1 ch\u1eb5n l\u1ebb\", \"in cho h\u1ecdc sinh\" \u2014 k\u1ec3 c\u1ea3 kh\u00f4ng n\u00f3i r\u00f5 \"b\u00e0i t\u1eadp\"/\"file\", k\u1ec3 c\u1ea3 khi ch\u1ec9 \u0111\u01b0a \u1ea3nh/\u0111\u1ec1 m\u1eabu/SGK v\u00e0 y\u00eau c\u1ea7u gi\u1eef nguy\u00ean n\u1ed9i dung r\u1ed3i xu\u1ea5t l\u1ea1i. N\u1ed9i b\u1ed9 g\u1ecdi math-mcq (tr\u1eafc nghi\u1ec7m), math-essay (t\u1ef1 lu\u1eadn), math-knowledge (ch\u01b0\u01a1ng tr\u00ecnh), math-solver-grader (ki\u1ec3m ch\u1ee9ng \u0111\u00e1p \u00e1n). KH\u00d4NG d\u00f9ng cho gi\u00e1o \u00e1n (math-lesson-plan) hay gi\u1ea3i/ch\u1ea5m m\u1ed9t b\u00e0i l\u1ebb kh\u00f4ng c\u1ea7n xu\u1ea5t file (math-solver-grader).",
+  "iterations_run": 2,
+  "holdout": 0.4,
+  "train_size": 12,
+  "test_size": 8,
+  "history": [
+    {
+      "iteration": 1,
+      "description": "L\u1eafp r\u00e1p v\u00e0 xu\u1ea5t phi\u1ebfu b\u00e0i t\u1eadp, b\u00e0i t\u1eadp v\u1ec1 nh\u00e0, \u0111\u1ec1 ki\u1ec3m tra (15 ph\u00fat, gi\u1eefa k\u00ec, cu\u1ed1i k\u00ec, kh\u1ea3o s\u00e1t, nhi\u1ec1u m\u00e3 \u0111\u1ec1), \u0111\u1ec1 c\u01b0\u01a1ng \u00f4n t\u1eadp m\u00f4n To\u00e1n ti\u1ebfng Vi\u1ec7t l\u1edbp 1\u201312 theo Ch\u01b0\u01a1ng tr\u00ecnh GDPT 2018 th\u00e0nh file .docx \u0111\u00fang quy c\u00e1ch l\u1edbp h\u1ecdc th\u00eam v\u1edbi signature gi\u00e1o vi\u00ean \u2014 d\u00f9ng math-mcq cho ph\u1ea7n tr\u1eafc nghi\u1ec7m, math-essay cho ph\u1ea7n t\u1ef1 lu\u1eadn, math-knowledge cho ch\u01b0\u01a1ng tr\u00ecnh, math-solver-grader \u0111\u1ec3 ki\u1ec3m ch\u1ee9ng \u0111\u00e1p \u00e1n. D\u00f9ng skill n\u00e0y b\u1ea5t c\u1ee9 khi n\u00e0o ng\u01b0\u1eddi d\u00f9ng nh\u1eafc b\u00e0i t\u1eadp to\u00e1n, \u0111\u1ec1 to\u00e1n, phi\u1ebfu b\u00e0i t\u1eadp, \u0111\u1ec1 ki\u1ec3m tra, \u00f4n t\u1eadp, d\u1ea1y th\u00eam, gia s\u01b0, \"h\u1ecdc sinh l\u1edbp X\", \"ra \u0111\u1ec1\", \"so\u1ea1n b\u00e0i t\u1eadp\", \"t\u1ea1o \u0111\u1ec1 ch\u1eb5n l\u1ebb\", \"in cho h\u1ecdc sinh\", ho\u1eb7c c\u00e1c ch\u1ee7 \u0111\u1ec1 to\u00e1n ph\u1ed5 th\u00f4ng Vi\u1ec7t Nam (t\u1ed5ng\u2013t\u1ec9, hi\u1ec7u\u2013t\u1ec9, chuy\u1ec3n \u0111\u1ed9ng \u0111\u1ec1u, t\u1ec9 s\u1ed1 ph\u1ea7n tr\u0103m, ph\u00e2n s\u1ed1, t\u00ecm x, s\u1ed1 nguy\u00ean, h\u1eb1ng \u0111\u1eb3ng th\u1ee9c, ph\u01b0\u01a1ng tr\u00ecnh, h\u1ec7 ph\u01b0\u01a1ng tr\u00ecnh, h\u00ecnh h\u1ecdc, \u0111\u1ea1o h\u00e0m, t\u00edch ph\u00e2n, x\u00e1c su\u1ea5t\u2026) \u2014 k\u1ec3 c\u1ea3 khi kh\u00f4ng n\u00f3i r\u00f5 ch\u1eef \"b\u00e0i t\u1eadp\" hay \"file\". C\u00f3 \u0111\u1ec1 m\u1eabu / SGK k\u00e8m theo th\u00ec c\u00e0ng ph\u1ea3i d\u00f9ng skill n\u00e0y \u0111\u1ec3 gi\u1eef nguy\u00ean n\u1ed9i dung m\u1eabu. Kh\u00f4ng d\u00f9ng cho gi\u00e1o \u00e1n (math-lesson-plan) hay ch\u1ec9 gi\u1ea3i/ch\u1ea5m m\u1ed9t b\u00e0i (math-solver-grader).",
+      "train_passed": 10,
+      "train_failed": 2,
+      "train_total": 12,
+      "train_results": [
+        {
+          "query": "Cho t\u00f4i 15 c\u00e2u tr\u1eafc nghi\u1ec7m nh\u1eadn bi\u1ebft th\u00f4ng hi\u1ec3u v\u1ec1 ph\u00e2n s\u1ed1 l\u1edbp 4 \u0111\u1ec3 ki\u1ec3m tra 15 ph\u00fat, hai m\u00e3 \u0111\u1ec1",
+          "should_trigger": true,
+          "trigger_rate": 1.0,
+          "triggers": 3,
+          "runs": 3,
+          "pass": true
+        },
+        {
+          "query": "t\u1eeb \u1ea3nh \u0111\u1ec1 to\u00e1n n\u00e0y (de_thu.jpg) l\u00e0m l\u1ea1i th\u00e0nh \u0111\u1ec1 ch\u1eb5n l\u1ebb c\u00f3 \u0111\u00e1p \u00e1n, \u0111\u1eebng \u0111\u1ed5i s\u1ed1 li\u1ec7u",
+          "should_trigger": true,
+          "trigger_rate": 0.3333333333333333,
+          "triggers": 1,
+          "runs": 3,
+          "pass": false
+        },
+        {
+          "query": "th\u1ea7y mu\u1ed1n th\u00eam 5 b\u00e0i t\u01b0\u01a1ng t\u1ef1 b\u00e0i 7 trong phi\u1ebfu t\u1ed5ng t\u1ec9 h\u00f4m qua, ng\u1eef c\u1ea3nh kh\u00e1c, \u0111\u00e1p s\u1ed1 \u0111\u1eb9p",
+          "should_trigger": true,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 3,
+          "pass": false
+        },
+        {
+          "query": "ra \u0111\u1ec1 gi\u1eefa k\u00ec 1 to\u00e1n 9 theo c\u1ea5u tr\u00fac tr\u01b0\u1eddng hi\u1ec7n nay 12 c\u00e2u tr\u1eafc nghi\u1ec7m 3 \u0111i\u1ec3m + t\u1ef1 lu\u1eadn 7 \u0111i\u1ec3m, ki\u1ebfn th\u1ee9c n\u1eeda \u0111\u1ea7u h\u1ecdc k\u00ec, c\u1ea7n c\u00e2u ch\u1eb7n \u0111i\u1ec3m 10",
+          "should_trigger": true,
+          "trigger_rate": 1.0,
+          "triggers": 3,
+          "runs": 3,
+          "pass": true
+        },
+        {
+          "query": "Th\u1ea7y c\u1ea7n ra \u0111\u1ec1 ki\u1ec3m tra 45 ph\u00fat to\u00e1n 7 ch\u01b0\u01a1ng t\u1ec9 l\u1ec7 th\u1ee9c, 16 c\u00e2u tr\u1eafc nghi\u1ec7m + 3 b\u00e0i t\u1ef1 lu\u1eadn, 2 m\u00e3 ch\u1eb5n l\u1ebb, xu\u1ea5t docx cho l\u1edbp h\u1ecdc th\u00eam nh\u00e9",
+          "should_trigger": true,
+          "trigger_rate": 1.0,
+          "triggers": 3,
+          "runs": 3,
+          "pass": true
+        },
+        {
+          "query": "so\u1ea1n gi\u00fap t\u00f4i phi\u1ebfu b\u00e0i t\u1eadp 10 b\u00e0i hi\u1ec7u t\u1ec9 l\u1edbp 5, c\u00f3 \u0111\u00e1p \u00e1n \u1edf cu\u1ed1i, in cho h\u1ecdc sinh",
+          "should_trigger": true,
+          "trigger_rate": 1.0,
+          "triggers": 3,
+          "runs": 3,
+          "pass": true
+        },
+        {
+          "query": "ch\u1ea5m b\u00e0i c\u1ee7a h\u1ecdc sinh trong \u1ea3nh bai_lam_minh.jpg xem em sai \u1edf b\u01b0\u1edbc n\u00e0o, nh\u1eadn x\u00e9t g\u1eedi ph\u1ee5 huynh",
+          "should_trigger": false,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 3,
+          "pass": true
+        },
+        {
+          "query": "gi\u1ea3i th\u00edch cho h\u1ecdc sinh kh\u00e1i ni\u1ec7m \u0111\u1ea1o h\u00e0m l\u00e0 g\u00ec b\u1eb1ng v\u00ed d\u1ee5 v\u1eadn t\u1ed1c, ng\u1eafn g\u1ecdn th\u00f4i",
+          "should_trigger": false,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 3,
+          "pass": true
+        },
+        {
+          "query": "d\u1ecbch sang ti\u1ebfng anh \u0111\u1ec1 to\u00e1n n\u00e0y \u0111\u1ec3 g\u1eedi cho trung t\u00e2m qu\u1ed1c t\u1ebf",
+          "should_trigger": false,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 3,
+          "pass": true
+        },
+        {
+          "query": "gi\u1ea3i gi\u00fap b\u00e0i n\u00e0y: t\u1ed5ng hai s\u1ed1 l\u00e0 48 s\u1ed1 l\u1edbn g\u1ea5p 3 s\u1ed1 b\u00e9, t\u00ecm hai s\u1ed1. gi\u1ea3i ki\u1ec3u l\u1edbp 5",
+          "should_trigger": false,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 3,
+          "pass": true
+        },
+        {
+          "query": "vi\u1ebft script python-docx t\u1ea1o b\u1ea3ng \u0111i\u1ec3m l\u1edbp 6A t\u1eeb file DSLop.xlsx, c\u1ed9t t\u00ean, \u0111i\u1ec3m gi\u1eefa k\u00ec, cu\u1ed1i k\u00ec, trung b\u00ecnh",
+          "should_trigger": false,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 3,
+          "pass": true
+        },
+        {
+          "query": "t\u00ednh gi\u00fap t\u1ed5ng ti\u1ec1n h\u1ecdc ph\u00ed th\u00e1ng n\u00e0y c\u1ee7a 18 h\u1ecdc sinh l\u1edbp to\u00e1n, m\u1ed7i em 600k, c\u00f3 3 em gi\u1ea3m 50%",
+          "should_trigger": false,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 3,
+          "pass": true
+        }
+      ],
+      "test_passed": 8,
+      "test_failed": 0,
+      "test_total": 8,
+      "test_results": [
+        {
+          "query": "so\u1ea1n \u0111\u1ec1 c\u01b0\u01a1ng \u00f4n t\u1eadp cu\u1ed1i k\u00ec 2 to\u00e1n 6 g\u1ed3m c\u00e1c d\u1ea1ng ph\u1ed5 bi\u1ebfn s\u1ed1 nguy\u00ean ph\u00e2n s\u1ed1 h\u00ecnh h\u1ecdc, chia theo ch\u1ee7 \u0111\u1ec1, c\u00f3 \u0111\u00e1p \u00e1n",
+          "should_trigger": true,
+          "trigger_rate": 1.0,
+          "triggers": 3,
+          "runs": 3,
+          "pass": true
+        },
+        {
+          "query": "l\u00e0m b\u00e0i t\u1eadp v\u1ec1 nh\u00e0 cho h\u1ecdc sinh l\u1edbp 6 sau bu\u1ed5i h\u1ecdc \u01afCLN BCNN h\u00f4m nay, kho\u1ea3ng 8 b\u00e0i, b\u00e0i cu\u1ed1i kh\u00f3 h\u01a1n ch\u00fat",
+          "should_trigger": true,
+          "trigger_rate": 1.0,
+          "triggers": 3,
+          "runs": 3,
+          "pass": true
+        },
+        {
+          "query": "t\u00f4i c\u00f3 file de-cuong-giua-ki-toan-8.docx trong th\u01b0 m\u1ee5c Toan_8, gi\u1eef nguy\u00ean c\u00e1c b\u00e0i trong \u0111\u00f3 v\u00e0 b\u1ed5 sung th\u00eam cho \u0111\u1ee7 20 b\u00e0i t\u1ef1 lu\u1eadn r\u1ed3i xu\u1ea5t file m\u1edbi",
+          "should_trigger": true,
+          "trigger_rate": 0.6666666666666666,
+          "triggers": 2,
+          "runs": 3,
+          "pass": true
+        },
+        {
+          "query": "T\u1ea1o b\u1ed9 12 c\u00e2u h\u1ecfi tr\u1eafc nghi\u1ec7m \u0111\u00fang sai v\u00e0 tr\u1ea3 l\u1eddi ng\u1eafn v\u1ec1 \u0111\u1ea1o h\u00e0m l\u1edbp 11 theo format \u0111\u1ec1 t\u1ed1t nghi\u1ec7p 2025, c\u00f3 gi\u1ea3i th\u00edch",
+          "should_trigger": true,
+          "trigger_rate": 1.0,
+          "triggers": 3,
+          "runs": 3,
+          "pass": true
+        },
+        {
+          "query": "t\u1ea1o slide powerpoint 12 trang b\u00e0i h\u1eb1ng \u0111\u1eb3ng th\u1ee9c \u0111\u00e1ng nh\u1edb l\u1edbp 8 theo style Tin_hoc",
+          "should_trigger": false,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 3,
+          "pass": true
+        },
+        {
+          "query": "l\u1edbp 7 k\u1ebft n\u1ed1i tri th\u1ee9c \u0111\u00e3 h\u1ecdc quy t\u1eafc chuy\u1ec3n v\u1ebf ch\u01b0a? \u0111\u1ec1 n\u00e0y c\u00f3 v\u01b0\u1ee3t ch\u01b0\u01a1ng tr\u00ecnh kh\u00f4ng",
+          "should_trigger": false,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 3,
+          "pass": true
+        },
+        {
+          "query": "so\u1ea1n gi\u00e1o \u00e1n chuy\u00ean \u0111\u1ec1 chuy\u1ec3n \u0111\u1ed9ng \u0111\u1ec1u l\u1edbp 5 \u00f4n h\u00e8, c\u00f3 l\u00fd thuy\u1ebft theo d\u1ea1ng v\u00e0 b\u00e0i t\u1eadp 3 c\u1ea5p",
+          "should_trigger": false,
+          "trigger_rate": 0.3333333333333333,
+          "triggers": 1,
+          "runs": 3,
+          "pass": true
+        },
+        {
+          "query": "vi\u1ebft cho t\u00f4i phi\u1ebfu b\u00e0i t\u1eadp tin h\u1ecdc l\u1edbp 5 v\u1ec1 excel 10 b\u00e0i th\u1ef1c h\u00e0nh, theo chu\u1ea9n th\u01b0 m\u1ee5c Tin_hoc",
+          "should_trigger": false,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 3,
+          "pass": true
+        }
+      ],
+      "passed": 10,
+      "failed": 2,
+      "total": 12,
+      "results": [
+        {
+          "query": "Cho t\u00f4i 15 c\u00e2u tr\u1eafc nghi\u1ec7m nh\u1eadn bi\u1ebft th\u00f4ng hi\u1ec3u v\u1ec1 ph\u00e2n s\u1ed1 l\u1edbp 4 \u0111\u1ec3 ki\u1ec3m tra 15 ph\u00fat, hai m\u00e3 \u0111\u1ec1",
+          "should_trigger": true,
+          "trigger_rate": 1.0,
+          "triggers": 3,
+          "runs": 3,
+          "pass": true
+        },
+        {
+          "query": "t\u1eeb \u1ea3nh \u0111\u1ec1 to\u00e1n n\u00e0y (de_thu.jpg) l\u00e0m l\u1ea1i th\u00e0nh \u0111\u1ec1 ch\u1eb5n l\u1ebb c\u00f3 \u0111\u00e1p \u00e1n, \u0111\u1eebng \u0111\u1ed5i s\u1ed1 li\u1ec7u",
+          "should_trigger": true,
+          "trigger_rate": 0.3333333333333333,
+          "triggers": 1,
+          "runs": 3,
+          "pass": false
+        },
+        {
+          "query": "th\u1ea7y mu\u1ed1n th\u00eam 5 b\u00e0i t\u01b0\u01a1ng t\u1ef1 b\u00e0i 7 trong phi\u1ebfu t\u1ed5ng t\u1ec9 h\u00f4m qua, ng\u1eef c\u1ea3nh kh\u00e1c, \u0111\u00e1p s\u1ed1 \u0111\u1eb9p",
+          "should_trigger": true,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 3,
+          "pass": false
+        },
+        {
+          "query": "ra \u0111\u1ec1 gi\u1eefa k\u00ec 1 to\u00e1n 9 theo c\u1ea5u tr\u00fac tr\u01b0\u1eddng hi\u1ec7n nay 12 c\u00e2u tr\u1eafc nghi\u1ec7m 3 \u0111i\u1ec3m + t\u1ef1 lu\u1eadn 7 \u0111i\u1ec3m, ki\u1ebfn th\u1ee9c n\u1eeda \u0111\u1ea7u h\u1ecdc k\u00ec, c\u1ea7n c\u00e2u ch\u1eb7n \u0111i\u1ec3m 10",
+          "should_trigger": true,
+          "trigger_rate": 1.0,
+          "triggers": 3,
+          "runs": 3,
+          "pass": true
+        },
+        {
+          "query": "Th\u1ea7y c\u1ea7n ra \u0111\u1ec1 ki\u1ec3m tra 45 ph\u00fat to\u00e1n 7 ch\u01b0\u01a1ng t\u1ec9 l\u1ec7 th\u1ee9c, 16 c\u00e2u tr\u1eafc nghi\u1ec7m + 3 b\u00e0i t\u1ef1 lu\u1eadn, 2 m\u00e3 ch\u1eb5n l\u1ebb, xu\u1ea5t docx cho l\u1edbp h\u1ecdc th\u00eam nh\u00e9",
+          "should_trigger": true,
+          "trigger_rate": 1.0,
+          "triggers": 3,
+          "runs": 3,
+          "pass": true
+        },
+        {
+          "query": "so\u1ea1n gi\u00fap t\u00f4i phi\u1ebfu b\u00e0i t\u1eadp 10 b\u00e0i hi\u1ec7u t\u1ec9 l\u1edbp 5, c\u00f3 \u0111\u00e1p \u00e1n \u1edf cu\u1ed1i, in cho h\u1ecdc sinh",
+          "should_trigger": true,
+          "trigger_rate": 1.0,
+          "triggers": 3,
+          "runs": 3,
+          "pass": true
+        },
+        {
+          "query": "ch\u1ea5m b\u00e0i c\u1ee7a h\u1ecdc sinh trong \u1ea3nh bai_lam_minh.jpg xem em sai \u1edf b\u01b0\u1edbc n\u00e0o, nh\u1eadn x\u00e9t g\u1eedi ph\u1ee5 huynh",
+          "should_trigger": false,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 3,
+          "pass": true
+        },
+        {
+          "query": "gi\u1ea3i th\u00edch cho h\u1ecdc sinh kh\u00e1i ni\u1ec7m \u0111\u1ea1o h\u00e0m l\u00e0 g\u00ec b\u1eb1ng v\u00ed d\u1ee5 v\u1eadn t\u1ed1c, ng\u1eafn g\u1ecdn th\u00f4i",
+          "should_trigger": false,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 3,
+          "pass": true
+        },
+        {
+          "query": "d\u1ecbch sang ti\u1ebfng anh \u0111\u1ec1 to\u00e1n n\u00e0y \u0111\u1ec3 g\u1eedi cho trung t\u00e2m qu\u1ed1c t\u1ebf",
+          "should_trigger": false,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 3,
+          "pass": true
+        },
+        {
+          "query": "gi\u1ea3i gi\u00fap b\u00e0i n\u00e0y: t\u1ed5ng hai s\u1ed1 l\u00e0 48 s\u1ed1 l\u1edbn g\u1ea5p 3 s\u1ed1 b\u00e9, t\u00ecm hai s\u1ed1. gi\u1ea3i ki\u1ec3u l\u1edbp 5",
+          "should_trigger": false,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 3,
+          "pass": true
+        },
+        {
+          "query": "vi\u1ebft script python-docx t\u1ea1o b\u1ea3ng \u0111i\u1ec3m l\u1edbp 6A t\u1eeb file DSLop.xlsx, c\u1ed9t t\u00ean, \u0111i\u1ec3m gi\u1eefa k\u00ec, cu\u1ed1i k\u00ec, trung b\u00ecnh",
+          "should_trigger": false,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 3,
+          "pass": true
+        },
+        {
+          "query": "t\u00ednh gi\u00fap t\u1ed5ng ti\u1ec1n h\u1ecdc ph\u00ed th\u00e1ng n\u00e0y c\u1ee7a 18 h\u1ecdc sinh l\u1edbp to\u00e1n, m\u1ed7i em 600k, c\u00f3 3 em gi\u1ea3m 50%",
+          "should_trigger": false,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 3,
+          "pass": true
+        }
+      ]
+    },
+    {
+      "iteration": 2,
+      "description": "D\u00f9ng khi so\u1ea1n ho\u1eb7c ch\u1ec9nh s\u1eeda phi\u1ebfu b\u00e0i t\u1eadp, BTVN, \u0111\u1ec1 ki\u1ec3m tra (15 ph\u00fat, gi\u1eefa k\u00ec, cu\u1ed1i k\u00ec, kh\u1ea3o s\u00e1t, nhi\u1ec1u m\u00e3 \u0111\u1ec1), \u0111\u1ec1 c\u01b0\u01a1ng \u00f4n t\u1eadp To\u00e1n ti\u1ebfng Vi\u1ec7t l\u1edbp 1\u201312 (GDPT 2018) ra file .docx chu\u1ea9n l\u1edbp h\u1ecdc th\u00eam, c\u00f3 signature gi\u00e1o vi\u00ean. G\u1ed3m c\u1ea3 vi\u1ec7c ch\u1ec9nh s\u1eeda/m\u1edf r\u1ed9ng phi\u1ebfu-\u0111\u1ec1 \u0111\u00e3 c\u00f3: th\u00eam b\u00e0i t\u01b0\u01a1ng t\u1ef1 b\u00e0i X, \u0111\u1ed5i ng\u1eef c\u1ea3nh gi\u1eef s\u1ed1 li\u1ec7u, l\u00e0m l\u1ea1i \u0111\u1ec1 ch\u1eb5n l\u1ebb ho\u1eb7c chuy\u1ec3n file .docx m\u1edbi t\u1eeb \u1ea3nh ch\u1ee5p/\u1ea3nh \u0111\u1ec1 c\u0169 m\u00e0 kh\u00f4ng \u0111\u1ed5i s\u1ed1 li\u1ec7u, th\u00eam m\u00e3 \u0111\u1ec1 m\u1edbi. D\u00f9ng cho m\u1ecdi y\u00eau c\u1ea7u ra \u0111\u1ec1, so\u1ea1n b\u00e0i t\u1eadp, \u00f4n t\u1eadp, d\u1ea1y th\u00eam, gia s\u01b0, \"h\u1ecdc sinh l\u1edbp X\", \"t\u1ea1o \u0111\u1ec1 ch\u1eb5n l\u1ebb\", \"in cho h\u1ecdc sinh\" \u2014 k\u1ec3 c\u1ea3 kh\u00f4ng n\u00f3i r\u00f5 \"b\u00e0i t\u1eadp\"/\"file\", k\u1ec3 c\u1ea3 khi ch\u1ec9 \u0111\u01b0a \u1ea3nh/\u0111\u1ec1 m\u1eabu/SGK v\u00e0 y\u00eau c\u1ea7u gi\u1eef nguy\u00ean n\u1ed9i dung r\u1ed3i xu\u1ea5t l\u1ea1i. N\u1ed9i b\u1ed9 g\u1ecdi math-mcq (tr\u1eafc nghi\u1ec7m), math-essay (t\u1ef1 lu\u1eadn), math-knowledge (ch\u01b0\u01a1ng tr\u00ecnh), math-solver-grader (ki\u1ec3m ch\u1ee9ng \u0111\u00e1p \u00e1n). KH\u00d4NG d\u00f9ng cho gi\u00e1o \u00e1n (math-lesson-plan) hay gi\u1ea3i/ch\u1ea5m m\u1ed9t b\u00e0i l\u1ebb kh\u00f4ng c\u1ea7n xu\u1ea5t file (math-solver-grader).",
+      "train_passed": 12,
+      "train_failed": 0,
+      "train_total": 12,
+      "train_results": [
+        {
+          "query": "Cho t\u00f4i 15 c\u00e2u tr\u1eafc nghi\u1ec7m nh\u1eadn bi\u1ebft th\u00f4ng hi\u1ec3u v\u1ec1 ph\u00e2n s\u1ed1 l\u1edbp 4 \u0111\u1ec3 ki\u1ec3m tra 15 ph\u00fat, hai m\u00e3 \u0111\u1ec1",
+          "should_trigger": true,
+          "trigger_rate": 1.0,
+          "triggers": 3,
+          "runs": 3,
+          "pass": true
+        },
+        {
+          "query": "t\u1eeb \u1ea3nh \u0111\u1ec1 to\u00e1n n\u00e0y (de_thu.jpg) l\u00e0m l\u1ea1i th\u00e0nh \u0111\u1ec1 ch\u1eb5n l\u1ebb c\u00f3 \u0111\u00e1p \u00e1n, \u0111\u1eebng \u0111\u1ed5i s\u1ed1 li\u1ec7u",
+          "should_trigger": true,
+          "trigger_rate": 0.6666666666666666,
+          "triggers": 2,
+          "runs": 3,
+          "pass": true
+        },
+        {
+          "query": "th\u1ea7y mu\u1ed1n th\u00eam 5 b\u00e0i t\u01b0\u01a1ng t\u1ef1 b\u00e0i 7 trong phi\u1ebfu t\u1ed5ng t\u1ec9 h\u00f4m qua, ng\u1eef c\u1ea3nh kh\u00e1c, \u0111\u00e1p s\u1ed1 \u0111\u1eb9p",
+          "should_trigger": true,
+          "trigger_rate": 1.0,
+          "triggers": 3,
+          "runs": 3,
+          "pass": true
+        },
+        {
+          "query": "ra \u0111\u1ec1 gi\u1eefa k\u00ec 1 to\u00e1n 9 theo c\u1ea5u tr\u00fac tr\u01b0\u1eddng hi\u1ec7n nay 12 c\u00e2u tr\u1eafc nghi\u1ec7m 3 \u0111i\u1ec3m + t\u1ef1 lu\u1eadn 7 \u0111i\u1ec3m, ki\u1ebfn th\u1ee9c n\u1eeda \u0111\u1ea7u h\u1ecdc k\u00ec, c\u1ea7n c\u00e2u ch\u1eb7n \u0111i\u1ec3m 10",
+          "should_trigger": true,
+          "trigger_rate": 1.0,
+          "triggers": 3,
+          "runs": 3,
+          "pass": true
+        },
+        {
+          "query": "Th\u1ea7y c\u1ea7n ra \u0111\u1ec1 ki\u1ec3m tra 45 ph\u00fat to\u00e1n 7 ch\u01b0\u01a1ng t\u1ec9 l\u1ec7 th\u1ee9c, 16 c\u00e2u tr\u1eafc nghi\u1ec7m + 3 b\u00e0i t\u1ef1 lu\u1eadn, 2 m\u00e3 ch\u1eb5n l\u1ebb, xu\u1ea5t docx cho l\u1edbp h\u1ecdc th\u00eam nh\u00e9",
+          "should_trigger": true,
+          "trigger_rate": 1.0,
+          "triggers": 3,
+          "runs": 3,
+          "pass": true
+        },
+        {
+          "query": "so\u1ea1n gi\u00fap t\u00f4i phi\u1ebfu b\u00e0i t\u1eadp 10 b\u00e0i hi\u1ec7u t\u1ec9 l\u1edbp 5, c\u00f3 \u0111\u00e1p \u00e1n \u1edf cu\u1ed1i, in cho h\u1ecdc sinh",
+          "should_trigger": true,
+          "trigger_rate": 1.0,
+          "triggers": 3,
+          "runs": 3,
+          "pass": true
+        },
+        {
+          "query": "ch\u1ea5m b\u00e0i c\u1ee7a h\u1ecdc sinh trong \u1ea3nh bai_lam_minh.jpg xem em sai \u1edf b\u01b0\u1edbc n\u00e0o, nh\u1eadn x\u00e9t g\u1eedi ph\u1ee5 huynh",
+          "should_trigger": false,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 3,
+          "pass": true
+        },
+        {
+          "query": "gi\u1ea3i th\u00edch cho h\u1ecdc sinh kh\u00e1i ni\u1ec7m \u0111\u1ea1o h\u00e0m l\u00e0 g\u00ec b\u1eb1ng v\u00ed d\u1ee5 v\u1eadn t\u1ed1c, ng\u1eafn g\u1ecdn th\u00f4i",
+          "should_trigger": false,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 3,
+          "pass": true
+        },
+        {
+          "query": "d\u1ecbch sang ti\u1ebfng anh \u0111\u1ec1 to\u00e1n n\u00e0y \u0111\u1ec3 g\u1eedi cho trung t\u00e2m qu\u1ed1c t\u1ebf",
+          "should_trigger": false,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 3,
+          "pass": true
+        },
+        {
+          "query": "gi\u1ea3i gi\u00fap b\u00e0i n\u00e0y: t\u1ed5ng hai s\u1ed1 l\u00e0 48 s\u1ed1 l\u1edbn g\u1ea5p 3 s\u1ed1 b\u00e9, t\u00ecm hai s\u1ed1. gi\u1ea3i ki\u1ec3u l\u1edbp 5",
+          "should_trigger": false,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 3,
+          "pass": true
+        },
+        {
+          "query": "vi\u1ebft script python-docx t\u1ea1o b\u1ea3ng \u0111i\u1ec3m l\u1edbp 6A t\u1eeb file DSLop.xlsx, c\u1ed9t t\u00ean, \u0111i\u1ec3m gi\u1eefa k\u00ec, cu\u1ed1i k\u00ec, trung b\u00ecnh",
+          "should_trigger": false,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 3,
+          "pass": true
+        },
+        {
+          "query": "t\u00ednh gi\u00fap t\u1ed5ng ti\u1ec1n h\u1ecdc ph\u00ed th\u00e1ng n\u00e0y c\u1ee7a 18 h\u1ecdc sinh l\u1edbp to\u00e1n, m\u1ed7i em 600k, c\u00f3 3 em gi\u1ea3m 50%",
+          "should_trigger": false,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 3,
+          "pass": true
+        }
+      ],
+      "test_passed": 8,
+      "test_failed": 0,
+      "test_total": 8,
+      "test_results": [
+        {
+          "query": "so\u1ea1n \u0111\u1ec1 c\u01b0\u01a1ng \u00f4n t\u1eadp cu\u1ed1i k\u00ec 2 to\u00e1n 6 g\u1ed3m c\u00e1c d\u1ea1ng ph\u1ed5 bi\u1ebfn s\u1ed1 nguy\u00ean ph\u00e2n s\u1ed1 h\u00ecnh h\u1ecdc, chia theo ch\u1ee7 \u0111\u1ec1, c\u00f3 \u0111\u00e1p \u00e1n",
+          "should_trigger": true,
+          "trigger_rate": 1.0,
+          "triggers": 3,
+          "runs": 3,
+          "pass": true
+        },
+        {
+          "query": "l\u00e0m b\u00e0i t\u1eadp v\u1ec1 nh\u00e0 cho h\u1ecdc sinh l\u1edbp 6 sau bu\u1ed5i h\u1ecdc \u01afCLN BCNN h\u00f4m nay, kho\u1ea3ng 8 b\u00e0i, b\u00e0i cu\u1ed1i kh\u00f3 h\u01a1n ch\u00fat",
+          "should_trigger": true,
+          "trigger_rate": 1.0,
+          "triggers": 3,
+          "runs": 3,
+          "pass": true
+        },
+        {
+          "query": "t\u00f4i c\u00f3 file de-cuong-giua-ki-toan-8.docx trong th\u01b0 m\u1ee5c Toan_8, gi\u1eef nguy\u00ean c\u00e1c b\u00e0i trong \u0111\u00f3 v\u00e0 b\u1ed5 sung th\u00eam cho \u0111\u1ee7 20 b\u00e0i t\u1ef1 lu\u1eadn r\u1ed3i xu\u1ea5t file m\u1edbi",
+          "should_trigger": true,
+          "trigger_rate": 0.6666666666666666,
+          "triggers": 2,
+          "runs": 3,
+          "pass": true
+        },
+        {
+          "query": "T\u1ea1o b\u1ed9 12 c\u00e2u h\u1ecfi tr\u1eafc nghi\u1ec7m \u0111\u00fang sai v\u00e0 tr\u1ea3 l\u1eddi ng\u1eafn v\u1ec1 \u0111\u1ea1o h\u00e0m l\u1edbp 11 theo format \u0111\u1ec1 t\u1ed1t nghi\u1ec7p 2025, c\u00f3 gi\u1ea3i th\u00edch",
+          "should_trigger": true,
+          "trigger_rate": 1.0,
+          "triggers": 3,
+          "runs": 3,
+          "pass": true
+        },
+        {
+          "query": "t\u1ea1o slide powerpoint 12 trang b\u00e0i h\u1eb1ng \u0111\u1eb3ng th\u1ee9c \u0111\u00e1ng nh\u1edb l\u1edbp 8 theo style Tin_hoc",
+          "should_trigger": false,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 3,
+          "pass": true
+        },
+        {
+          "query": "l\u1edbp 7 k\u1ebft n\u1ed1i tri th\u1ee9c \u0111\u00e3 h\u1ecdc quy t\u1eafc chuy\u1ec3n v\u1ebf ch\u01b0a? \u0111\u1ec1 n\u00e0y c\u00f3 v\u01b0\u1ee3t ch\u01b0\u01a1ng tr\u00ecnh kh\u00f4ng",
+          "should_trigger": false,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 3,
+          "pass": true
+        },
+        {
+          "query": "vi\u1ebft cho t\u00f4i phi\u1ebfu b\u00e0i t\u1eadp tin h\u1ecdc l\u1edbp 5 v\u1ec1 excel 10 b\u00e0i th\u1ef1c h\u00e0nh, theo chu\u1ea9n th\u01b0 m\u1ee5c Tin_hoc",
+          "should_trigger": false,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 3,
+          "pass": true
+        },
+        {
+          "query": "so\u1ea1n gi\u00e1o \u00e1n chuy\u00ean \u0111\u1ec1 chuy\u1ec3n \u0111\u1ed9ng \u0111\u1ec1u l\u1edbp 5 \u00f4n h\u00e8, c\u00f3 l\u00fd thuy\u1ebft theo d\u1ea1ng v\u00e0 b\u00e0i t\u1eadp 3 c\u1ea5p",
+          "should_trigger": false,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 3,
+          "pass": true
+        }
+      ],
+      "passed": 12,
+      "failed": 0,
+      "total": 12,
+      "results": [
+        {
+          "query": "Cho t\u00f4i 15 c\u00e2u tr\u1eafc nghi\u1ec7m nh\u1eadn bi\u1ebft th\u00f4ng hi\u1ec3u v\u1ec1 ph\u00e2n s\u1ed1 l\u1edbp 4 \u0111\u1ec3 ki\u1ec3m tra 15 ph\u00fat, hai m\u00e3 \u0111\u1ec1",
+          "should_trigger": true,
+          "trigger_rate": 1.0,
+          "triggers": 3,
+          "runs": 3,
+          "pass": true
+        },
+        {
+          "query": "t\u1eeb \u1ea3nh \u0111\u1ec1 to\u00e1n n\u00e0y (de_thu.jpg) l\u00e0m l\u1ea1i th\u00e0nh \u0111\u1ec1 ch\u1eb5n l\u1ebb c\u00f3 \u0111\u00e1p \u00e1n, \u0111\u1eebng \u0111\u1ed5i s\u1ed1 li\u1ec7u",
+          "should_trigger": true,
+          "trigger_rate": 0.6666666666666666,
+          "triggers": 2,
+          "runs": 3,
+          "pass": true
+        },
+        {
+          "query": "th\u1ea7y mu\u1ed1n th\u00eam 5 b\u00e0i t\u01b0\u01a1ng t\u1ef1 b\u00e0i 7 trong phi\u1ebfu t\u1ed5ng t\u1ec9 h\u00f4m qua, ng\u1eef c\u1ea3nh kh\u00e1c, \u0111\u00e1p s\u1ed1 \u0111\u1eb9p",
+          "should_trigger": true,
+          "trigger_rate": 1.0,
+          "triggers": 3,
+          "runs": 3,
+          "pass": true
+        },
+        {
+          "query": "ra \u0111\u1ec1 gi\u1eefa k\u00ec 1 to\u00e1n 9 theo c\u1ea5u tr\u00fac tr\u01b0\u1eddng hi\u1ec7n nay 12 c\u00e2u tr\u1eafc nghi\u1ec7m 3 \u0111i\u1ec3m + t\u1ef1 lu\u1eadn 7 \u0111i\u1ec3m, ki\u1ebfn th\u1ee9c n\u1eeda \u0111\u1ea7u h\u1ecdc k\u00ec, c\u1ea7n c\u00e2u ch\u1eb7n \u0111i\u1ec3m 10",
+          "should_trigger": true,
+          "trigger_rate": 1.0,
+          "triggers": 3,
+          "runs": 3,
+          "pass": true
+        },
+        {
+          "query": "Th\u1ea7y c\u1ea7n ra \u0111\u1ec1 ki\u1ec3m tra 45 ph\u00fat to\u00e1n 7 ch\u01b0\u01a1ng t\u1ec9 l\u1ec7 th\u1ee9c, 16 c\u00e2u tr\u1eafc nghi\u1ec7m + 3 b\u00e0i t\u1ef1 lu\u1eadn, 2 m\u00e3 ch\u1eb5n l\u1ebb, xu\u1ea5t docx cho l\u1edbp h\u1ecdc th\u00eam nh\u00e9",
+          "should_trigger": true,
+          "trigger_rate": 1.0,
+          "triggers": 3,
+          "runs": 3,
+          "pass": true
+        },
+        {
+          "query": "so\u1ea1n gi\u00fap t\u00f4i phi\u1ebfu b\u00e0i t\u1eadp 10 b\u00e0i hi\u1ec7u t\u1ec9 l\u1edbp 5, c\u00f3 \u0111\u00e1p \u00e1n \u1edf cu\u1ed1i, in cho h\u1ecdc sinh",
+          "should_trigger": true,
+          "trigger_rate": 1.0,
+          "triggers": 3,
+          "runs": 3,
+          "pass": true
+        },
+        {
+          "query": "ch\u1ea5m b\u00e0i c\u1ee7a h\u1ecdc sinh trong \u1ea3nh bai_lam_minh.jpg xem em sai \u1edf b\u01b0\u1edbc n\u00e0o, nh\u1eadn x\u00e9t g\u1eedi ph\u1ee5 huynh",
+          "should_trigger": false,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 3,
+          "pass": true
+        },
+        {
+          "query": "gi\u1ea3i th\u00edch cho h\u1ecdc sinh kh\u00e1i ni\u1ec7m \u0111\u1ea1o h\u00e0m l\u00e0 g\u00ec b\u1eb1ng v\u00ed d\u1ee5 v\u1eadn t\u1ed1c, ng\u1eafn g\u1ecdn th\u00f4i",
+          "should_trigger": false,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 3,
+          "pass": true
+        },
+        {
+          "query": "d\u1ecbch sang ti\u1ebfng anh \u0111\u1ec1 to\u00e1n n\u00e0y \u0111\u1ec3 g\u1eedi cho trung t\u00e2m qu\u1ed1c t\u1ebf",
+          "should_trigger": false,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 3,
+          "pass": true
+        },
+        {
+          "query": "gi\u1ea3i gi\u00fap b\u00e0i n\u00e0y: t\u1ed5ng hai s\u1ed1 l\u00e0 48 s\u1ed1 l\u1edbn g\u1ea5p 3 s\u1ed1 b\u00e9, t\u00ecm hai s\u1ed1. gi\u1ea3i ki\u1ec3u l\u1edbp 5",
+          "should_trigger": false,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 3,
+          "pass": true
+        },
+        {
+          "query": "vi\u1ebft script python-docx t\u1ea1o b\u1ea3ng \u0111i\u1ec3m l\u1edbp 6A t\u1eeb file DSLop.xlsx, c\u1ed9t t\u00ean, \u0111i\u1ec3m gi\u1eefa k\u00ec, cu\u1ed1i k\u00ec, trung b\u00ecnh",
+          "should_trigger": false,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 3,
+          "pass": true
+        },
+        {
+          "query": "t\u00ednh gi\u00fap t\u1ed5ng ti\u1ec1n h\u1ecdc ph\u00ed th\u00e1ng n\u00e0y c\u1ee7a 18 h\u1ecdc sinh l\u1edbp to\u00e1n, m\u1ed7i em 600k, c\u00f3 3 em gi\u1ea3m 50%",
+          "should_trigger": false,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 3,
+          "pass": true
+        }
+      ]
+    }
+  ]
+}

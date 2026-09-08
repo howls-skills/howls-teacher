@@ -1,0 +1,23 @@
+--- scripts/run_eval.py	2026-09-02 20:59:13
++++ scripts/run_eval.py	2026-09-08 08:16:18
+@@ -50,6 +50,10 @@
+     """
+     unique_id = uuid.uuid4().hex[:8]
+     clean_name = f"{skill_name}-skill-{unique_id}"
++    # PATCH: mỗi lượt một project root riêng — nhiều worker dùng chung .claude/commands
++    # khiến model gọi command của worker khác => đếm sai (recall ~ 1/num_workers).
++    import shutil, tempfile
++    project_root = tempfile.mkdtemp(prefix="trig-", dir=project_root)
+     project_commands_dir = Path(project_root) / ".claude" / "commands"
+     command_file = project_commands_dir / f"{clean_name}.md"
+ 
+@@ -177,8 +181,7 @@
+ 
+         return triggered
+     finally:
+-        if command_file.exists():
+-            command_file.unlink()
++        shutil.rmtree(project_root, ignore_errors=True)
+ 
+ 
+ def run_eval(
