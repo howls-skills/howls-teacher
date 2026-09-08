@@ -38,7 +38,7 @@ Một file JSON = một tài liệu. Viết nội dung vào JSON rồi chạy
   "intro": "…",               // tuỳ chọn, in nghiêng dưới tiêu đề phần
   "numbering": "restart",     // tuỳ chọn: đánh số lại từ 1 (mặc định: tiếp tục xuyên suốt tài liệu)
   "shuffle": true,            // đề nhiều mã: xáo thứ tự bài trong phần (mặc định: mcq/truefalse true, essay false)
-  "points_each": 0.25,        // đề kiểm tra: điểm mỗi câu ⇒ tự sinh dòng "Chọn chữ cái … (16 câu × 0,25 điểm = 4 điểm)."
+  "points_each": 0.25,        // đề kiểm tra: điểm mỗi câu ⇒ tự sinh dòng "Chọn chữ cái … (16 câu × 0,25 điểm = 4 điểm)"; phân số ghi "2/3" (chuỗi) hoặc 2/3
   "problems": [ … ] }
 ```
 
