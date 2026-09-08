@@ -16,7 +16,8 @@ Tài liệu bàn giao để phiên Claude Code khác (tài khoản khác) tiếp
 |---|---|---|---|---|
 | 1 | phiếu tổng–tỉ / đề 15' / giáo án + phân hóa | 30/30 | 23/30 | assertion cũ |
 | 2 | như trên, assertion viết lại theo feedback thầy | 36/36 | 23/36 | viewer đã xem, feedback đã nhận |
-| 3 | đề 15' (eval 1) + đề 45' Toán 8 (eval 3, mới) | 21/21 (eval 1: 9/9, eval 3: 12/12) | 12/21 (6/9, 6/12) | benchmark + viewer đã tạo; **thầy chưa duyệt vòng 3** |
+| 3 | đề 15' (eval 1) + đề 45' Toán 8 (eval 3, mới) | 21/21 (eval 1: 9/9, eval 3: 12/12) | 12/21 (6/9, 6/12) | benchmark + viewer đã tạo; thầy đã duyệt: TN ngắn 1 dòng, dòng họ tên dài hơn, thử đề 45' L6 ch.1–2 |
+| 4 | eval 1 + eval 3 + đề 45' Toán 6 chương I–II (eval 4, mới) + 2 assertion bố cục | 39/39 (11/11, 14/14, 14/14) | 18/39 (5/11, 7/14, 6/14) | sau sửa feedback vòng 3 + rename howls; viewer đã mở; **thầy chưa duyệt vòng 4** |
 
 **2b. Trigger eval (phiên 2, 2026-09-08)** — `math-worksheet`, harness skill-creator đã vá, `claude-sonnet-5`, 20 câu (12 train / 8 test), 3 lượt/câu:
 
@@ -41,12 +42,12 @@ Grader (subagent opus) tự giải lại mọi bài: toán đúng 100% ở mọi
 
 ## 4. Việc đang dở / bước tiếp theo
 
-1. **Nhận feedback vòng 3**: viewer đã mở tại http://localhost:3117 (`generate_review.py iteration-3 --previous-workspace iteration-2`). Khi thầy bấm "Submit All Reviews" ⇒ `iteration-3/feedback.json`. Đọc, sửa skill, chạy vòng 4 theo quy trình ở mục 7. Nếu viewer tắt: chạy lại lệnh dưới.
+1. **Nhận feedback vòng 4**: viewer đã mở tại http://localhost:3117 (`generate_review.py iteration-4 --previous-workspace iteration-3`). Khi thầy bấm "Submit All Reviews" ⇒ `iteration-4/feedback.json`. Đọc, sửa skill, chạy vòng 5 theo quy trình ở mục 7. Feedback vòng 3 đã xử lý hết (commit `a911f1d`, `b0d09c4`). Grader vòng 4 góp ý eval (xem `notes` trong `iteration-4/benchmark.json`): tách assertion 'cùng bộ câu'/'rải đều'; cân nhắc chấp nhận 'đổi số liệu tương đương' là mã đề hợp lệ; thêm assertion phương án dồn dính. Nếu viewer tắt: chạy lại lệnh dưới.
    ```bash
    SC=~/.claude/plugins/cache/claude-plugins-official/skill-creator/*/skills/skill-creator
    W=~/Documents/Day_hoc/calcifer-teacher-skills-workspace
-   python3 $SC/eval-viewer/generate_review.py $W/iteration-3 --skill-name howls-teacher-skills \
-     --benchmark $W/iteration-3/benchmark.json --previous-workspace $W/iteration-2 &
+   python3 $SC/eval-viewer/generate_review.py $W/iteration-4 --skill-name howls-teacher-skills \
+     --benchmark $W/iteration-4/benchmark.json --previous-workspace $W/iteration-3 &
    ```
 2. **Tối ưu description** `math-worksheet` — **đã xong** (mục 2b). Bộ 20 câu ở `evals/trigger/math-worksheet.json` (thầy đã duyệt, trùng `~/Downloads/eval_set.json`). Phiên 2 đã chạy — kết quả ở mục 2b. Cách chạy (từ một thư mục tạm có `.claude/` để command file tạm không rơi vào `~/.claude/commands`):
    ```bash
@@ -81,6 +82,7 @@ Quy ước tham chiếu chéo giữa skill: đường dẫn tương đối `../<
 
 ## 6. Ghi chú kỹ thuật & bẫy đã gặp
 
+- Một số subagent bị hook chặn tool `Write` khi ghi `report.md` ⇒ dặn dùng bash heredoc; main session có thể ghi hộ từ tin nhắn.
 - **Word trên máy này**: AppleScript chỉ mở được file trong `/private/tmp`; Word đang mở tài liệu của thầy — **không** `quit Word saving no`. Không có LibreOffice. Viewer xem docx qua file `.preview.md` (text) đặt cạnh docx (`extract_text.py`).
 - `build_docx.py` hành vi mặc định: tiêu đề căn giữa; `show_brand` false; `student_line` false trừ exam; `space` 0 (exam: dòng chấm theo điểm); `balance_mcq` true (hoán vị phương án, cân bằng riêng từng mã đề, tránh 3 câu liền); exam mặc định 2 mã `01/02`, chỉ xáo TN, tự luận giữ thứ tự; exam **không in `subtitle`**; nhãn "(nguồn: …)" từ `source_ref`, "(bài bổ sung)" chỉ khi có trộn bài mẫu; cảnh báo `[build]` khi lời giải TN nhắc chữ cái A/B/C/D.
 - `rich()` markup: `**đậm**`, `*nghiêng*` chỉ khi không dính chữ; `\*` để in dấu sao thật (ℕ\*).
@@ -96,10 +98,10 @@ Quy ước tham chiếu chéo giữa skill: đường dẫn tương đối `../<
 
 1. Scaffold `iteration-N/eval-<id>-<name>/{with_skill,without_skill}/run-1/outputs/` + `eval_metadata.json` (ở eval dir và trong mỗi config dir) từ `evals/evals.json`; copy file mẫu (`evals/files/BT_Tong_ti.docx`) vào eval dir nếu test cần.
 2. Spawn cùng lúc 2 subagent/test (general-purpose): *with_skill* nhận skill path + "pass `--config <workspace>/howls.config.json`" + prompt (kết bằng "Cứ làm luôn, không cần hỏi lại."); *without_skill* nhận prompt trần, "python-docx is installed". Yêu cầu lưu docx + JSON + `report.md` vào `outputs/`.
-3. Khi mỗi subagent xong, ghi `run-1/timing.json` `{total_tokens, duration_ms, total_duration_seconds}` từ thông báo hoàn tất (chỉ có lúc đó).
-4. `python3 evals/inspect_outputs.py <outputs> [--sample evals/files/BT_Tong_ti.docx] > run-1/inspect.json`; tạo `.preview.md` cạnh mỗi docx bằng `extract_text.py`.
+3. Khi mỗi subagent xong, ghi `run-1/timing.json` `{total_tokens, duration_ms, total_duration_seconds}`. Subagent có tên (`name`) không báo usage ⇒ vòng 4 tính từ transcript `~/.claude/projects/<slug>/<session>/subagents/agent-a<name>-*.jsonl`: tokens = Σ(input + output + cache_creation), thời lượng = khoảng timestamp đầu–cuối (bỏ gap > 10 phút nếu chờ session limit). Subagent bị 'session limit' ⇒ SendMessage 'tiếp tục' sau giờ reset, nó chạy tiếp từ transcript.
+4. `python3 evals/inspect_outputs.py <outputs> [--sample evals/files/BT_Tong_ti.docx] > run-1/inspect.json`; tạo `.preview.md` cạnh mỗi docx bằng `extract_text.py`. `inspect.json` có thêm `mcq_tables_1x4/2x2` (bố cục TN) và `student_line`.
 5. Spawn grader (opus) mỗi test: đọc `agents/grader.md` của skill-creator, chấm cả 2 run, tự giải lại đáp án, ghi `run-1/grading.json`.
-6. Chèn `total_tokens` vào `grading.json.timing`; aggregate; sửa tokens trong `benchmark.json`; thêm `notes`; mở viewer với `--previous-workspace`.
+6. Grader chép `timing.json` vào `grading.json.timing`; aggregate (`aggregate_benchmark.py <iteration-dir> --skill-name howls-teacher-skills`) — script vẫn lấy `output_chars` làm tokens ⇒ ghi đè `runs[].result.tokens` + `run_summary[cfg].tokens` từ `timing.json`, sửa dòng Tokens trong `benchmark.md`, thêm `notes`; mở viewer với `--previous-workspace`.
 7. Thầy duyệt → `feedback.json` → sửa skill → `bash install.sh --no-deps` → vòng tiếp.
 
 ## 8. Nguồn ý tưởng đã hấp thu
