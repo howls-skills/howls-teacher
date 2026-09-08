@@ -10,7 +10,7 @@ Thứ tự tìm file config:
 Dùng:
   python config.py                   # in config đang có hiệu lực (JSON)
   python config.py --path            # in đường dẫn file config đang dùng
-  python config.py --init            # hỏi tương tác rồi ghi ./howls.config.json (thư mục hiện tại)
+  python config.py --init            # hỏi MỘT câu (tên giáo viên) rồi ghi ./howls.config.json (thư mục hiện tại)
   python config.py --init --global   # ... ghi ~/.config/howls/config.json
   python config.py --set teacher="GV Nguyễn Văn A" brand="LỚP TOÁN ..."   # ghi vào file đang dùng, chưa có thì ./howls.config.json
 """
@@ -80,21 +80,11 @@ def save_config(values: dict, path: Path = LOCAL_CONFIG) -> Path:
 
 
 def interactive_init(path: Path = LOCAL_CONFIG) -> Path:
-    print("Cấu hình signature cho tài liệu (Enter để bỏ trống / giữ giá trị cũ).")
     old = load_config(path if path.is_file() else None)
-    vals = {}
-    prompts = [
-        ("teacher", "Tên giáo viên in trên header (VD: GV Nguyễn Văn A)"),
-        ("brand", "Tên lớp / thương hiệu (VD: LỚP TOÁN THẦY HOWL)"),
-        ("contact", "Liên hệ (SĐT/Zalo, có thể bỏ trống)"),
-        ("footer_text", "Dòng footer thêm (bỏ trống = chỉ số trang)"),
-    ]
-    for key, label in prompts:
-        cur = old.get(key, "")
-        ans = input(f"  {label} [{cur}]: ").strip()
-        vals[key] = ans or cur
-    p = save_config(vals, path)
-    print(f"Đã ghi {p}")
+    cur = old.get("teacher", "")
+    ans = input(f"Tên giáo viên in trên header (VD: GV Nguyễn Văn A) [{cur}]: ").strip()
+    p = save_config({"teacher": ans or cur}, path)
+    print(f"Đã ghi {p}. Tuỳ chọn thêm: python config.py --set brand=\"…\" contact=\"…\" footer_text=\"…\"")
     return p
 
 

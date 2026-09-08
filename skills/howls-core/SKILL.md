@@ -11,10 +11,10 @@ Skill này không biết gì về môn học. Nó lo phần mọi tài liệu đ
 
 ```bash
 python scripts/config.py          # in config hiệu lực; exit 1 nếu chưa có tên giáo viên
-python scripts/config.py --init   # hỏi tương tác rồi ghi ./howls.config.json (scope project); thêm --global để ghi ~/.config/howls/config.json
+python scripts/config.py --set teacher="GV Nguyễn Văn A"   # ghi ./howls.config.json (scope project); --global => ~/.config/howls/config.json
 ```
 
-Thứ tự tìm: `$HOWLS_CONFIG` → `howls.config.json` ở thư mục hiện tại hoặc cha (scope project, mặc định) → `~/.config/howls/config.json` (scope user). Trường: `teacher` (header mọi trang), `brand`, `contact`, `header_text`, `footer_text`, `font`, `font_size`, `margin_cm`, `answers_default`. Chưa có ⇒ hỏi người dùng **một lần** rồi ghi bằng `--init` hoặc `--set teacher="…"`. Không hardcode tên vào JSON hay script.
+Thứ tự tìm: `$HOWLS_CONFIG` → `howls.config.json` ở thư mục hiện tại hoặc cha (scope project, mặc định) → `~/.config/howls/config.json` (scope user). Trường: `teacher` (header mọi trang), `brand`, `contact`, `header_text`, `footer_text`, `font`, `font_size`, `margin_cm`, `answers_default`. Chưa có ⇒ hỏi người dùng đúng **một câu** trong chat ("Tên giáo viên in trên header?") rồi chạy `python scripts/config.py --set teacher="…"` (ghi `./howls.config.json`, không bắt người dùng mở terminal). Các trường khác (`brand`, `contact`, `footer_text`) chỉ đặt khi người dùng yêu cầu. Không hardcode tên vào JSON hay script.
 
 Mặc định chỉ in `teacher` ở header; `brand` chỉ xuất hiện khi JSON đặt `show_brand: true` (thầy không muốn tên lớp trên phiếu thường).
 

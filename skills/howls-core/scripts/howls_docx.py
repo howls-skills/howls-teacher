@@ -284,9 +284,9 @@ def title_block(doc, left_lines, right_lines, right_align=WD_ALIGN_PARAGRAPH.CEN
 
 
 def student_line(doc, with_score=False):
-    txt = "Họ và tên: ......................................................   Lớp: .........."
+    txt = "Họ và tên: " + "." * 78 + "   Lớp: .........."
     if with_score:
-        txt = "Họ và tên: .........................................   Lớp: ..........   Điểm: .........."
+        txt = "Họ và tên: " + "." * 62 + "   Lớp: ..........   Điểm: .........."
     return para(doc, txt, space_after=8, space_before=2)
 
 
@@ -333,8 +333,11 @@ def _opt_par(cell, first, letter, text):
     run(p, f"{letter}. ", bold=True); rich(p, text)
 
 
+MCQ_INLINE_MAX = 14   # phương án dài nhất <= ngần này ký tự => xếp 4 phương án một dòng
+
+
 def mcq(doc, label, q, opts, level_tag=None, points=None):
-    """Câu trắc nghiệm 4 phương án: A C trái, B D phải, bảng 2x2 không viền."""
+    """Câu trắc nghiệm 4 phương án: ngắn => 1 dòng (bảng 1x4); dài => A C trái, B D phải (bảng 2x2)."""
     p = para(doc, space_after=2, space_before=4, keep_next=True)
     run(p, f"{label} ", bold=True, color=NAVY)
     if points is not None:
@@ -345,6 +348,14 @@ def mcq(doc, label, q, opts, level_tag=None, points=None):
     if len(opts) != 4:
         for i, o in enumerate(opts):
             para(doc, f"**{chr(65 + i)}.** {o}", space_after=1, indent=0.3)
+        return p
+    if max(len(o) for o in opts) <= MCQ_INLINE_MAX:
+        # Phương án ngắn (số, ký hiệu): 4 phương án trên cùng một dòng, bảng 1x4
+        t = doc.add_table(rows=1, cols=4)
+        _no_borders(t)
+        for c, L, o in zip(t.rows[0].cells, "ABCD", opts):
+            c.width = Inches(1.8)
+            _opt_par(c, True, L, o)
         return p
     t = doc.add_table(rows=1, cols=2)
     _no_borders(t)
