@@ -1,0 +1,101 @@
+{
+  "doc_type": "worksheet",
+  "title": "PHIẾU BÀI TẬP – TỔNG VÀ TỈ SỐ",
+  "subtitle": "Toán lớp 5 – Tìm hai số khi biết tổng và tỉ số của hai số đó",
+  "grade": 5,
+  "topic": "Tổng – tỉ",
+  "show_levels": false,
+  "notes": [
+    "Vẽ sơ đồ đoạn thẳng: số bé gồm a phần, số lớn gồm b phần bằng nhau.",
+    "Tổng số phần bằng nhau: a + b (phần).",
+    "Giá trị một phần: Tổng : (a + b). Số bé = một phần × a; Số lớn = Tổng − Số bé."
+  ],
+  "sections": [
+    {
+      "title": "",
+      "kind": "essay",
+      "problems": [
+        {
+          "level": "NB",
+          "source": "mau",
+          "text": "Tổng của hai số là 48. Số lớn gấp 3 lần số bé. Tìm hai số đó.",
+          "answer": "Số bé: 12; Số lớn: 36",
+          "solution": [
+            "Tổng số phần bằng nhau là:",
+            "  1 + 3 = 4 (phần)",
+            "Số bé là:",
+            "  48 : 4 × 1 = 12",
+            "Số lớn là:",
+            "  48 − 12 = 36",
+            "Đáp số: Số bé: 12; Số lớn: 36."
+          ],
+          "check": [
+            "48/(1+3)*1 == 12",
+            "48 - 12 == 36"
+          ],
+          "source_ref": "SGK Toán 5 KNTT tập 2 – Bài 38, Luyện tập 1"
+        },
+        {
+          "level": "TH",
+          "source": "moi",
+          "text": "Lớp 5A của trường Tiểu học Kim Đồng có 35 học sinh, trong đó số học sinh nữ bằng 3/4 số học sinh nam. Hỏi lớp 5A có bao nhiêu học sinh nam, bao nhiêu học sinh nữ?",
+          "answer": "20 học sinh nam; 15 học sinh nữ",
+          "solution": [
+            "Tổng số phần bằng nhau là:",
+            "  3 + 4 = 7 (phần)",
+            "Số học sinh nữ là:",
+            "  35 : 7 × 3 = 15 (học sinh)",
+            "Số học sinh nam là:",
+            "  35 − 15 = 20 (học sinh)",
+            "Đáp số: 20 học sinh nam; 15 học sinh nữ."
+          ],
+          "check": [
+            "35/(3+4)*3 == 15",
+            "35 - 15 == 20"
+          ]
+        },
+        {
+          "level": "VD",
+          "source": "moi",
+          "text": "Mẹ mua vở và bút cho hai anh em Minh và Hà hết tất cả 96.000 đồng. Số tiền mua vở gấp đôi số tiền mua bút. Hỏi mẹ mua vở hết bao nhiêu tiền? Biết mỗi quyển vở giá 8.000 đồng, mẹ đã mua bao nhiêu quyển vở?",
+          "hint": "Tìm số tiền mua vở trước, rồi chia cho giá một quyển.",
+          "answer": "64.000 đồng; 8 quyển vở",
+          "solution": [
+            "Tổng số phần bằng nhau là:",
+            "  2 + 1 = 3 (phần)",
+            "Số tiền mua vở là:",
+            "  96 000 : 3 × 2 = 64 000 (đồng)",
+            "Số quyển vở mẹ đã mua là:",
+            "  64 000 : 8 000 = 8 (quyển)",
+            "Đáp số: 64.000 đồng; 8 quyển vở."
+          ],
+          "check": [
+            "96000/(2+1)*2 == 64000",
+            "64000/8000 == 8"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Trắc nghiệm",
+      "kind": "mcq",
+      "problems": [
+        {
+          "level": "NB",
+          "source": "moi",
+          "text": "Hai số có tổng là 60, số bé bằng 1/5 số lớn. Số bé là:",
+          "options": [
+            "12",
+            "10",
+            "50",
+            "15"
+          ],
+          "answer": "B",
+          "solution": "Tổng số phần: 1 + 5 = 6; số bé: 60 : 6 = 10. Phương án A là lỗi chia cho 5 (quên cộng phần của số bé).",
+          "check": "60/(1+5) == 10"
+        }
+      ]
+    }
+  ],
+  "footer_note": "--- Hết ---"
+}

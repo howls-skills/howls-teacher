@@ -1,0 +1,117 @@
+{
+  "doc_type": "lesson_plan",
+  "title": "TÌM HAI SỐ KHI BIẾT HIỆU VÀ TỈ SỐ",
+  "subtitle": "Toán lớp 5 – Ôn tập hè",
+  "grade": 5,
+  "notes": [
+    "Vẽ sơ đồ đoạn thẳng: số bé a phần, số lớn b phần (b > a).",
+    "Hiệu số phần bằng nhau: b − a (phần).",
+    "Số bé = Hiệu : (b − a) × a; Số lớn = Số bé + Hiệu."
+  ],
+  "theory": [
+    {
+      "heading": "2. Các dạng toán điển hình",
+      "level": 2,
+      "lines": []
+    },
+    {
+      "heading": "Dạng 1. Cho hiệu và tỉ số trực tiếp",
+      "level": 3,
+      "lines": [
+        "**Nhận dạng:** đề cho thẳng \"hiệu là ...\" và \"số này gấp/bằng mấy phần số kia\".",
+        "**Các bước:** (1) Vẽ sơ đồ. (2) Tìm hiệu số phần. (3) Tìm số bé. (4) Tìm số lớn. (5) Đáp số.",
+        "**Lỗi thường gặp:** học sinh cộng số phần thay vì trừ (nhầm với dạng tổng – tỉ). *Mẹo:* chữ \"hơn/kém\" → hiệu → trừ số phần."
+      ],
+      "examples": [
+        {
+          "text": "Hiệu của hai số là 24. Số lớn gấp 4 lần số bé. Tìm hai số đó.",
+          "solution": [
+            "Hiệu số phần bằng nhau là:",
+            "  4 − 1 = 3 (phần)",
+            "Số bé là:",
+            "  24 : 3 × 1 = 8",
+            "Số lớn là:",
+            "  8 + 24 = 32",
+            "Đáp số: Số bé: 8; Số lớn: 32."
+          ]
+        }
+      ]
+    }
+  ],
+  "sections": [
+    {
+      "title": "A. TRẮC NGHIỆM",
+      "kind": "mcq",
+      "problems": [
+        {
+          "level": "NB",
+          "source": "moi",
+          "text": "Hiệu hai số là 30, số lớn gấp 3 lần số bé. Hiệu số phần bằng nhau là:",
+          "options": [
+            "4 phần",
+            "3 phần",
+            "2 phần",
+            "1 phần"
+          ],
+          "answer": "C",
+          "solution": "3 − 1 = 2 (phần). Phương án A là lỗi cộng số phần."
+        }
+      ]
+    },
+    {
+      "title": "B. TỰ LUẬN – CẤP 1. KHỞI ĐỘNG",
+      "kind": "essay",
+      "problems": [
+        {
+          "level": "NB",
+          "source": "moi",
+          "text": "Bố hơn con 27 tuổi. Tuổi bố gấp 4 lần tuổi con. Tính tuổi mỗi người.",
+          "answer": "Con 9 tuổi; bố 36 tuổi",
+          "solution": [
+            "Hiệu số phần bằng nhau là:",
+            "  4 − 1 = 3 (phần)",
+            "Tuổi con là:",
+            "  27 : 3 = 9 (tuổi)",
+            "Tuổi bố là:",
+            "  9 + 27 = 36 (tuổi)",
+            "Đáp số: Con 9 tuổi; bố 36 tuổi."
+          ],
+          "check": [
+            "27/(4-1) == 9",
+            "9 + 27 == 36",
+            "36 == 4*9"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "C. TỰ LUẬN – CẤP 2. VẬN DỤNG",
+      "kind": "essay",
+      "problems": [
+        {
+          "level": "VD",
+          "source": "moi",
+          "text": "Một cửa hàng gạo ở chợ Đồng Xuân có số gạo tẻ nhiều hơn số gạo nếp 150 kg. Nếu bán đi 30 kg gạo tẻ thì số gạo tẻ còn lại gấp 3 lần số gạo nếp. Hỏi lúc đầu cửa hàng có bao nhiêu ki-lô-gam gạo mỗi loại?",
+          "hint": "Sau khi bán, hiệu mới là 150 − 30 = 120 kg.",
+          "answer": "Gạo nếp 60 kg; gạo tẻ 210 kg",
+          "solution": [
+            "Sau khi bán, số gạo tẻ còn lại nhiều hơn số gạo nếp là:",
+            "  150 − 30 = 120 (kg)",
+            "Hiệu số phần bằng nhau là:",
+            "  3 − 1 = 2 (phần)",
+            "Số gạo nếp là:",
+            "  120 : 2 = 60 (kg)",
+            "Số gạo tẻ lúc đầu là:",
+            "  60 + 150 = 210 (kg)",
+            "Đáp số: Gạo nếp 60 kg; gạo tẻ 210 kg."
+          ],
+          "check": [
+            "(150-30)/(3-1) == 60",
+            "60 + 150 == 210",
+            "(210-30) == 3*60"
+          ]
+        }
+      ]
+    }
+  ]
+}

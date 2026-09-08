@@ -1,0 +1,98 @@
+{
+  "doc_type": "exam",
+  "title": "ĐỀ KIỂM TRA 15 PHÚT",
+  "subject_line": "Môn: Toán – Lớp 6",
+  "subtitle": "Bài 1 – 2 – 3: Tập hợp, Cách ghi số tự nhiên, Thứ tự trong tập hợp số tự nhiên",
+  "grade": 6,
+  "time_minutes": 15,
+  "exam_codes": [
+    "01",
+    "02"
+  ],
+  "instructions": "Chọn chữ cái đứng trước câu trả lời đúng nhất.",
+  "scoring": "mỗi câu đúng được 2 điểm (5 câu × 2 = 10 điểm).",
+  "sections": [
+    {
+      "title": "",
+      "kind": "mcq",
+      "problems": [
+        {
+          "level": "NB",
+          "unit": "Bài 1. Tập hợp",
+          "source": "mau",
+          "text": "Cho tập hợp A = {1; 3; 5; 7}. Khẳng định nào sau đây đúng?",
+          "options": [
+            "3 ∉ A",
+            "5 ∈ A",
+            "2 ∈ A",
+            "7 ∉ A"
+          ],
+          "answer": "B",
+          "solution": "5 là một phần tử của A.",
+          "source_ref": "Đề KT 15p Toán 6 Bài 1-2-3 (2025) – Câu 1"
+        },
+        {
+          "level": "TH",
+          "unit": "Bài 1. Tập hợp",
+          "source": "mau",
+          "text": "Tập hợp các số tự nhiên nhỏ hơn 4 viết bằng cách liệt kê phần tử là:",
+          "options": [
+            "{1; 2; 3}",
+            "{0; 1; 2; 3; 4}",
+            "{0; 1; 2; 3}",
+            "{1; 2; 3; 4}"
+          ],
+          "answer": "C",
+          "solution": "Số tự nhiên nhỏ hơn 4 gồm 0; 1; 2; 3 (không quên số 0, không lấy số 4).",
+          "source_ref": "Đề KT 15p Toán 6 Bài 1-2-3 (2025) – Câu 2"
+        },
+        {
+          "level": "NB",
+          "unit": "Bài 2. Cách ghi số tự nhiên",
+          "source": "mau",
+          "text": "Số 2 025 có chữ số hàng trăm là:",
+          "options": [
+            "2",
+            "0",
+            "5",
+            "20"
+          ],
+          "answer": "B",
+          "solution": "2 025 = 2 nghìn 0 trăm 2 chục 5 đơn vị.",
+          "source_ref": "Đề KT 15p Toán 6 Bài 1-2-3 (2025) – Câu 3"
+        },
+        {
+          "level": "TH",
+          "unit": "Bài 2. Cách ghi số tự nhiên",
+          "source": "mau",
+          "text": "Số La Mã XIV có giá trị là:",
+          "options": [
+            "16",
+            "14",
+            "9",
+            "15"
+          ],
+          "answer": "B",
+          "solution": "XIV = 10 + 4 = 14 (IV = 4 vì I đứng trước V).",
+          "check": "10 + 4 == 14",
+          "source_ref": "Đề KT 15p Toán 6 Bài 1-2-3 (2025) – Câu 4"
+        },
+        {
+          "level": "VD",
+          "unit": "Bài 3. Thứ tự trong tập hợp số tự nhiên",
+          "source": "mau",
+          "text": "Số tự nhiên lớn nhất có ba chữ số khác nhau là:",
+          "options": [
+            "999",
+            "987",
+            "998",
+            "978"
+          ],
+          "answer": "B",
+          "solution": "Ba chữ số khác nhau lớn nhất là 9, 8, 7 xếp giảm dần: 987.",
+          "source_ref": "Đề KT 15p Toán 6 Bài 1-2-3 (2025) – Câu 5"
+        }
+      ]
+    }
+  ]
+}

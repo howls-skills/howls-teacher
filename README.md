@@ -1,0 +1,108 @@
+# howls-teacher-skills
+
+Bộ skill cho Claude Code (và mọi agent hỗ trợ [Agent Skills](https://agentskills.io)) để **soạn giáo án, phiếu bài tập, đề kiểm tra môn Toán tiếng Việt lớp 1–12 (và đại cương)** cho lớp học thêm: đúng chương trình GDPT 2018, đúng văn phong "Bài giải / Đáp số", đáp án được kiểm chứng bằng SymPy, xuất `.docx` in được ngay với signature của giáo viên.
+
+## Các skill
+
+| Skill | Việc |
+|---|---|
+| `howls-core` | Lõi mọi môn: quy trình explore → draft → check → approval → artifact → verify, config signature, quy cách `.docx`, schema JSON, script dựng/kiểm tra, nguyên tắc nguồn (tin SGK, kiểm tài liệu tham khảo), bám đề mẫu, ngữ cảnh cụ thể, rubric |
+| `howls-signature` | Đặt/đổi chữ ký giáo viên bằng chat (tên trên header, tên lớp, Zalo, chân trang, font, lề; project hoặc global) — không cần chạy lệnh |
+| `math-knowledge` | Kho kiến thức Toán: chương trình theo cấp (tiểu học · THCS · THPT · đại học), dạng toán theo mạch (số học–đại số · hình học · giải tích · thống kê–xác suất), cách trình bày lời giải từng cấp, ngân hàng ngữ cảnh |
+| `math-mcq` | Kỹ thuật soạn câu trắc nghiệm (4 phương án, đúng/sai, trả lời ngắn; nhiễu = lỗi thật; cân bằng A/B/C/D) |
+| `math-essay` | Kỹ thuật soạn bài tự luận (tính trước ra đề sau, ngữ cảnh, leo thang độ khó, lời giải mẫu) |
+| `math-worksheet` | Lắp ráp phiếu bài tập, BTVN, đề kiểm tra (nhiều mã đề), đề cương |
+| `math-lesson-plan` | Giáo án chuyên đề 3 phần (Lý thuyết & dạng toán · Bài tập 3 cấp · Đáp án), phân hóa 3 mức |
+| `math-solver-grader` | Giải bài đúng cấp, `math_verify.py` kiểm chứng đáp án (kể cả đáp án in sẵn của tài liệu tham khảo), chấm bài từ ảnh, chẩn đoán bước sai đầu tiên, nhận xét phụ huynh |
+
+Điểm khác các skill soạn bài chung chung:
+- **Giữ nguyên đề mẫu** khi bạn đưa file/ảnh: chỉ soạn thêm khi thiếu, bài thêm được đánh dấu "(bài bổ sung)" trong đáp án.
+- **Bài tự soạn có ngữ cảnh cụ thể** (tên, địa danh, giá cả, vận tốc thật) — không "một người đi từ A đến B".
+- **Không vượt lớp**: bản đồ chương trình từng lớp ghi rõ "đã học / chưa học".
+- **Đáp án kiểm chứng bằng máy** trước khi dựng file; sai thì sửa đề chứ không sửa đáp án.
+- **Signature của bạn** (tên GV trên header) cấu hình một lần; tài liệu chỉ có một tiêu đề căn giữa, không rườm rà.
+- **Có bước duyệt**: Claude trình danh sách bài + đáp số trong chat, bạn OK rồi mới dựng file.
+- **Tin SGK, kiểm tài liệu khác**: bài lấy từ nguồn ghi rõ `(nguồn: … – Bài N)` trong đáp án; tài liệu tham khảo được giải lại trước khi dùng.
+
+## Cài đặt
+
+Yêu cầu: Python ≥ 3.10; Node ≥ 18 nếu muốn cài qua `npx`. Hỗ trợ 5 agent:
+
+| Agent | Slug | Project dir | Global dir (`-g`) |
+|---|---|---|---|
+| Claude Code (mặc định) | `claude-code` | `.claude/skills/` | `~/.claude/skills/` |
+| Codex | `codex` | `.agents/skills/` | `~/.codex/skills/` |
+| Hermes | `hermes-agent` | `.hermes/skills/` | `~/.hermes/skills/` |
+| OpenClaw | `openclaw` | `skills/` | `~/.openclaw/skills/` |
+| Antigravity | `antigravity` | `.agents/skills/` | `~/.gemini/antigravity/skills/` |
+
+```bash
+git clone <repo-url> howls-teacher-skills
+cd <thư-mục-dự-án-của-bạn>      # nơi đặt tài liệu (VD: ~/Documents/Toan)
+bash ../howls-teacher-skills/install.sh                              # hỏi agent (mặc định claude), cài deps, hỏi signature → ./howls.config.json
+bash ../howls-teacher-skills/install.sh --agent codex --agent claude  # cài nhiều agent cùng lúc, không hỏi
+bash ../howls-teacher-skills/install.sh -g                            # hoặc cài user-level: ~/.claude/skills + ~/.config/howls/config.json
+```
+
+Không hỏi tương tác:
+
+```bash
+bash install.sh --teacher "GV Nguyễn Văn A" --brand "LỚP TOÁN THẦY A" --contact "Zalo 09xx xxx xxx"
+```
+
+Cách khác — cài trực tiếp bằng `npx skills` cho một agent (chỉ chép skill, không cài deps/signature):
+
+```bash
+npx skills add <owner>/howls-teacher-skills --skill '*' -a codex     # đổi -a theo bảng trên (-g: user-level)
+bash install.sh --no-npx                                              # rồi cài deps + signature
+```
+
+Lưu ý: `openclaw` cài vào `skills/` ở scope project — đừng chạy lệnh này ngay trong thư mục repo (trùng `skills/` nguồn), chạy từ thư mục dự án của bạn.
+
+```bash
+# Dạng Claude Code plugin
+claude plugin marketplace add ./howls-teacher-skills
+claude plugin install howls-teacher@howls-teacher-skills
+```
+
+Signature mặc định theo dự án: `./howls.config.json` (xem `skills/howls-core/assets/config.example.json`); user-level: `~/.config/howls/config.json` (fallback), dùng chung cho mọi agent. Đổi bất cứ lúc nào bằng cách nói với Claude ("ký tên GV Trần Thị B, thêm Zalo 09xx", "dùng tên này cho mọi dự án") — skill `howls-signature` tự ghi config; hoặc `bash install.sh --reconfigure`.
+
+## Dùng
+
+Trong Claude Code, nói tự nhiên:
+
+- "Soạn phiếu 10 bài tổng – tỉ lớp 5, có đáp án, in được."
+- "Từ file `BT Tổng tỉ.docx` này, giữ nguyên các bài, bổ sung cho đủ 12 bài, xuất docx."
+- "Ra đề kiểm tra 15 phút Toán 6 bài 1–3, 15 câu trắc nghiệm, 2 mã đề chẵn lẻ, đáp án file riêng."
+- "Soạn giáo án chuyên đề Chuyển động đều lớp 5 ôn hè, kèm 3 phiếu phân hóa."
+- "Chấm bài này (ảnh), chỉ ra em sai ở đâu và viết nhận xét gửi phụ huynh."
+- "Từ giờ ký tên GV Trần Thị B, thêm Zalo 0912 345 678 lên tài liệu."
+
+Claude sẽ: explore (đọc chương trình, trích nguồn) → draft JSON → `math_verify.py check-json` + rubric → trình bản nháp chờ bạn duyệt → `build_docx.py` → `check_docx.py` → trả file `.docx` + JSON nguồn để sửa lại.
+
+## Cấu trúc
+
+```
+skills/
+  howls-core/        SKILL.md · references/{schema,quy-cach-tai-lieu,nguyen-tac-ra-de}.md, rubric-tu-cham.csv
+  howls-signature/   SKILL.md (đặt/đổi chữ ký bằng chat, gọi howls-core/scripts/config.py)
+                        scripts/{config,howls_docx,build_docx,check_docx,extract_text}.py · assets/samples/*.json
+  math-knowledge/       SKILL.md · references/chuong-trinh/{tieu-hoc,thcs,thpt,dai-hoc}.md
+                        references/dang-toan/{INDEX,so-hoc-dai-so,hinh-hoc,giai-tich,thong-ke-xac-suat}.md
+                        references/loi-giai/{tieu-hoc,thcs,thpt,dai-hoc}.md · references/ngu-canh.md
+  math-mcq/             SKILL.md · references/trac-nghiem.md
+  math-essay/           SKILL.md · references/tu-luan.md
+  math-worksheet/       SKILL.md · references/dinh-dang-de.md
+  math-lesson-plan/     SKILL.md · references/{khung-giao-an,phan-hoa}.md
+  math-solver-grader/   SKILL.md · references/chan-doan-loi.md · scripts/math_verify.py
+evals/                  test prompt + inspect_outputs.py cho skill-creator
+```
+
+Mở rộng sang môn khác: thêm `skills/<mon>-knowledge/` + `skills/<mon>-<viec>/` dùng lại `howls-core` (schema, build, config); xem mục 4 trong `skills/howls-core/SKILL.md`.
+
+## Nguồn tham khảo
+
+- [anthropics/k12-teacher-skills](https://github.com/anthropics/k12-teacher-skills) — ý tưởng rubric tự chấm, mô tả lỗi thường gặp theo bộ ba, phân hóa 3 mức cùng ngữ cảnh.
+- [googlarz/math-skill](https://github.com/googlarz/math-skill) — ý tưởng quy trình giải → kiểm chứng bằng SymPy, chẩn đoán bước sai đầu tiên (script ở đây viết lại độc lập).
+
+MIT License.
