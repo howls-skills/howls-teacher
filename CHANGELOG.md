@@ -2,6 +2,12 @@
 
 Format theo [Keep a Changelog](https://keepachangelog.com), version theo [Semantic Versioning](https://semver.org).
 
+## [1.0.1] - 2026-09-08
+
+### Fixed
+- Frontmatter `math-worksheet/SKILL.md`: description chứa `: ` chưa quote nên YAML parse lỗi, `npx skills add` bỏ qua skill này. Đã bọc trong dấu nháy đơn.
+- README: lệnh `npx skills add` phải dùng URL có hậu tố `.git` (server tự host không được CLI nhận là git source) và thêm `--full-depth` để tìm skill trong `howls-teacher-skills/skills/`.
+
 ## [1.0.0] - 2026-09-08
 
 ### Added

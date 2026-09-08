@@ -53,7 +53,7 @@ bash install.sh --teacher "GV Nguyễn Văn A" --brand "LỚP TOÁN THẦY A" --
 Cách khác — cài trực tiếp bằng `npx skills` cho một agent (chỉ chép skill, không cài deps/signature):
 
 ```bash
-npx skills add https://scm.howlpendragon.io.vn/howlpendragon/howls-skills --skill '*' -a codex   # đổi -a theo bảng trên (-g: user-level); repo có thêm skill howls-claude-init, dùng -s để chọn riêng
+npx skills add https://scm.howlpendragon.io.vn/howlpendragon/howls-skills.git --full-depth --skill '*' -a codex   # đổi -a theo bảng trên (-g: user-level); repo có thêm skill howls-claude-init, dùng -s để chọn riêng
 bash howls-skills/howls-teacher-skills/install.sh --no-npx                                              # rồi cài deps + signature
 ```
 
