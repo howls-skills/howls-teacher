@@ -14,7 +14,7 @@ python scripts/config.py          # in config hiệu lực; exit 1 nếu chưa c
 python scripts/config.py --set teacher="GV Nguyễn Văn A"   # ghi ./howls.config.json (scope project); --global => ~/.config/howls/config.json
 ```
 
-Thứ tự tìm: `$HOWLS_CONFIG` → `howls.config.json` ở thư mục hiện tại hoặc cha (scope project, mặc định) → `~/.config/howls/config.json` (scope user). Trường: `teacher` (header mọi trang), `brand`, `contact`, `header_text`, `footer_text`, `font`, `font_size`, `margin_cm`, `answers_default`. Chưa có ⇒ hỏi người dùng đúng **một câu** trong chat ("Tên giáo viên in trên header?") rồi chạy `python scripts/config.py --set teacher="…"` (ghi `./howls.config.json`, không bắt người dùng mở terminal). Các trường khác (`brand`, `contact`, `footer_text`) chỉ đặt khi người dùng yêu cầu. Không hardcode tên vào JSON hay script.
+Thứ tự tìm: `$HOWLS_CONFIG` → `howls.config.json` ở thư mục hiện tại hoặc cha (scope project, mặc định) → `~/.config/howls/config.json` (scope user). Trường: `teacher` (header mọi trang), `brand`, `contact`, `header_text`, `footer_text`, `font`, `font_size`, `margin_cm`, `answers_default`. Chưa có ⇒ hỏi người dùng đúng **một câu** trong chat ("Tên giáo viên in trên header?") rồi chạy `python scripts/config.py --set teacher="…"` (ghi `./howls.config.json`, không bắt người dùng mở terminal). Người dùng muốn đặt/đổi/xoá bất kỳ trường nào (tên, lớp, Zalo, chân trang, font, lề, scope global) ⇒ làm theo `../howls-signature/SKILL.md`. Không hardcode tên vào JSON hay script.
 
 Mặc định chỉ in `teacher` ở header; `brand` chỉ xuất hiện khi JSON đặt `show_brand: true` (thầy không muốn tên lớp trên phiếu thường).
 
@@ -50,7 +50,7 @@ explore → draft → check answers → approval → artifact → verify
 
 | Script | Việc |
 |---|---|
-| `scripts/config.py` | Đọc / khởi tạo config signature |
+| `scripts/config.py` | Đọc / ghi config signature (`--set k=v`, `--global`); cách dùng trong chat: `../howls-signature` |
 | `scripts/build_docx.py in.json out.docx` | JSON → .docx. Tự cân bằng đáp án A/B/C/D; `exam` có `exam_codes` ⇒ mỗi mã một file + `_DAP_AN.docx` gộp |
 | `scripts/check_docx.py out.docx --json in.json` | Không highlight/nền màu, header đúng, số trang, số bài khớp, có đáp án |
 | `scripts/extract_text.py file` | Trích text đề mẫu / SGK docx, pdf, txt (ảnh: dùng Read) |

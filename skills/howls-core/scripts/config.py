@@ -13,6 +13,9 @@ Dùng:
   python config.py --init            # hỏi MỘT câu (tên giáo viên) rồi ghi ./howls.config.json (thư mục hiện tại)
   python config.py --init --global   # ... ghi ~/.config/howls/config.json
   python config.py --set teacher="GV Nguyễn Văn A" brand="LỚP TOÁN ..."   # ghi vào file đang dùng, chưa có thì ./howls.config.json
+  python config.py --set --global teacher="..."                           # luôn ghi ~/.config/howls/config.json
+
+Người dùng không cần chạy tay: skill howls-signature dịch yêu cầu trong chat thành --set.
 """
 import json
 import os
@@ -99,7 +102,7 @@ def main(argv):
     if "--set" in argv:
         pairs = [a for a in argv[argv.index("--set") + 1:] if "=" in a and not a.startswith("--")]
         vals = dict(a.split("=", 1) for a in pairs)
-        target = find_config_path() or (USER_CONFIG if "--global" in argv else LOCAL_CONFIG)
+        target = USER_CONFIG if "--global" in argv else (find_config_path() or LOCAL_CONFIG)
         print(f"Đã ghi {save_config(vals, Path(target))}")
         return 0
     cfg = load_config()
