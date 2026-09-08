@@ -1,55 +1,130 @@
 # Khung giáo án chuyên đề Toán
 
-Khung này rút từ các giáo án thật đang dùng (Tổng – Hiệu, Tổng – Tỉ, Tỉ số phần trăm, Chuyển động).
-Giáo án chuyên đề là **tài liệu tự chạy**: thầy phát ra, học sinh đọc lý thuyết → làm bài → tự đối chiếu đáp án.
+Khung này rút từ các giáo án thật đang dùng (Tổng – Hiệu, Tổng – Tỉ, Tỉ số phần trăm, Chuyển động,
+Phép cộng – phép trừ STN lớp 6). Giáo án là **tài liệu tự chạy**: thầy phát ra, học sinh đọc lý thuyết → làm bài → tự đối chiếu đáp án.
 
-**Không có trong giáo án này** (quyết định của người dùng, không tự thêm):
-timeline theo phút · mục tiêu kiểu Bloom ("Sau bài học, HS có thể…") · khởi động/trò chơi · exit ticket ·
-mục "phương pháp – phương tiện dạy học" · rubric đánh giá.
+**Không có trong giáo án này** (quyết định của người dùng, không tự thêm): timeline theo phút · mục tiêu kiểu
+Bloom ("Sau bài học, HS có thể…") · khởi động/trò chơi · exit ticket · mục "phương pháp – phương tiện dạy
+học" · rubric đánh giá.
 
 ---
 
-## 1. Ba phần cố định
+## 0. Hai chế độ
+
+| Chế độ | Khi dùng | Sản phẩm | Độ dài |
+|---|---|---|---|
+| **A. GA lý thuyết + Phiếu** (mặc định) | Mọi yêu cầu thông thường: "giáo án", "giáo án và bài tập", "soạn bài N", "tài liệu dạy bài X" | 2 file: `GA_<Chu_de>_L<lop>.docx` (chỉ lý thuyết) + `Phieu_BT_<Chu_de>_L<lop>.docx` | GA **2–4 trang**; phiếu 4–6 trang đề + đáp án |
+| **B. GA đầy đủ 3 phần** | Người dùng nói rõ "giáo án đầy đủ", "có bài tập trong giáo án", "gộp một file", "ôn tập hè" | 1 file `GA_<Chu_de>_L<lop>.docx` (Lý thuyết – Bài tập – Đáp án) | **6–10 trang** |
+
+Chọn sai chế độ là lỗi hay gặp nhất: mặc định **luôn là A**; chế độ B chỉ khi có câu chữ ở cột "Khi dùng".
+
+## 1. Chế độ A – GA lý thuyết + Phiếu
+
+### 1.1 Giáo án (chỉ lý thuyết)
+
+`doc_type: lesson_plan`, `answers: "inline"`, **`sections: []`** — mảng rỗng để `build_docx.py` bỏ hẳn Phần II
+và Phần III; `part1_title` giữ nguyên văn "PHẦN I. LÝ THUYẾT VÀ CÁC DẠNG TOÁN ĐIỂN HÌNH".
+
+| Mục | Nội dung | Giới hạn |
+|---|---|---|
+| `notes` — Kiến thức cần nhớ | Định nghĩa, tính chất, công thức, quan hệ giữa các thành phần | **≤ 5 dòng**, mỗi dòng **một câu** |
+| `theory[]` level 2 | Một khối `"2. Phân loại các dạng toán và ví dụ minh họa"`, `lines: []` | 1 khối |
+| `theory[]` level 3 | Mỗi Dạng: 4 dòng trong `lines` + `examples` | **3–6 dạng** |
+
+Bốn dòng bắt buộc của mỗi Dạng, đúng thứ tự:
+
+1. `**Nhận dạng:**` — dấu hiệu nhìn thấy trong đề, **1 câu**.
+2. `**Các bước giải:**` — `(1) … (2) … (3) …`, **2–3 bước ngắn**, mỗi bước một hành động.
+3. `**Lỗi thường gặp:**` — bộ ba *học sinh làm gì – vì sao – mẹo* **rút gọn trong 1 dòng**.
+4. `*Luyện tập: Phiếu bài tập – Dạng n.*` — n trùng số dạng bên phiếu.
+
+`examples`: **đúng 1 ví dụ** mỗi dạng, lời giải **tối thiểu**, đúng văn phong cấp học
+(`../../math-knowledge/references/loi-giai/<cap>.md`). Dạng mở rộng / nâng cao thêm một dòng in nghiêng ở đầu
+`lines` báo phạm vi, VD `*Phần mở rộng, dùng phép nhân và phép chia đã học ở Tiểu học.*`. Xúc tích là yêu cầu cứng:
+dài quá 4 trang là đã viết thừa — cắt ví dụ thứ hai, cắt bước giải, không cắt số dạng.
+
+### 1.2 Ví dụ JSON một Dạng (trích giáo án Phép cộng – phép trừ STN lớp 6)
+
+```json
+{ "heading": "Dạng 3. Tìm số chưa biết (tìm x)", "level": 3,
+  "lines": [
+    "**Nhận dạng:** đề ghi \"Tìm số tự nhiên x, biết…\"; đẳng thức chỉ có phép cộng và phép trừ.",
+    "**Các bước giải:** (1) Gọi tên vai trò của x trong phép tính. (2) Dùng đúng một quan hệ đã học. (3) Lặp lại tới khi còn x, thử lại.",
+    "**Lỗi thường gặp:** học sinh dừng ở x + 14 = 309 rồi trả lời x = 309 — mẹo: luôn thử lại vào đề.",
+    "*Luyện tập: Phiếu bài tập – Dạng 3.*"
+  ],
+  "examples": [
+    { "text": "Tìm số tự nhiên x, biết: 987 − (x + 14) = 678.",
+      "solution": [
+        "  x + 14 = 987 − 678      (Số trừ = Số bị trừ − Hiệu)", "  x + 14 = 309",
+        "  x = 309 − 14      (Số hạng chưa biết = Tổng − Số hạng đã biết)", "  x = 295",
+        "Thử lại: 987 − (295 + 14) = 987 − 309 = 678 ✔", "Vậy x = 295."
+      ] } ] }
+```
+
+Dòng bắt đầu bằng 2 khoảng trắng = phép tính (script thụt thêm). Dòng **Thử lại** chỉ có ở đây, không lặp lại trong đáp án phiếu.
+
+### 1.3 Phiếu bài tập đi kèm
+
+`doc_type: worksheet`, `answers: "inline"`, `problems_title: "B. BÀI TẬP"`, `footer_note: "--- Hết ---"`, `notes`
+3–4 dòng tóm lý thuyết (làm bài không cần cầm giáo án). Soạn theo `../../math-worksheet`.
+
+| Section | `kind` | Nội dung | Ghi chú |
+|---|---|---|---|
+| `Trắc nghiệm` | `mcq` | 8–10 câu NB–TH, 1–2 câu VD | Luôn đứng **đầu** phiếu; `intro`: "Chọn một phương án đúng cho mỗi câu." |
+| `Dạng 1. …` → `Dạng n. …` | `essay` | 2–6 bài mỗi dạng | **Trùng số và trùng tên với Dạng trong giáo án**; `intro` một câu nhắc cách làm |
+| Dạng mở rộng | `essay` | Dạng vượt trọng tâm bài (VD tổng dãy số cách đều) | `"page_break_before": true` — bắt đầu trang mới |
+| `Dạng n*. Nâng cao (dành cho học sinh khá, giỏi)` | `essay` | 3–5 bài VD/VDC | Xếp **cuối cùng**; nhãn có dấu `*`; mỗi bài khó có `hint` |
+
+`Bài` đánh số **liên tục** qua mọi dạng (Bài 1 → Bài 26), `Câu` trắc nghiệm đếm riêng; tổng ~20–26 bài;
+`space`: 0 (làm vào vở); bài lấy từ nguồn giữ nguyên văn + `source_ref` từng ý.
+
+**Độ dài đáp án** — phần đáp án của phiếu **≤ ~1,5 lần** phần đề. Cụ thể:
+
+- Dạng thuần tính toán (thực hiện phép tính, tính hợp lí): chỉ ghi **đáp số từng ý**, không chép lại đề.
+- Dạng tìm x: đủ các bước biến đổi kèm căn cứ trong ngoặc, **bỏ dòng "Thử lại"**.
+- Dạng lời văn / nâng cao: lời giải đầy đủ, kết bằng `Đáp số:`.
+
+### 1.4 Quy tắc ánh xạ GA ↔ phiếu
+
+- Mỗi Dạng trong giáo án có **≥ 2 bài** trong phiếu; không dạng nào bị phiếu bỏ trống. Ngược lại, mọi bài trong
+  phiếu nằm dưới một section Dạng có trong giáo án — bài không thuộc dạng nào thì bỏ, hoặc bổ sung Dạng vào GA.
+- Tiêu đề section của phiếu dùng **cùng số, cùng tên** với `heading` của Dạng trong giáo án (được phép bỏ phần
+  mô tả trong ngoặc; đổi tên như GA "Dạng 2. Tính nhanh, tính hợp lí" ↔ phiếu "Dạng 2. Tính hợp lí, tính nhẩm" là **sai**).
+- Trắc nghiệm phủ các dạng đầu (NB–TH), không tạo dạng mới.
+
+---
+
+## 2. Chế độ B – GA đầy đủ 3 phần
+
+### 2.1 Ba phần cố định
 
 ```
 GIÁO ÁN CHUYÊN ĐỀ – <TÊN CHUYÊN ĐỀ VIẾT HOA>
 Toán lớp <N> – <Ôn tập hè / Buổi số …>
 
 PHẦN I. LÝ THUYẾT VÀ CÁC DẠNG TOÁN ĐIỂN HÌNH
-  1. Kiến thức cần nhớ
-  2. Phân loại các dạng toán và ví dụ minh họa
-     Dạng 1. …
-     Dạng 2. …
+  1. Kiến thức cần nhớ        2. Phân loại các dạng toán và ví dụ minh họa (Dạng 1. … Dạng n. …)
 PHẦN II. HỆ THỐNG BÀI TẬP
-  A. TRẮC NGHIỆM                     (8–10 câu, đánh Câu 1 → Câu 10)
-  B. TỰ LUẬN
-     CẤP 1 – KHỞI ĐỘNG               (Bài 1 → …)
-     CẤP 2 – VẬN DỤNG                (đánh số tiếp)
-     CẤP 3 – VẬN DỤNG CAO            (đánh số tiếp)
-  C. BÀI TẬP VỀ NHÀ                  (đánh số tiếp)
+  A. TRẮC NGHIỆM (8–10 câu, Câu 1 → Câu 10)
+  B. TỰ LUẬN: CẤP 1 – KHỞI ĐỘNG (Bài 1 → …) / CẤP 2 – VẬN DỤNG / CẤP 3 – VẬN DỤNG CAO (số chạy tiếp)
+  C. BÀI TẬP VỀ NHÀ (số chạy tiếp)
 PHẦN III. ĐÁP ÁN – HƯỚNG DẪN GIẢI    (đúng thứ tự trên, ngắt trang riêng)
 ```
 
 Tiêu đề phải viết **đúng nguyên văn** như trên. Trong JSON dùng `part1_title`/`part2_title`/`part3_title`
 chỉ khi chuyên đề đòi tên khác (hiếm).
 
-Độ dài mục tiêu: **6–10 trang A4**. Phần I chiếm 1,5–3 trang; phần II 2–4 trang; phần III 2–3 trang.
-Chuyên đề nhỏ (một dạng duy nhất, VD "Chia có dư") có thể còn 4–5 trang — đừng độn cho đủ.
+Độ dài mục tiêu **6–10 trang A4**: phần I 1,5–3 trang, phần II 2–4 trang, phần III 2–3 trang. Chuyên đề nhỏ
+(một dạng duy nhất, VD "Chia có dư") có thể còn 4–5 trang — đừng độn cho đủ.
 
----
+### 2.2 PHẦN I – Lý thuyết và các dạng toán
 
-## 2. PHẦN I – Lý thuyết và các dạng toán
+**1. Kiến thức cần nhớ** — 3–8 dòng: định nghĩa ngắn, công thức, quy tắc; không chứng minh. Vào JSON qua
+`notes[]` (mỗi dòng một chuỗi) hoặc `theory[].table` khi cần bảng hai cột.
 
-### 1. Kiến thức cần nhớ
-3–8 dòng: định nghĩa ngắn, công thức, quy tắc, bảng công thức nếu có nhiều. Không chứng minh.
-Vào JSON qua `notes[]` (mỗi dòng một chuỗi) hoặc `theory[].table` khi cần bảng hai cột.
-
-> *Mẫu thật (Tổng – Hiệu):* "Cách 1: Tìm số bé trước — Số bé = (Tổng − Hiệu) : 2 … **Lưu ý:** Khi làm bài,
-> nên chọn cách tính tạo ra phép tính nhẩm thuận lợi hơn, ví dụ tạo số tròn chục, tròn trăm."
-
-### 2. Phân loại các dạng toán và ví dụ minh họa
-Số dạng: **3–6**. Ít hơn 3 thì chuyên đề quá hẹp; nhiều hơn 6 thì tách thành hai buổi.
-Thứ tự dạng đi từ trực tiếp → gián tiếp → biến đổi trạng thái → nâng cao.
+**2. Phân loại các dạng toán và ví dụ minh họa** — số dạng **3–6** (ít hơn 3 thì quá hẹp, nhiều hơn 6 thì tách
+hai buổi); thứ tự: trực tiếp → gián tiếp → biến đổi trạng thái → nâng cao.
 
 **Mỗi Dạng bắt buộc đủ 4 mục, theo đúng thứ tự:**
 
@@ -57,39 +132,20 @@ Thứ tự dạng đi từ trực tiếp → gián tiếp → biến đổi tr�
 |---|---|---|
 | **Nhận dạng** | Dấu hiệu *nhìn thấy trong đề*: từ khoá, dữ kiện nào được cho, dữ kiện nào bị giấu | 1–2 câu |
 | **Các bước giải** | Đánh số (1) (2) (3)… mỗi bước một hành động làm được ngay | 3–5 bước |
-| **Ví dụ mẫu** | 1 bài + lời giải **đầy đủ, đúng văn phong cấp học** (xem `../../math-knowledge/references/loi-giai/<cap>.md`) | 1 bài, tối đa 2 với dạng khó |
+| **Ví dụ mẫu** | 1 bài + lời giải **đầy đủ, đúng văn phong cấp học** (`../../math-knowledge/references/loi-giai/<cap>.md`) | 1 bài, tối đa 2 với dạng khó |
 | **Lỗi thường gặp & mẹo** | Bộ ba: *học sinh làm gì – vì sao sai – giáo viên xử lý / mẹo nhớ* | 1–2 lỗi |
 
-Bộ ba của mục Lỗi viết liền một dòng, ví dụ:
+Bộ ba của mục Lỗi viết liền một dòng, ví dụ: "Học sinh **cộng số phần** thay vì trừ — vì vừa học tổng–tỉ ở buổi
+trước nên phản xạ theo thói quen — *xử lý:* bắt khoanh từ khoá trước khi tính; *mẹo:* "hơn/kém" → **trừ** số phần."
 
-> Học sinh **cộng số phần** thay vì trừ — vì vừa học tổng–tỉ ở buổi trước nên phản xạ theo thói quen —
-> *xử lý:* bắt học sinh khoanh từ khoá trước khi tính; *mẹo:* "hơn/kém" → **hiệu** → **trừ** số phần.
+**Map Phần I ↔ Phần II** — cuối mỗi Dạng thêm một dòng in nghiêng trỏ đúng số bài luyện tập:
+`*Luyện tập tương ứng: Bài 3 (Cấp 1 – Khởi động), Bài 7 (Cấp 2 – Vận dụng), Bài 12 (Cấp 3 – Vận dụng cao).*`
+(chế độ A dùng `*Luyện tập: Phiếu bài tập – Dạng n.*` thay cho dòng này).
 
-> *Mẫu thật (Tổng – Tỉ):* "Nhầm với toán Tổng − Hiệu → Phân tích từ khoá: 'Hơn kém' là Hiệu;
-> 'Gấp', 'Bằng một phần mấy' là Tỉ số."
+Quy tắc: **mỗi dạng phải xuất hiện ở ít nhất 2 trong 3 cấp**; không có dạng nào trong Phần I mà Phần II không
+có bài, và không có bài nào ở Phần II không thuộc dạng nào — nếu có, bổ sung Dạng.
 
-> *Mẫu thật (Tổng – Hiệu, Dạng 4 – bài toán tuổi):* "Kiến thức cốt lõi: hiệu số tuổi của hai người
-> luôn không đổi theo thời gian."
-
-### Map Phần I ↔ Phần II
-Cuối mỗi Dạng thêm một dòng in nghiêng chỉ đúng số bài luyện tập tương ứng:
-
-```
-Luyện tập tương ứng: Bài 3, 7, 12.
-```
-
-hoặc dạng chi tiết hơn (như giáo án Tỉ số phần trăm):
-
-```
-Luyện tập tương ứng: Bài 3 (Cấp 1 – Khởi động), Bài 7 (Cấp 2 – Vận dụng), Bài 12 (Cấp 3 – Vận dụng cao).
-```
-
-Quy tắc: **mỗi dạng phải xuất hiện ở ít nhất 2 trong 3 cấp**; không có dạng nào trong Phần I mà
-Phần II không có bài. Ngược lại, không có bài nào ở Phần II không thuộc dạng nào — nếu có, bổ sung Dạng.
-
----
-
-## 3. PHẦN II – Hệ thống bài tập
+### 2.3 PHẦN II – Hệ thống bài tập
 
 | Mục | Số lượng | Mức độ | Ghi chú |
 |---|---|---|---|
@@ -103,28 +159,21 @@ Phần II không có bài. Ngược lại, không có bài nào ở Phần II kh
 `Câu` của trắc nghiệm đếm riêng. Đây là hành vi mặc định của `build_docx.py`; không đặt
 `"numbering": "restart"` trừ khi người dùng yêu cầu.
 
-**Tỉ lệ bài mẫu / bài mới**: nếu người dùng đưa file đề gốc, giữ **60–70 % bài nguyên văn từ đề mẫu**
-(`"source": "mau"`) và **30–40 % bài tự soạn** (`"source": "moi"`) để lấp lỗ hổng dạng còn thiếu.
-Không có đề gốc thì 100 % `moi`. Bài `moi` được ghi "(bài bổ sung)" trong phần đáp án.
+**Tỉ lệ bài mẫu / bài mới**: có đề gốc thì giữ **60–70 % bài nguyên văn** (`"source": "mau"`) + **30–40 % tự
+soạn** (`"source": "moi"`) để lấp dạng còn thiếu; không có đề gốc thì 100 % `moi` (đáp án ghi "(bài bổ sung)").
+`space`: 0 cho mọi bài (làm vào vở), chỉ đặt khi thầy yêu cầu chừa chỗ.
 
-`space`: 0 cho mọi bài (học sinh làm vào vở). Chỉ đặt khi thầy yêu cầu chừa chỗ.
-
----
-
-## 4. PHẦN III – Đáp án – Hướng dẫn giải
+### 2.4 PHẦN III – Đáp án – Hướng dẫn giải
 
 - Ngắt trang trước phần III (`"answers": "inline"` làm sẵn).
-- Trắc nghiệm: bảng ngang `Câu | 1 | 2 | … ` + dòng `Đáp án | A | D | C | …`, rồi 1 dòng giải thích
-  cho mỗi câu có bẫy.
+- Trắc nghiệm: bảng ngang `Câu | 1 | 2 | …` + dòng `Đáp án | A | D | C | …`, rồi 1 dòng giải thích cho câu có bẫy.
 - Tự luận: giữ nguyên tiêu đề CẤP 1 / CẤP 2 / CẤP 3 / BÀI TẬP VỀ NHÀ, mỗi bài mở đầu
   `Bài N. Hướng dẫn giải:` rồi lời giải đầy đủ, kết bằng `Đáp số: …`.
-- Lời giải phải **giải được bằng kiến thức của lớp đó** (đối chiếu `math-knowledge/references/chuong-trinh/<cap>.md`).
-  Tiểu học: lời giải + phép tính + Đáp số, không đặt ẩn. THCS: được đặt ẩn, lập luận có căn cứ.
+- Lời giải phải **giải được bằng kiến thức của lớp đó** (`math-knowledge/references/chuong-trinh/<cap>.md`):
+  tiểu học lời giải + phép tính + Đáp số, không đặt ẩn; THCS được đặt ẩn, lập luận có căn cứ.
 - Mọi bài có tính toán phải có khoá `check` để `math_verify.py check-json` chạy được.
 
----
-
-## 5. Ví dụ JSON rút gọn của một Dạng
+### 2.5 Ví dụ JSON rút gọn của một Dạng
 
 ```json
 "theory": [
@@ -134,42 +183,49 @@ Không có đề gốc thì 100 % `moi`. Bài `moi` được ghi "(bài bổ sun
   { "heading": "Dạng 2. Tổng bị giấu (nửa chu vi, trung bình cộng)", "level": 3,
     "lines": [
       "**Nhận dạng:** đề không cho thẳng tổng mà cho *chu vi*, *trung bình cộng*, hoặc \"cả hai … được …\".",
-      "**Các bước giải:** (1) Tính tổng thật: chu vi : 2 hoặc TBC × 2. (2) Vẽ sơ đồ theo tỉ số. (3) Tìm tổng số phần. (4) Tìm số bé, số lớn. (5) Trả lời đúng câu hỏi của đề (có thể là diện tích, không phải hai số).",
+      "**Các bước giải:** (1) Tính tổng thật: chu vi : 2 hoặc TBC × 2. (2) Vẽ sơ đồ theo tỉ số. (3) Tìm tổng số phần. (4) Tìm số bé, số lớn. (5) Trả lời đúng câu hỏi của đề.",
       "**Lỗi thường gặp & mẹo:** học sinh lấy thẳng chu vi làm tổng — vì quen bài Dạng 1 cho tổng sẵn — *xử lý:* yêu cầu viết dòng \"Nửa chu vi là:\" trước khi vẽ sơ đồ; *mẹo:* \"thấy chu vi thì chia đôi đã rồi mới chia phần\".",
       "*Luyện tập tương ứng: Bài 9, 15, 26.*"
     ],
     "examples": [
       { "text": "Một mảnh vườn hình chữ nhật có chu vi 90 m, chiều rộng bằng 2/3 chiều dài. Tính chiều dài và chiều rộng.",
         "solution": [
-          "Nửa chu vi mảnh vườn là:",
-          "  90 : 2 = 45 (m)",
-          "Tổng số phần bằng nhau là:",
-          "  2 + 3 = 5 (phần)",
-          "Chiều rộng mảnh vườn là:",
-          "  45 : 5 × 2 = 18 (m)",
-          "Chiều dài mảnh vườn là:",
-          "  45 − 18 = 27 (m)",
-          "Đáp số: Chiều rộng 18 m; chiều dài 27 m."
-        ] }
-    ] }
+          "Nửa chu vi mảnh vườn là:", "  90 : 2 = 45 (m)",
+          "Tổng số phần bằng nhau là:", "  2 + 3 = 5 (phần)",
+          "Chiều rộng mảnh vườn là:", "  45 : 5 × 2 = 18 (m)",
+          "Chiều dài mảnh vườn là:", "  45 − 18 = 27 (m)",
+          "Đáp số: Chiều rộng 18 m; chiều dài 27 m." ] } ] }
 ]
 ```
 
-`level: 2` cho hai mục lớn của Phần I, `level: 3` cho từng Dạng. Các mục **Nhận dạng / Các bước giải /
-Lỗi thường gặp & mẹo** nằm trong `lines` (in đậm bằng `**…**`); **Ví dụ mẫu** nằm trong `examples[]`
-để `build_docx.py` in đúng khối thụt lề của lời giải.
+`level: 2` cho hai mục lớn của Phần I, `level: 3` cho từng Dạng. **Nhận dạng / Các bước giải / Lỗi thường gặp
+& mẹo** nằm trong `lines` (in đậm bằng `**…**`); **Ví dụ mẫu** nằm trong `examples[]` để `build_docx.py` in
+đúng khối thụt lề của lời giải.
 
 ---
 
-## 6. Checklist trước khi xuất file
+## 3. Checklist trước khi xuất file
 
-- [ ] Đủ 3 phần, tiêu đề đúng nguyên văn.
-- [ ] Mỗi Dạng đủ 4 mục; mục Lỗi viết theo bộ ba *làm gì – vì sao – xử lý/mẹo*.
-- [ ] Mỗi Dạng có dòng "Luyện tập tương ứng"; số bài trỏ tới có thật.
-- [ ] Trắc nghiệm 8–10 câu; đáp án đúng rải đều A/B/C/D.
-- [ ] Ba cấp mỗi cấp 4–6 bài; số `Bài` chạy liên tục, không nhảy cóc, không lặp.
-- [ ] Bài tập về nhà 5–10 bài, không có dạng chưa dạy ở phần I.
-- [ ] Phần III đủ đáp án cho **mọi** câu/bài, cùng thứ tự.
+**Chế độ A — giáo án**
+
+- [ ] `sections: []`; file chỉ có PHẦN I; **2–4 trang** (soát trên PDF).
+- [ ] `notes` ≤ 5 dòng, mỗi dòng một câu.
+- [ ] 3–6 Dạng; mỗi Dạng đúng 4 dòng `lines` + **đúng 1** ví dụ, lời giải tối thiểu; dòng cuối là
+      `*Luyện tập: Phiếu bài tập – Dạng n.*` với n có thật bên phiếu.
 - [ ] Không dùng kiến thức vượt lớp (đối chiếu `math-knowledge/references/chuong-trinh/`).
-- [ ] Mọi bài tính toán có `check`; chạy `math_verify.py check-json` không lỗi.
-- [ ] Tổng 6–10 trang A4.
+
+**Chế độ A — phiếu**
+
+- [ ] Section `Trắc nghiệm` (8–10 câu) đứng đầu, đáp án rải đều A/B/C/D.
+- [ ] Section Dạng **trùng số, trùng tên** với giáo án; mỗi dạng ≥ 2 bài; tổng ~20–26 bài.
+- [ ] Dạng mở rộng có `page_break_before: true`; dạng nâng cao `Dạng n*.` xếp cuối, bài khó có `hint`.
+- [ ] `problems_title: "B. BÀI TẬP"`; `Bài` chạy liên tục, không nhảy cóc, không lặp.
+- [ ] Bài từ nguồn có `source_ref`; mọi bài tính toán có `check`; `math_verify.py check-json` sạch.
+- [ ] Đáp án: dạng tính toán chỉ ghi đáp số, tìm x không có "Thử lại"; đáp án ≤ ~1,5 lần đề.
+
+**Chế độ B**
+
+- [ ] Đủ 3 phần, tiêu đề đúng nguyên văn; tổng 6–10 trang A4; mỗi Dạng đủ 4 mục (mục Lỗi theo bộ ba).
+- [ ] Mỗi Dạng có dòng "Luyện tập tương ứng", số bài trỏ tới có thật; mỗi dạng ở ≥ 2 trong 3 cấp.
+- [ ] Trắc nghiệm 8–10 câu; ba cấp mỗi cấp 4–6 bài; bài về nhà 5–10 bài, không có dạng chưa dạy.
+- [ ] Phần III đủ đáp án cho **mọi** câu/bài, cùng thứ tự; mọi bài tính toán có `check`.

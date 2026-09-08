@@ -6,7 +6,7 @@ Mọi tài liệu phát cho học sinh đều đi qua máy in đen trắng của
 
 - Khổ A4, lề Narrow 1,27 cm (config `margin_cm`), font Times New Roman 12 pt (config `font`, `font_size`), giãn dòng 1,25.
 - **Không highlight, không màu nền** ô/đoạn — in đen trắng thành mảng xám bẩn. Nhấn mạnh bằng **đậm**, *nghiêng*, màu chữ xanh navy cho tiêu đề, viền bảng mảnh.
-- Header căn phải: signature giáo viên (config `header_text`, mặc định = `teacher`). Footer căn phải: số trang; thêm `footer_text` nếu muốn dòng liên hệ.
+- Header căn phải: signature giáo viên (config `header_text`, mặc định = `teacher`). Footer căn phải: số trang; thêm `footer_text` nếu muốn dòng liên hệ. Header và footer cách mép giấy **0,7 cm**.
 - Tất cả do `scripts/howls_docx.py::base_doc(cfg)` lo — không tự tạo `Document()` trần.
 
 ## Khối tiêu đề
@@ -48,4 +48,4 @@ Mặc định **một tiêu đề in đậm căn giữa** (`title`, ví dụ `B�
 
 ## Kiểm tra sau khi dựng
 
-`python scripts/check_docx.py out.docx --json out.json` — fail nếu có highlight/nền màu, thiếu header signature, thiếu số trang, số bài không khớp JSON, thiếu phần đáp án. Luôn nhắc người dùng mở thử bằng Word thật để duyệt tràn lề, font tiếng Việt, ngắt trang.
+`python scripts/check_docx.py out.docx --json out.json` — fail nếu có highlight/nền màu, thiếu header signature, thiếu số trang, số bài không khớp JSON, thiếu phần đáp án. Rồi `scripts/export_pdf.sh out.docx` (macOS có Microsoft Word) để có PDF in và soát bố cục bằng cách đọc PDF: số trang từng phần, phần `page_break_before` bắt đầu trang mới, không có trang trống nửa chừng, ký hiệu ℕ − × hiển thị đúng. Không có Word ⇒ nhắc người dùng mở thử bằng Word thật để duyệt tràn lề, font tiếng Việt, ngắt trang.

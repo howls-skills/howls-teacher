@@ -2,6 +2,24 @@
 
 Format theo [Keep a Changelog](https://keepachangelog.com), version theo [Semantic Versioning](https://semver.org).
 
+## [1.2.0] - 2026-09-09
+
+### Added
+- `math-lesson-plan` có hai chế độ; mặc định **A: giáo án chỉ lý thuyết xúc tích (2–4 trang) + phiếu bài tập riêng** xếp theo Dạng cùng số với giáo án, trắc nghiệm trước, dạng mở rộng ngắt trang mới, dạng nâng cao `Dạng n*.`; chế độ B là khung 3 phần cũ khi người dùng yêu cầu "giáo án đầy đủ". Mẫu `assets/samples/lesson_plan_ly_thuyet.json`.
+- Khoá section `page_break_before` trong schema: ngắt trang trước một phần.
+- `scripts/export_pdf.sh`: xuất PDF từ .docx bằng Microsoft Word qua AppleScript (macOS), không quit Word; bước verify đọc PDF để soát bố cục.
+- `scripts/wmf_text.py` + `extract_text.py`: khôi phục công thức MathType (OLE + ảnh WMF) trong .docx cũ thành text; trước đây các công thức bị mất trắng.
+- Quy ước `source_ref` `<Tên nguồn> – <mục> – <bài/ý>` và bản trích chung `_build/nguon_<chu_de>.md` khi nguồn lớn.
+
+### Changed
+- Header và footer cách mép giấy 0,7 cm (trước 0,3 cm).
+- Description `math-lesson-plan` thêm trigger "giáo án và bài tập", "soạn bài N", "tài liệu dạy bài X"; câu "Tạo giáo án và bài tập cho toán lớp 6 Bài 4" trước đây không kích hoạt skill.
+- Dòng `intro` của phần giữ cùng trang với bài đầu.
+
+### Fixed
+- Giáo án không có bài tập (`sections: []`) không in tiêu đề Phần II/III rỗng; `check_docx.py` không đòi phần ĐÁP ÁN khi tài liệu có 0 bài.
+- Bài không có ý con không còn `keep_next` dây chuyền đẩy cả phần sang trang mới, để trống nửa trang.
+
 ## [1.1.0] - 2026-09-08
 
 ### Added

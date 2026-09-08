@@ -195,11 +195,13 @@ def render_sections(doc, data, heading_level=2, is_exam=False):
     show_levels = bool(data.get("show_levels", False))
     secs = data.get("sections", [])
     for sec in secs:
+        if sec.get("page_break_before"):
+            cd.page_break(doc)
         if sec.get("title"):
             cd.heading(doc, sec["title"], heading_level)
         intro = section_intro(sec, is_exam)
         if intro:
-            cd.para(doc, intro, italic=True, space_after=4)
+            cd.para(doc, intro, italic=True, space_after=4, keep_next=True)
         for p in sec.get("problems", []):
             render_problem(doc, sec, p, show_levels, is_exam)
 
@@ -429,6 +431,8 @@ def render_lesson_plan(doc, data, cfg, answers_mode):
     cd.heading(doc, data.get("part1_title", "PHẦN I. LÝ THUYẾT VÀ CÁC DẠNG TOÁN"), 1)
     render_notes(doc, data, title="1. Kiến thức cần nhớ")
     render_theory(doc, data)
+    if not any(s.get("problems") for s in data.get("sections", [])):
+        return  # giáo án chỉ có lý thuyết (chế độ A): không in Phần II/III rỗng
     cd.heading(doc, data.get("part2_title", "PHẦN II. HỆ THỐNG BÀI TẬP"), 1)
     render_sections(doc, data, heading_level=2)
     if answers_mode == "inline":

@@ -37,6 +37,7 @@ Một file JSON = một tài liệu. Viết nội dung vào JSON rồi chạy
   "kind": "essay",            // essay (Bài N.) · mcq (Câu N., 4 phương án) · truefalse (Câu N., 4 ý Đ/S) · fill (Bài N., điền chỗ chấm)
   "intro": "…",               // tuỳ chọn, in nghiêng dưới tiêu đề phần
   "numbering": "restart",     // tuỳ chọn: đánh số lại từ 1 (mặc định: tiếp tục xuyên suốt tài liệu)
+  "page_break_before": true,  // tuỳ chọn: ngắt trang trước tiêu đề phần này (dạng mở rộng / nâng cao in rời)
   "shuffle": true,            // đề nhiều mã: xáo thứ tự bài trong phần (mặc định: mcq/truefalse true, essay false)
   "points_each": 0.25,        // đề kiểm tra: điểm mỗi câu ⇒ tự sinh dòng "Chọn chữ cái … (16 câu × 0,25 điểm = 4 điểm)"; phân số ghi "2/3" (chuỗi) hoặc 2/3
   "problems": [ … ] }
@@ -51,7 +52,7 @@ Số thứ tự: `Bài` cho essay/fill, `Câu` cho mcq/truefalse; mỗi loại �
 | `text` ✔ | Đề bài. Hỗ trợ `**đậm**`, `*nghiêng*`. Ký hiệu: `×`, `:`, `−`, `3,5`, `12.000 đồng`, `cm²`, `∈`, `≤` |
 | `level` | `NB` · `TH` · `VD` · `VDC` (hoặc viết đầy đủ) |
 | `source` | `mau` = lấy nguyên văn từ đề mẫu / SGK · `moi` = tự soạn |
-| `source_ref` | Vị trí ở tài liệu gốc, in trong đáp án "(nguồn: …)": `"BT Tổng tỉ.docx – Bài 3"`, `"SGK Toán 5 KNTT tập 2, tr. 12, Bài 2"`. Bắt buộc với mọi bài `source: "mau"` — thầy cần tra lại tài liệu gốc khi chữa |
+| `source_ref` | Vị trí ở tài liệu gốc, in trong đáp án "(nguồn: …)": `"BT Tổng tỉ.docx – Bài 3"`, `"SGK Toán 5 KNTT tập 2, tr. 12, Bài 2"`. Quy ước `<Tên nguồn> – <mục> – <bài/ý>`: `"Bai 4 (Toan_6/Tai_lieu) – Dạng 2 – Bài 1 ý 3"`, `"Phân dạng Toán 6 T1 (CĐOT) – Bài 4 – Mục C – Câu 16"`; bài ghép nhiều nguồn nối bằng "; ". Bắt buộc với mọi bài `source: "mau"` — thầy cần tra lại tài liệu gốc khi chữa |
 | `unit` | Bài/chủ đề gốc (đề kiểm tra: dùng cho bảng "Phân bố nội dung") |
 | `parts` | `["a) …", "b) …"]` các ý nhỏ, in thụt vào |
 | `hint` | Gợi ý in nghiêng dưới đề (bài thử thách) |

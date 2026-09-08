@@ -74,7 +74,7 @@ def main(argv):
             report(got_bai == n_bai, f"số bài tự luận trong đề = {got_bai} (JSON: {n_bai})")
         if n_cau:
             report(got_cau == n_cau, f"số câu trắc nghiệm trong đề = {got_cau} (JSON: {n_cau})")
-        if answers == "inline":
+        if answers == "inline" and (n_bai or n_cau):
             report(has_key, "có phần ĐÁP ÁN ở cuối")
             report("<w:br w:type=\"page\"/>" in body, "ngắt trang trước đáp án")
     print("KẾT QUẢ:", "OK" if fails == 0 else f"{fails} lỗi")

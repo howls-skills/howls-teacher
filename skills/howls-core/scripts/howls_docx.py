@@ -250,7 +250,7 @@ def base_doc(cfg: dict | None = None, header: bool = True):
         s.page_width = Cm(21.0); s.page_height = Cm(29.7)
         s.top_margin = s.bottom_margin = Cm(margin)
         s.left_margin = s.right_margin = Cm(margin)
-        s.header_distance = s.footer_distance = Cm(0.3)
+        s.header_distance = s.footer_distance = Cm(0.7)
         if header:
             htxt = cfg.get("header_text") or cfg.get("teacher") or ""
             hp = s.header.paragraphs[0]; hp.alignment = WD_ALIGN_PARAGRAPH.RIGHT
@@ -303,7 +303,9 @@ def problem(doc, label, text, parts=None, space=0, hint=None, level_tag=None, po
             points_style="điểm", lines="blank"):
     """Nhãn + đề bài. points_style: 'điểm' -> 'Bài 1. (2 điểm) ...' (phiếu);
     'đ' -> 'Bài 1 (2đ): ...' (đề kiểm tra). lines: 'blank' = dòng trống, 'dots' = dòng chấm."""
-    p = para(doc, space_after=3, space_before=5, keep_next=True)
+    # keep_next chỉ khi còn ý/gợi ý/dòng làm bài theo sau; bài một đoạn liên tiếp mà đều keep_next
+    # sẽ tạo chuỗi 'giữ cùng trang' đẩy cả phần sang trang mới, để trống nửa trang.
+    p = para(doc, space_after=3, space_before=5, keep_next=bool(parts or hint or space))
     if points is not None and points_style == "đ":
         pts = f"{points}".replace(".", ",")
         run(p, f"{label.rstrip('.')} ({pts}đ): ", bold=True, color=NAVY)

@@ -3,7 +3,7 @@
 """Trích văn bản từ đề mẫu (.docx / .pdf / .txt / .md) để đọc và giữ nguyên nội dung bài tập.
 
 Dùng: python extract_text.py FILE [--out out.txt]
-  .docx : python-docx, gồm cả bảng (ô ngăn bằng ' | ')
+  .docx : python-docx, gồm cả bảng (ô ngăn bằng ' | '); công thức MathType (OLE + ảnh WMF) được giải mã tại chỗ nhờ wmf_text.py
   .pdf  : pdftotext -layout nếu có, không thì pypdf
   ảnh   : không OCR ở đây — dùng công cụ Read để xem ảnh trực tiếp
 In ra stdout (hoặc ghi --out). Mỗi đoạn một dòng, giữ thứ tự xuất hiện.
@@ -14,24 +14,71 @@ import sys
 from pathlib import Path
 
 
+_VML_IMAGEDATA = "{urn:schemas-microsoft-com:vml}imagedata"
+_R_ID = "{http://schemas.openxmlformats.org/officeDocument/2006/relationships}id"
+
+
+def _wmf(node, part, st) -> str:
+    """v:imagedata trỏ tới ảnh .wmf (xem trước của OLE MathType) → text công thức."""
+    import wmf_text
+    rid = node.get(_R_ID)
+    try:
+        target = part.related_parts[rid]
+        name = str(target.partname)
+    except Exception:
+        return ""
+    if not name.lower().endswith(".wmf"):
+        return ""
+    st["n"] += 1
+    try:
+        text, info = wmf_text.wmf_to_text(target.blob)
+    except Exception:
+        text, info = "", {"unmapped": {}}
+    st["unmapped"].update(info.get("unmapped", {}))
+    if not text:
+        st["bad"] += 1
+        return "[?công thức]"
+    return text
+
+
+def _para(p, part, st, qn) -> str:
+    """Text của một đoạn theo đúng thứ tự: w:t và công thức MathType xen kẽ."""
+    buf = []
+    for n in p.iter():
+        if n.tag == qn("w:t"):
+            buf.append(n.text or "")
+        elif n.tag in (qn("w:tab"), qn("w:br")):
+            buf.append("\t" if n.tag == qn("w:tab") else "\n")
+        elif n.tag == _VML_IMAGEDATA:
+            buf.append(_wmf(n, part, st))
+    return "".join(buf)
+
+
 def from_docx(path: Path) -> str:
+    from collections import Counter
     from docx import Document
     from docx.oxml.ns import qn
     doc = Document(str(path))
+    part = doc.part
+    st = {"n": 0, "bad": 0, "unmapped": Counter()}
     out = []
     # duyệt body theo thứ tự thật (đoạn và bảng xen kẽ)
     for el in doc.element.body.iterchildren():
         if el.tag == qn("w:p"):
-            t = "".join(n.text or "" for n in el.iter(qn("w:t")))
+            t = _para(el, part, st, qn)
             if t.strip():
                 out.append(t)
         elif el.tag == qn("w:tbl"):
             for tr in el.iter(qn("w:tr")):
                 cells = []
                 for tc in tr.iter(qn("w:tc")):
-                    cells.append(" ".join(("".join(n.text or "" for n in p.iter(qn("w:t")))).strip()
+                    cells.append(" ".join(_para(p, part, st, qn).strip()
                                           for p in tc.iter(qn("w:p"))).strip())
                 out.append(" | ".join(cells))
+    if st["n"]:
+        odd = "".join(sorted(st["unmapped"]))
+        print("# MathType: %d công thức khôi phục, %d không giải mã được (ký tự lạ: %s)"
+              % (st["n"] - st["bad"], st["bad"], odd or "không"), file=sys.stderr)
     return "\n".join(out)
 
 
