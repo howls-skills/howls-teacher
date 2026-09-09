@@ -17,7 +17,7 @@ Mặc định **một tiêu đề in đậm căn giữa** (`title`, ví dụ `B�
 
 | Loại | Thứ tự các khối |
 |---|---|
-| Phiếu bài tập (`worksheet`) | Tiêu đề căn giữa → **A. KIẾN THỨC CẦN NHỚ** (3–6 gạch đầu dòng) → **B. BÀI TẬP** (các phần) → `--- Hết ---` → *ngắt trang* → **ĐÁP ÁN – HƯỚNG DẪN GIẢI** |
+| Phiếu bài tập (`worksheet`) | Tiêu đề căn giữa → **A. KIẾN THỨC CẦN NHỚ** (3–6 ý lớn, ý con thụt lề `  - `, mỗi dòng một ý) → **B. BÀI TẬP** (các phần) → `--- Hết ---` → *ngắt trang* → **ĐÁP ÁN – HƯỚNG DẪN GIẢI** |
 | Đề kiểm tra (`exam`) | Tiêu đề + mã đề + thời gian → Họ tên/Điểm → dòng hướng dẫn → Phần I trắc nghiệm, Phần II tự luận → `--------- HẾT ---------`. Đáp án **file riêng** `_DAP_AN.docx`: bảng đáp án từng mã, thang điểm, phân bố nội dung, hướng dẫn giải |
 | Giáo án chuyên đề (`lesson_plan`) | Tiêu đề "GIÁO ÁN CHUYÊN ĐỀ" → (Mục tiêu trong khung, tuỳ chọn) → **PHẦN I. LÝ THUYẾT VÀ CÁC DẠNG TOÁN** → **PHẦN II. HỆ THỐNG BÀI TẬP** → *ngắt trang* → **PHẦN III. ĐÁP ÁN – HƯỚNG DẪN GIẢI** |
 

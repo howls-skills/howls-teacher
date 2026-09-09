@@ -1,6 +1,6 @@
 {
   "name": "howls-teacher-skills",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "description": "Bộ skill soạn giáo án, phiếu bài tập, đề kiểm tra Toán tiếng Việt cho Claude Code / agent hỗ trợ Agent Skills.",
   "license": "MIT",
   "bin": {

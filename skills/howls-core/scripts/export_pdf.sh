@@ -25,6 +25,13 @@ on run argv
       try
         open (POSIX file srcPath)
       end try
+      -- Word khởi động lần đầu chậm: `open` trả về trước khi tài liệu được đăng ký ⇒ chờ tối đa 90 s
+      repeat 90 times
+        try
+          if exists document docName then exit repeat
+        end try
+        delay 1
+      end repeat
       set d to document docName
       save as d file name dstPath file format format PDF
       close d saving no

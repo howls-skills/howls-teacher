@@ -75,7 +75,7 @@ Số thứ tự: `Bài` cho essay/fill, `Câu` cho mcq/truefalse; mỗi loại �
   "examples": [{"text": "…", "solution": ["…", "Đáp số: …"]}] }
 ```
 
-`level` 2 = mục lớn (2. Các dạng toán), 3 = từng dạng. Dòng trong `lines` bắt đầu `- ` thành gạch đầu dòng.
+`level` 2 = mục lớn (2. Các dạng toán), 3 = từng dạng. Dòng trong `lines` bắt đầu `- ` thành gạch đầu dòng; bắt đầu `  - ` (2 khoảng trắng) thành gạch đầu dòng **cấp 2** thụt vào. `notes` cũng nhận `  - ` cho ý con dưới một ý lớn. Quy tắc viết: **mỗi dòng một ý** (một công thức / một câu), không gộp nhiều ý bằng `;` `,`.
 
 ## Ví dụ tối thiểu
 

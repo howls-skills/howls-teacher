@@ -118,7 +118,17 @@ def render_notes(doc, data, title="A. KIẾN THỨC CẦN NHỚ"):
         return
     cd.heading(doc, title, 2)
     for n in notes:
-        cd.bullet(doc, n)
+        _line(doc, n, default="bullet")
+
+
+def _line(doc, ln, default="para"):
+    """'  - x' -> gạch đầu dòng cấp 2; '- x' -> cấp 1; còn lại theo default (para | bullet)."""
+    if ln.startswith("  - "):
+        cd.bullet(doc, ln[4:], level=2)
+    elif ln.startswith("- ") or default == "bullet":
+        cd.bullet(doc, ln[2:] if ln.startswith("- ") else ln)
+    else:
+        cd.para(doc, ln, space_after=3)
 
 
 def _fmt_pts(x):
@@ -213,7 +223,11 @@ def _problem_answer(doc, kind, p, show_source):
                        for i, st in enumerate(p.get("statements", [])))
     elif not (p.get("solution") or (kind != "mcq" and p.get("answer") is not None)):
         return False
-    para = cd.para(doc, space_after=2, space_before=4, keep_next=True)
+    sol = p.get("solution")
+    # keep_next chỉ khi lời giải in thành các đoạn riêng phía sau; đáp án trắc nghiệm nằm trọn trong
+    # một đoạn mà đều keep_next thì Word xích cả khối và đẩy sang trang mới, để trống nửa trang
+    inline_sol = kind in ("mcq", "truefalse") and isinstance(sol, str)
+    para = cd.para(doc, space_after=2, space_before=4, keep_next=bool(sol) and not inline_sol)
     cd.run(para, f"{p['_label']} ", bold=True, color=cd.NAVY)
     note = source_note(p, show_source)
     if note:
@@ -224,7 +238,6 @@ def _problem_answer(doc, kind, p, show_source):
         cd.run(para, ans + ". ", bold=True)
     elif p.get("answer") is not None and not p.get("solution"):
         cd.rich(para, f"**Đáp số:** {p['answer']}")
-    sol = p.get("solution")
     if sol:
         if kind in ("mcq", "truefalse") and isinstance(sol, str):
             cd.rich(para, sol)
@@ -407,10 +420,7 @@ def render_theory(doc, data):
         if ent.get("heading"):
             cd.heading(doc, ent["heading"], lvl)
         for ln in ent.get("lines", []):
-            if ln.startswith("- "):
-                cd.bullet(doc, ln[2:])
-            else:
-                cd.para(doc, ln, space_after=3)
+            _line(doc, ln)
         if ent.get("table"):
             cd.table(doc, ent["table"]["headers"], ent["table"]["rows"], ent["table"].get("widths"))
         if ent.get("box"):

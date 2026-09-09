@@ -2,6 +2,18 @@
 
 Format theo [Keep a Changelog](https://keepachangelog.com), version theo [Semantic Versioning](https://semver.org).
 
+## [1.2.1] - 2026-09-09
+
+### Added
+- `build_docx.py`: dòng bắt đầu `"  - "` trong `notes` và `theory[].lines` in thành gạch đầu dòng cấp 2 (style Word "List Bullet 2"); `howls_docx.bullet(level=2)`.
+
+### Changed
+- Quy tắc viết lý thuyết (giáo án + phiếu): **mỗi dòng một ý** — ý lớn có lead in đậm, ý con mỗi dòng một công thức/câu; `Các bước giải` mỗi bước một dòng; `Lỗi thường gặp` và `Mẹo` tách hai dòng. Không gộp nhiều ý bằng `;` `,` (giáo án Bài 5 lớp 6 bị chê khó đọc).
+
+### Fixed
+- `build_docx.py`: đoạn đáp án trắc nghiệm/đúng-sai (lời giải nằm trọn trong một đoạn) không còn đặt `keep_with_next`; trước đây cả khối 10 câu bị Word xích lại và đẩy sang trang mới, để trống gần một trang sau bảng đáp án.
+- `scripts/export_pdf.sh`: chờ tối đa 90 s cho Word đăng ký tài liệu sau lệnh `open` (lần khởi động đầu Word chậm, `document <tên>` chưa tồn tại ⇒ lỗi `-1708 missing value doesn't understand the "save as" message`).
+
 ## [1.2.0] - 2026-09-09
 
 ### Added

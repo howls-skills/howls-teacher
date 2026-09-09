@@ -111,8 +111,8 @@ def para(doc, text="", size=None, bold=False, italic=False, color=INK,
     return p
 
 
-def bullet(doc, text, size=None, color=INK, bold_lead=None):
-    p = doc.add_paragraph(style="List Bullet")
+def bullet(doc, text, size=None, color=INK, bold_lead=None, level=1):
+    p = doc.add_paragraph(style="List Bullet" if level == 1 else "List Bullet 2")
     p.paragraph_format.space_after = Pt(3)
     p.paragraph_format.line_spacing = 1.25
     if bold_lead:

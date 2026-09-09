@@ -27,16 +27,23 @@ và Phần III; `part1_title` giữ nguyên văn "PHẦN I. LÝ THUYẾT VÀ CÁ
 
 | Mục | Nội dung | Giới hạn |
 |---|---|---|
-| `notes` — Kiến thức cần nhớ | Định nghĩa, tính chất, công thức, quan hệ giữa các thành phần | **≤ 5 dòng**, mỗi dòng **một câu** |
+| `notes` — Kiến thức cần nhớ | Định nghĩa, tính chất, công thức, quan hệ giữa các thành phần | **≤ 5 ý lớn** (lead in đậm), ý con là dòng `"  - …"`; **mỗi dòng một ý** |
 | `theory[]` level 2 | Một khối `"2. Phân loại các dạng toán và ví dụ minh họa"`, `lines: []` | 1 khối |
-| `theory[]` level 3 | Mỗi Dạng: 4 dòng trong `lines` + `examples` | **3–6 dạng** |
+| `theory[]` level 3 | Mỗi Dạng: 5 mục trong `lines` (bước giải tách dòng) + `examples` | **3–6 dạng** |
 
-Bốn dòng bắt buộc của mỗi Dạng, đúng thứ tự:
+**Quy tắc mỗi dòng một ý** (áp dụng cho `notes` và `lines`): một dòng chỉ chứa một công thức, một tính chất
+hoặc một câu. Không xâu nhiều ý bằng `;` `,` trong một dòng — VD sai: `"Tính chất: giao hoán ab = ba; kết hợp
+(ab)c = a(bc); phân phối a(b + c) = ab + ac"`; đúng: dòng lead `"**Tính chất của phép nhân:**"` rồi ba dòng
+`"  - Giao hoán: ab = ba."`, `"  - Kết hợp: (ab)c = a(bc)."`, `"  - Phân phối: a(b + c) = ab + ac."`.
+Dòng bắt đầu `"  - "` (2 khoảng trắng) in thành gạch đầu dòng cấp 2 thụt vào dưới ý lớn.
+
+Năm mục bắt buộc của mỗi Dạng, đúng thứ tự:
 
 1. `**Nhận dạng:**` — dấu hiệu nhìn thấy trong đề, **1 câu**.
-2. `**Các bước giải:**` — `(1) … (2) … (3) …`, **2–3 bước ngắn**, mỗi bước một hành động.
-3. `**Lỗi thường gặp:**` — bộ ba *học sinh làm gì – vì sao – mẹo* **rút gọn trong 1 dòng**.
-4. `*Luyện tập: Phiếu bài tập – Dạng n.*` — n trùng số dạng bên phiếu.
+2. `**Các bước giải:**` — dòng lead, rồi **mỗi bước một dòng** `"  - (1) …"`, `"  - (2) …"`, `"  - (3) …"`; 2–3 bước, mỗi bước một hành động.
+3. `**Lỗi thường gặp:**` — *học sinh làm gì (sai ở đâu)*, **1 dòng**.
+4. `**Mẹo:**` — cách nhớ / cách tránh lỗi trên, **1 dòng**.
+5. `*Luyện tập: Phiếu bài tập – Dạng n.*` — n trùng số dạng bên phiếu.
 
 `examples`: **đúng 1 ví dụ** mỗi dạng, lời giải **tối thiểu**, đúng văn phong cấp học
 (`../../math-knowledge/references/loi-giai/<cap>.md`). Dạng mở rộng / nâng cao thêm một dòng in nghiêng ở đầu
@@ -49,8 +56,12 @@ dài quá 4 trang là đã viết thừa — cắt ví dụ thứ hai, cắt bư
 { "heading": "Dạng 3. Tìm số chưa biết (tìm x)", "level": 3,
   "lines": [
     "**Nhận dạng:** đề ghi \"Tìm số tự nhiên x, biết…\"; đẳng thức chỉ có phép cộng và phép trừ.",
-    "**Các bước giải:** (1) Gọi tên vai trò của x trong phép tính. (2) Dùng đúng một quan hệ đã học. (3) Lặp lại tới khi còn x, thử lại.",
-    "**Lỗi thường gặp:** học sinh dừng ở x + 14 = 309 rồi trả lời x = 309 — mẹo: luôn thử lại vào đề.",
+    "**Các bước giải:**",
+    "  - (1) Gọi tên vai trò của x trong phép tính.",
+    "  - (2) Dùng đúng một quan hệ đã học.",
+    "  - (3) Lặp lại tới khi còn x, thử lại.",
+    "**Lỗi thường gặp:** học sinh dừng ở x + 14 = 309 rồi trả lời x = 309.",
+    "**Mẹo:** luôn thử lại vào đề.",
     "*Luyện tập: Phiếu bài tập – Dạng 3.*"
   ],
   "examples": [
@@ -67,7 +78,7 @@ Dòng bắt đầu bằng 2 khoảng trắng = phép tính (script thụt thêm)
 ### 1.3 Phiếu bài tập đi kèm
 
 `doc_type: worksheet`, `answers: "inline"`, `problems_title: "B. BÀI TẬP"`, `footer_note: "--- Hết ---"`, `notes`
-3–4 dòng tóm lý thuyết (làm bài không cần cầm giáo án). Soạn theo `../../math-worksheet`.
+3–4 ý lớn tóm lý thuyết, ý con `"  - …"`, mỗi dòng một ý (làm bài không cần cầm giáo án). Soạn theo `../../math-worksheet`.
 
 | Section | `kind` | Nội dung | Ghi chú |
 |---|---|---|---|
@@ -120,8 +131,8 @@ chỉ khi chuyên đề đòi tên khác (hiếm).
 
 ### 2.2 PHẦN I – Lý thuyết và các dạng toán
 
-**1. Kiến thức cần nhớ** — 3–8 dòng: định nghĩa ngắn, công thức, quy tắc; không chứng minh. Vào JSON qua
-`notes[]` (mỗi dòng một chuỗi) hoặc `theory[].table` khi cần bảng hai cột.
+**1. Kiến thức cần nhớ** — 3–8 ý lớn: định nghĩa ngắn, công thức, quy tắc; không chứng minh. Vào JSON qua
+`notes[]` (mỗi dòng một chuỗi, **mỗi dòng một ý**, ý con `"  - …"` — xem quy tắc ở §1.1) hoặc `theory[].table` khi cần bảng hai cột.
 
 **2. Phân loại các dạng toán và ví dụ minh họa** — số dạng **3–6** (ít hơn 3 thì quá hẹp, nhiều hơn 6 thì tách
 hai buổi); thứ tự: trực tiếp → gián tiếp → biến đổi trạng thái → nâng cao.
@@ -131,7 +142,7 @@ hai buổi); thứ tự: trực tiếp → gián tiếp → biến đổi trạn
 | Mục | Nội dung | Độ dài |
 |---|---|---|
 | **Nhận dạng** | Dấu hiệu *nhìn thấy trong đề*: từ khoá, dữ kiện nào được cho, dữ kiện nào bị giấu | 1–2 câu |
-| **Các bước giải** | Đánh số (1) (2) (3)… mỗi bước một hành động làm được ngay | 3–5 bước |
+| **Các bước giải** | Dòng lead rồi mỗi bước **một dòng** `"  - (k) …"`, mỗi bước một hành động làm được ngay | 3–5 bước |
 | **Ví dụ mẫu** | 1 bài + lời giải **đầy đủ, đúng văn phong cấp học** (`../../math-knowledge/references/loi-giai/<cap>.md`) | 1 bài, tối đa 2 với dạng khó |
 | **Lỗi thường gặp & mẹo** | Bộ ba: *học sinh làm gì – vì sao sai – giáo viên xử lý / mẹo nhớ* | 1–2 lỗi |
 
@@ -209,8 +220,8 @@ soạn** (`"source": "moi"`) để lấp dạng còn thiếu; không có đề g
 **Chế độ A — giáo án**
 
 - [ ] `sections: []`; file chỉ có PHẦN I; **2–4 trang** (soát trên PDF).
-- [ ] `notes` ≤ 5 dòng, mỗi dòng một câu.
-- [ ] 3–6 Dạng; mỗi Dạng đúng 4 dòng `lines` + **đúng 1** ví dụ, lời giải tối thiểu; dòng cuối là
+- [ ] `notes` ≤ 5 ý lớn, ý con `"  - …"`; **không dòng nào gộp ≥ 2 ý bằng `;` `,`** (cả `notes` lẫn `lines`).
+- [ ] 3–6 Dạng; mỗi Dạng đủ 5 mục (bước giải mỗi bước một dòng, Lỗi 1 dòng + Mẹo 1 dòng) + **đúng 1** ví dụ, lời giải tối thiểu; dòng cuối là
       `*Luyện tập: Phiếu bài tập – Dạng n.*` với n có thật bên phiếu.
 - [ ] Không dùng kiến thức vượt lớp (đối chiếu `math-knowledge/references/chuong-trinh/`).
 
