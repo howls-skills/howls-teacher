@@ -13,12 +13,18 @@ API chính (giữ tương thích với Tin_hoc/_lib/common_docx.py):
 Text hỗ trợ **đậm**, *nghiêng* và phân số xếp tầng {tử/mẫu} (markup nhẹ), xử lý trong rich().
 """
 import re
+import sys
+from pathlib import Path
+
 from docx import Document
 from docx.shared import Pt, RGBColor, Inches, Cm
 from docx.enum.text import WD_ALIGN_PARAGRAPH, WD_BREAK
 from docx.enum.table import WD_TABLE_ALIGNMENT
 from docx.oxml.ns import qn
 from docx.oxml import OxmlElement
+
+sys.path.insert(0, str(Path(__file__).parent))
+from config import signature_text                   # noqa: E402
 
 INK   = RGBColor(0x22, 0x2B, 0x35)
 NAVY  = RGBColor(0x1F, 0x3A, 0x5F)
@@ -320,7 +326,7 @@ def base_doc(cfg: dict | None = None, header: bool = True):
         s.left_margin = s.right_margin = Cm(margin)
         s.header_distance = s.footer_distance = Cm(0.7)
         if header:
-            htxt = cfg.get("header_text") or cfg.get("teacher") or ""
+            htxt = signature_text(cfg)   # config.py là nơi duy nhất quyết định header_text/teacher
             hp = s.header.paragraphs[0]; hp.alignment = WD_ALIGN_PARAGRAPH.RIGHT
             if htxt:
                 style_run(hp.add_run(htxt), 10, False, True, GREY2)
