@@ -89,7 +89,7 @@ Claude sẽ: explore (đọc chương trình, trích nguồn) → draft JSON →
 skills/
   howls-core/        SKILL.md · references/{schema,quy-cach-tai-lieu,nguyen-tac-ra-de}.md, rubric-tu-cham.csv
   howls-signature/   SKILL.md (đặt/đổi chữ ký bằng chat, gọi howls-core/scripts/config.py)
-                        scripts/{config,howls_docx,build_docx,check_docx,extract_text}.py · assets/samples/*.json
+                        scripts/{config,checks,howls_docx,build_docx,check_docx,extract_text}.py · assets/samples/*.json
   math-knowledge/       SKILL.md · references/chuong-trinh/{tieu-hoc,thcs,thpt,dai-hoc}.md
                         references/dang-toan/{INDEX,so-hoc-dai-so,hinh-hoc,giai-tich,thong-ke-xac-suat}.md
                         references/loi-giai/{tieu-hoc,thcs,thpt,dai-hoc}.md · references/ngu-canh.md
@@ -99,7 +99,9 @@ skills/
   math-lesson-plan/     SKILL.md · references/{khung-giao-an,phan-hoa}.md
   math-solver-grader/   SKILL.md · references/chan-doan-loi.md · scripts/math_verify.py
   it-lesson-plan/      SKILL.md · references/{khung-bo-5,khung-giao-an-v2,khung-de-phieu,phong-cach-slide,san-pham-zip,scratch-assets}.md · rubric-tu-cham-tin.csv
-                        scripts/{howls_pptx,scratch_blocks,check_pptx,sb3,fetch_assets,zip_product}.py · assets/samples/
+                        scripts/{howls_pptx,scratch_blocks,check_pptx,check_zip,sb3,fetch_assets,zip_product}.py · assets/samples/
+tests/                  run_tests.sh (dựng lại toàn bộ sample + kiểm) · lint.sh (cú pháp, JSON, bất biến tài liệu, version)
+                        qa/ runner.py + test_ac*.py — bộ kiểm 51 tiêu chí nghiệm thu
 evals/                  test prompt + inspect_outputs.py cho skill-creator
 ```
 
