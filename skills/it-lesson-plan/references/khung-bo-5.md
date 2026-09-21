@@ -1,10 +1,9 @@
-# Bộ 5 tài liệu một buổi Tin học
+# Bộ tài liệu một buổi Tin học (7 file)
 
-Chuẩn V2 của kho giáo trình Tin học trung tâm: mỗi bài (một buổi 90 phút, ~10 HS) có **đúng 5 tài liệu**,
-đánh số cố định, tên cố định. Không thêm file, không bớt file, không đổi tên — thầy mở thư mục bài là biết
-ngay cầm gì đi dạy, phát gì cho học sinh.
+Chuẩn V3 của kho giáo trình Tin học trung tâm: mỗi bài (một buổi 90 phút, ~10 HS) có **bộ 7 file tài liệu**,
+đánh số cố định, tên cố định: thầy mở thư mục bài là biết ngay cầm gì đi dạy, phát gì cho học sinh.
 
-## 1. Năm tài liệu
+## 1. Bảy tài liệu
 
 | File | Ai dùng | Nội dung | Dựng bằng | Khung chi tiết |
 |---|---|---|---|---|
@@ -12,11 +11,13 @@ ngay cầm gì đi dạy, phát gì cho học sinh.
 | `2_SLIDE.pptx` | Chiếu trước lớp | 12 slide 16:9, elegant minimal, 1 màu accent theo phần mềm | script `b<n>_slide.py` dùng `scripts/howls_pptx.py` | `phong-cach-slide.md` |
 | `3_SAN_PHAM.zip` | GV + HS | Đáp án mẫu + template trống + `README.txt` | script `b<n>_sanpham.py` dùng `scripts/sb3.py`, `scripts/zip_product.py` | `san-pham-zip.md` |
 | `4_DE_LUYEN.docx` | HS làm tại lớp / về nhà | A. 16 câu trắc nghiệm × 0,25 đ + B. 3 bài thực hành × 2 đ | JSON → `build_docx.py` | `khung-de-phieu.md` |
+| `4_DE_LUYEN_DAP_AN.docx` | GV / HS đối chiếu | Đáp án trắc nghiệm + barem và gợi ý chấm thực hành | sinh kèm khi dựng đề luyện (`answers: separate` mặc định) | `khung-de-phieu.md` |
 | `5_PHIEU_BT.docx` | HS luyện tay | 10 bài thực hành dễ → khó, bám đúng kỹ năng buổi học | JSON → `build_docx.py` | `khung-de-phieu.md` |
+| `5_PHIEU_BT_DAP_AN.docx` | GV / HS đối chiếu | Gợi ý chấm và barem đạt cho 10 bài thực hành | sinh kèm khi dựng phiếu (`answers: separate` mặc định) | `khung-de-phieu.md` |
 
-`4_` và `5_` dùng `"answers": "inline"` — đáp án dồn cuối file sau ngắt trang. Đây là **ngoại lệ có chủ ý** so
-với mặc định `separate` của package: bộ 5 phải có đúng 5 tên file, thêm `_DAP_AN.docx` là thành 7. Thầy in
-riêng trang đề cho HS. Đừng "sửa cho đồng bộ" với `math-*`.
+`4_` và `5_` mặc định dùng `"answers": "separate"` — đáp án tự động tách thành file riêng `4_DE_LUYEN_DAP_AN.docx`
+và `5_PHIEU_BT_DAP_AN.docx` theo chuẩn thống nhất của package (`../../howls-core/references/quy-cach-tai-lieu.md §Mặc định answers: separate`).
+Thầy in riêng file đề/phiếu cho HS mà không lo lẫn đáp án.
 
 ## 2. Cây thư mục
 
@@ -31,7 +32,8 @@ riêng trang đề cho HS. Đừng "sửa cho đồng bộ" với `math-*`.
         ├── _assets/                     ảnh, âm thanh, dữ liệu dùng chung cả chương
         └── <stt>_<Ten_bai>/             1_Kham_pha_san_khau_Scratch
             ├── 1_GIAO_AN.docx   2_SLIDE.pptx   3_SAN_PHAM.zip
-            ├── 4_DE_LUYEN.docx  5_PHIEU_BT.docx
+            ├── 4_DE_LUYEN.docx  4_DE_LUYEN_DAP_AN.docx
+            └── 5_PHIEU_BT.docx  5_PHIEU_BT_DAP_AN.docx
 ```
 
 - `_build/` và `_assets/` đặt ở **cấp chương**, không đặt trong từng thư mục bài: cả chương dùng chung ảnh,

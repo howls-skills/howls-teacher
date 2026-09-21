@@ -1,15 +1,14 @@
 ---
 name: it-lesson-plan
-description: 'Soạn trọn bộ 5 tài liệu cho một buổi dạy Tin học 90 phút ở trung tâm (~10 học sinh): 1_GIAO_AN.docx (mục tiêu · tiến trình 90 phút · demo từng bước), 2_SLIDE.pptx (12 slide elegant minimal), 3_SAN_PHAM.zip (đáp án mẫu + template trống + README), 4_DE_LUYEN.docx (16 câu trắc nghiệm + 3 bài thực hành) và 5_PHIEU_BT.docx (10 bài dễ → khó). Dùng skill này khi người dùng nói "giáo án tin học", "soạn bài Scratch", "soạn bài Python", "soạn bài Excel", "soạn bài PowerPoint", "soạn bài Word", "bài dạy lập trình", "slide bài giảng tin", "đề luyện tin học", "phiếu bài tập tin", "file .sb3 mẫu", "template cho học sinh", "bộ 5 tài liệu", "project cuối chương", hoặc cần tài liệu cho một buổi học tin học ở trung tâm. Không dùng cho môn Toán (math-lesson-plan / math-worksheet).'
+description: 'Soạn trọn bộ 7 file tài liệu cho một buổi dạy Tin học 90 phút ở trung tâm (~10 học sinh): 1_GIAO_AN.docx (mục tiêu · tiến trình 90 phút · demo từng bước), 2_SLIDE.pptx (12 slide elegant minimal), 3_SAN_PHAM.zip (đáp án mẫu + template trống + README), 4_DE_LUYEN.docx (16 câu trắc nghiệm + 3 bài thực hành), 4_DE_LUYEN_DAP_AN.docx, 5_PHIEU_BT.docx (10 bài dễ → khó) và 5_PHIEU_BT_DAP_AN.docx. Dùng skill này khi người dùng nói "giáo án tin học", "soạn bài Scratch", "soạn bài Python", "soạn bài Excel", "soạn bài PowerPoint", "soạn bài Word", "bài dạy lập trình", "slide bài giảng tin", "đề luyện tin học", "phiếu bài tập tin", "file .sb3 mẫu", "template cho học sinh", "bộ tài liệu tin học", "project cuối chương", hoặc cần tài liệu cho một buổi học tin học ở trung tâm. Không dùng cho môn Toán (math-lesson-plan / math-worksheet).'
 ---
 
-# it-lesson-plan — bộ 5 tài liệu một buổi Tin học
+# it-lesson-plan — bộ tài liệu một buổi Tin học (7 file)
 
-Đọc `../howls-core/SKILL.md` trước (quy trình 6 bước có approval, signature, schema, verify). Skill này thêm:
-khung riêng của môn Tin, engine dựng slide và sản phẩm, và chuẩn **bộ 5 tài liệu** — mỗi buổi đúng 5 file,
-tên cố định, không thêm không bớt. Chi tiết: `references/khung-bo-5.md`.
+Đọc `../howls-core/SKILL.md` trước (quy trình 6 bước có approval, signature, schema, verify; bảng form chuẩn S-1…S-18 tại `../howls-core/references/quy-cach-tai-lieu.md`). Skill này thêm:
+khung riêng của môn Tin, engine dựng slide và sản phẩm, và chuẩn **bộ 7 file tài liệu** cho mỗi buổi học. Chi tiết: `references/khung-bo-5.md`.
 
-## Bộ 5 tài liệu
+## Bộ tài liệu (7 file)
 
 | File | Dựng bằng | Khung |
 |---|---|---|
@@ -17,11 +16,11 @@ tên cố định, không thêm không bớt. Chi tiết: `references/khung-bo-5
 | `2_SLIDE.pptx` | script `b<n>_slide.py`, import `scripts/howls_pptx.py` (class `Deck`), `scripts/scratch_blocks.py` (vẽ khối Scratch) | `references/phong-cach-slide.md` |
 | `3_SAN_PHAM.zip` | script `b<n>_sanpham.py`, import `scripts/sb3.py`, `scripts/fetch_assets.py`, `scripts/zip_product.py` (`pack(tgt_dir, files, readme)`) | `references/san-pham-zip.md` |
 | `4_DE_LUYEN.docx` | `b<n>_deluyen.json` → `build_docx.py` | `references/khung-de-phieu.md` |
+| `4_DE_LUYEN_DAP_AN.docx` | sinh kèm khi dựng đề luyện (`answers: separate` mặc định) | `references/khung-de-phieu.md` |
 | `5_PHIEU_BT.docx` | `b<n>_phieubt.json` → `build_docx.py` | `references/khung-de-phieu.md` |
+| `5_PHIEU_BT_DAP_AN.docx` | sinh kèm khi dựng phiếu bài tập (`answers: separate` mặc định) | `references/khung-de-phieu.md` |
 
-`4_` và `5_` đặt `"answers": "inline"` — **ngoại lệ có chủ ý** so với mặc định `separate` của package: bộ 5 phải
-có đúng 5 tên file, thêm `_DAP_AN.docx` là thành 7. Đáp án dồn cuối file sau ngắt trang, thầy in riêng trang đề
-cho HS. Đừng "sửa cho đồng bộ" với `math-*`.
+Đề luyện (`4_`) và phiếu bài tập (`5_`) mặc định tách file đáp án (`answers: "separate"`), sinh ra `4_DE_LUYEN_DAP_AN.docx` và `5_PHIEU_BT_DAP_AN.docx` theo chuẩn thống nhất của package (`../howls-core/references/quy-cach-tai-lieu.md §Mặc định answers: separate`). File đề và phiếu phát cho học sinh không chứa đáp án.
 
 ## Quy trình
 
@@ -44,16 +43,16 @@ cho HS. Đừng "sửa cho đồng bộ" với `math-*`.
 5. **Artifact.** `BAI=<đường dẫn thư mục bài>`, `B=<chuong>/_build`:
    ```bash
    python ../howls-core/scripts/build_docx.py $B/b1_giaoan.json  $BAI/1_GIAO_AN.docx
-   python ../howls-core/scripts/build_docx.py $B/b1_deluyen.json $BAI/4_DE_LUYEN.docx
-   python ../howls-core/scripts/build_docx.py $B/b1_phieubt.json $BAI/5_PHIEU_BT.docx
+   python ../howls-core/scripts/build_docx.py $B/b1_deluyen.json $BAI/4_DE_LUYEN.docx   # tự sinh kèm 4_DE_LUYEN_DAP_AN.docx
+   python ../howls-core/scripts/build_docx.py $B/b1_phieubt.json $BAI/5_PHIEU_BT.docx   # tự sinh kèm 5_PHIEU_BT_DAP_AN.docx
    python $B/b1_slide.py          # → $BAI/2_SLIDE.pptx
    python $B/b1_sanpham.py        # → $BAI/3_SAN_PHAM.zip
    ```
-6. **Verify.** `check_docx.py` cho **cả ba** .docx · `scripts/check_pptx.py $BAI/2_SLIDE.pptx` (đúng 12 slide,
-   16:9, font Calibri, footer n/12) · mở `3_SAN_PHAM.zip` đếm file (đáp án mẫu + template + README.txt).
-   Không xuất PDF để verify. Báo cáo xong luôn nhắc thầy **mở Word / PowerPoint / Scratch / Excel thật** để
-   soát `1_GIAO_AN.docx` **3–4 trang**, bảng không tràn lề, không trang trống nửa chừng, thẩm mỹ và font
-   tiếng Việt — script không thay được mắt người.
+6. **Verify.** Gọi các script kiểm tra tự động:
+   - `python ../howls-core/scripts/check_docx.py` cho cả 4 file docx (`1_GIAO_AN.docx`, `4_DE_LUYEN.docx`, `4_DE_LUYEN_DAP_AN.docx`, `5_PHIEU_BT.docx`, `5_PHIEU_BT_DAP_AN.docx` kèm cờ `--json` tương ứng).
+   - `python scripts/check_pptx.py $BAI/2_SLIDE.pptx` (đúng 12 slide, 16:9, font theo config `slide_font` mặc định Montserrat, footer n/12, cover slide có tên GV).
+   - `python scripts/check_zip.py $BAI/3_SAN_PHAM.zip` (kiểm tra zip phẳng, `README.txt` chuẩn ASCII và có dòng `Giao vien: <tên bỏ dấu>`).
+   - Không xuất PDF để verify (quy tắc: xem `../howls-core/references/quy-cach-tai-lieu.md §Kiểm tra sau khi dựng`). Báo cáo xong luôn nhắc thầy **mở Word / PowerPoint / Scratch / Excel thật** để soát `1_GIAO_AN.docx` **3–4 trang**, bảng không tràn lề, không trang trống nửa chừng, thẩm mỹ và font tiếng Việt — script không thay được mắt người.
 
 ## Thư mục đầu ra
 
@@ -62,7 +61,9 @@ cho HS. Đừng "sửa cho đồng bộ" với `math-*`.
 ├── _build/      b1_giaoan.json b1_deluyen.json b1_phieubt.json b1_slide.py b1_sanpham.py
 ├── _assets/     ảnh, âm thanh, dữ liệu dùng chung cả chương
 └── <stt>_<Ten_bai>/
-    1_GIAO_AN.docx · 2_SLIDE.pptx · 3_SAN_PHAM.zip · 4_DE_LUYEN.docx · 5_PHIEU_BT.docx
+    1_GIAO_AN.docx · 2_SLIDE.pptx · 3_SAN_PHAM.zip
+    4_DE_LUYEN.docx · 4_DE_LUYEN_DAP_AN.docx
+    5_PHIEU_BT.docx · 5_PHIEU_BT_DAP_AN.docx
 ```
 
 Artifact sinh bằng script/JSON — sửa nguồn trong `_build/` rồi build lại, **không sửa tay** .docx/.pptx/.zip.
