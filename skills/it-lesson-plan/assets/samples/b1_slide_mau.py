@@ -11,7 +11,7 @@ BASE = Path(__file__).parent
 sys.path.insert(0, str(BASE.parents[1] / "scripts"))
 
 from pptx.enum.text import MSO_ANCHOR
-from howls_pptx import (Deck, accent_for, INK, WHITE, MUTE, BAD, DARKBG,
+from howls_pptx import (Deck, accent_for, dot_join, INK, WHITE, MUTE, BAD, DARKBG,
                         DKCARD, DKLINE, DKMUTE, DKTEXT)
 from scratch_blocks import draw_script
 
@@ -33,7 +33,8 @@ d.text(s, 1.3, 4.65, 10.0, 0.85,
        "Chương trình đầu tay: bấm cờ xanh, mèo đi ngang sân khấu rồi kêu “meo” — "
        "lưu thành tệp B1_MeoDiNgang_<tên em>.sb3 mở lại được.",
        size=18, color=WHITE, line_spacing=1.15)
-d.text(s, 1.0, 6.9, 11.0, 0.35, f"90 phút · 10 học sinh · {d.teacher}", size=12, color=DKMUTE)
+# dot_join bỏ phần rỗng: chưa cấu hình tên giáo viên thì không còn dấu "·" treo cuối dòng
+d.text(s, 1.0, 6.9, 11.0, 0.35, dot_join("90 phút", "10 học sinh", d.teacher), size=12, color=DKMUTE)
 
 # ── 2 HOOK ──
 s = d.slide()
