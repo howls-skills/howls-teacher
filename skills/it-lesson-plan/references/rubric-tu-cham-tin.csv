@@ -20,7 +20,7 @@ T2,Trắc nghiệm,Nhiễu là lỗi thật,"Mỗi phương án nhiễu ứng v�
 T4,Trắc nghiệm,Không dùng phương án gộp,"Không xuất hiện ""Tất cả các đáp án trên"", ""Không có đáp án nào"", ""Cả A và B""",de_luyen
 T5,Trắc nghiệm,Giải thích nhiễu theo nội dung,"Lời giải không dùng chữ cái A/B/C/D để chỉ phương án (script hoán vị phương án); viết ""Phương án đi tới sai: …""; build_docx không in cảnh báo [build] về chữ cái",de_luyen
 K4,Kết cấu,Không lộ đáp án trong đề,"Phần đề không chứa kết quả hay hướng dẫn làm chi tiết; trường hint chỉ định hướng cách nghĩ, không nêu thao tác cụ thể cần làm",all
-K8,Kết cấu,Đáp án tách file riêng,"answers = separate (mặc định) cho cả đề luyện và phiếu, đáp án tách ra file riêng _DAP_AN.docx; bộ tài liệu gồm đủ 7 file",all
+K8,Kết cấu,Đáp án tách file riêng,"answers = separate (mặc định) cho cả đề luyện và phiếu, đáp án tách ra file riêng _DAP_AN.docx; bộ tài liệu gồm đủ 7 file; đề một mã không sinh _DE_01",all
 S1,Signature,Header đúng config,"Tên giáo viên và brand lấy từ config.py; nếu configured = false thì báo người dùng chạy config.py --init trước khi giao file",all
 W1,Quy trình,Đã duyệt bản nháp,"Trước khi dựng file đã trình bản nháp (3 kiến thức chính + timeline + danh sách câu hỏi và bài tập) và được người dùng đồng ý, hoặc người dùng đã nói làm luôn / không thể hỏi (chạy tự động) và điều đó được ghi trong báo cáo",all
 W4,Quy trình,Sản phẩm mẫu là chân lý,"Barem thực hành và gợi ý chấm mô tả đúng sản phẩm mà script _build/b<n>_sanpham.py dựng ra; không mô tả một cách làm khác, không chấm theo trí nhớ",all
