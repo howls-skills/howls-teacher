@@ -15,7 +15,7 @@ Script: `../howls-core/scripts/config.py` — đường dẫn tương đối t�
 2. **Dịch lời nói → trường** theo bảng dưới. Nhiều thay đổi trong một câu ⇒ ghi hết trong một lần `--set`. Có phần không rõ ⇒ ghi ngay các trường đã rõ, hỏi phần còn lại bằng một câu gộp.
 3. **Chốt scope** — mặc định project (`./howls.config.json`). Người dùng nói "mọi dự án / cả máy / mặc định chung / global" ⇒ thêm `--global` (`~/.config/howls/config.json`).
 4. **Ghi** — `python ../howls-core/scripts/config.py --set teacher="…" brand="…" [--global]`. Xoá một trường ⇒ đặt rỗng: `contact=""`.
-5. **Báo lại** trong chat: các trường vừa đổi + đường dẫn file + tài liệu nào sẽ thấy thay đổi (header mọi trang / chỉ khi `show_brand`). Nếu chính phiên này vừa dựng `.docx` ⇒ dựng lại từ JSON nguồn rồi báo file mới; không tự dựng lại file cũ của phiên khác.
+5. **Báo lại** trong chat: các trường vừa đổi + đường dẫn file + các nơi thấy thay đổi khi đổi `teacher`: **header docx** mọi trang, dòng chữ ký trên **cover slide** (slide 1 bài Tin học), và dòng `Giao vien: <tên bỏ dấu>` ở đầu file **README.txt trong zip** sản phẩm Tin học. Nhắc lại: `brand`/`contact` chỉ in khi JSON tài liệu có `show_brand: true`. Nếu đổi `slide_font`, nêu font mới áp dụng cho slide (khối code giữ Courier New). Nếu chính phiên này vừa dựng artifact ⇒ dựng lại từ nguồn rồi báo file mới; không tự dựng lại file cũ của phiên khác.
 
 ## Lời nói → trường
 
@@ -30,6 +30,7 @@ Script: `../howls-core/scripts/config.py` — đường dẫn tương đối t�
 | cỡ chữ | `font_size` | số, mặc định 12 |
 | lề, canh lề | `margin_cm` | số cm, mặc định 1.27 |
 | đáp án chung file / tách file | `answers_default` | `separate` (mặc định, đáp án ra file `_DAP_AN.docx` riêng) hoặc `inline` |
+| font slide, phông chữ slide, phông PowerPoint | `slide_font` | mặc định Montserrat; khối code luôn giữ Courier New. Cảnh báo người dùng: máy chiếu chưa cài Montserrat thì PowerPoint tự thay thế font khi mở (không nhúng font trong file) |
 
 ## Quy tắc
 
