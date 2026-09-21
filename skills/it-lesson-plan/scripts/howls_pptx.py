@@ -25,30 +25,19 @@ from pptx.enum.text import PP_ALIGN, MSO_ANCHOR
 from pptx.enum.shapes import MSO_SHAPE
 
 def _load_config():
-    """Config của howls-core; lỗi/chưa cài => dict rỗng (slide vẫn dựng được)."""
+    """(module config của howls-core, cfg) — thiếu howls-core hoặc config hỏng => (None, {}),
+    slide vẫn dựng được với font mặc định và không có tên giáo viên."""
     try:
         sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "howls-core" / "scripts"))
-        from config import load_config
-        return load_config()
+        import config
+        return config, config.load_config()
     except Exception:
-        return {}
+        return None, {}
 
 
-_CFG = _load_config()
+_CORE, _CFG = _load_config()
 
-try:
-    from config import signature_text, slide_font, warn_unconfigured
-except ImportError:  # thiếu howls-core: dùng mặc định, không làm hỏng script bài
-    def signature_text(cfg):
-        return ""
-
-    def slide_font(cfg):
-        return "Montserrat"
-
-    def warn_unconfigured(where):
-        pass
-
-FONT = slide_font(_CFG)     # font slide theo config, mặc định Montserrat
+FONT = _CORE.slide_font(_CFG) if _CORE else "Montserrat"   # font slide theo config
 CODE_FONT = "Courier New"   # ngoại lệ font duy nhất — chỉ cho khối code
 
 # Palette trung tính dùng chung — accent truyền theo chủ đề khi tạo Deck
@@ -92,9 +81,9 @@ def accent_for(path_or_name):
 
 def _load_teacher():
     """Tên GV in trên slide (cover), lấy từ config của howls-core. Chưa cấu hình => rỗng + cảnh báo."""
-    name = signature_text(_CFG)
-    if not name:
-        warn_unconfigured("slide")
+    name = _CORE.signature_text(_CFG) if _CORE else ""
+    if not name and _CORE:
+        _CORE.warn_unconfigured("slide")
     return name
 
 
