@@ -33,7 +33,7 @@ explore → draft → check answers → approval → artifact → verify
    python scripts/build_docx.py out.json out.docx        # [--answers separate|inline|none] [--config path]
    ```
    Mặc định `separate`: đáp án ra file `<tên>_DAP_AN.docx` riêng; `inline` chỉ khi thầy muốn đáp án chung file.
-6. **Verify — kiểm file và báo cáo.** `python scripts/check_docx.py out.docx --json out.json`. Không xuất PDF để verify (quy tắc: xem `references/quy-cach-tai-lieu.md §Kiểm tra sau khi dựng`). Báo: đường dẫn docx, số bài (nguồn / mới), kết quả check-json, những gì chưa duyệt; luôn nhắc thầy mở bằng Word thật để soát bố cục: số trang từng phần, ngắt trang đúng chỗ, không trang trống nửa chừng. Để JSON cạnh docx để sửa lại được; sửa lại vòng sau ⇒ copy JSON cũ vào `_build/v1/` trước.
+6. **Verify — kiểm file và báo cáo.** `python scripts/check_docx.py out.docx --json out.json`. Không xuất PDF để verify (quy tắc: xem `references/quy-cach-tai-lieu.md §Kiểm tra sau khi dựng`); luôn nhắc thầy mở Word thật để soát. Báo: đường dẫn docx, số bài (nguồn / mới), kết quả check-json, những gì chưa duyệt. Để JSON cạnh docx để sửa lại được; sửa lại vòng sau ⇒ copy JSON cũ vào `_build/v1/` trước.
 
 Ít bài (≤ 5) hoặc người dùng chỉ hỏi nhanh ⇒ trả lời trong chat, không cần file.
 
