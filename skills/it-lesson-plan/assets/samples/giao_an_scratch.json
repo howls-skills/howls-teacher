@@ -1,14 +1,10 @@
 {
   "doc_type": "lesson_plan",
-  "title": "Khám phá sân khấu Scratch",
+  "title": "KHÁM PHÁ SÂN KHẤU SCRATCH",
+  "subtitle": "Chuyên đề 5.1 · Scratch – Bài 1",
   "subject": "Tin học",
   "topic": "Scratch – Sân khấu, chuyển động & sự kiện",
-  "title_lines": [
-    "CHUYÊN ĐỀ 5.1 — SCRATCH · SÂN KHẤU, CHUYỂN ĐỘNG & SỰ KIỆN",
-    "GIÁO ÁN BÀI 1",
-    "Khám phá sân khấu Scratch — Ra lệnh cho robot · Ba vùng màn hình · Kéo–ghép–xoá khối · Cờ xanh chạy, nút đỏ dừng · Lưu .sb3",
-    "90 phút · ~10 học sinh · SGK: Tin học 3 KNTT Bài 14 · Tin học 4 KNTT Bài 13–14"
-  ],
+  "student_line": false,
   "part1_title": "",
   "notes": [],
   "sections": [],
@@ -16,6 +12,10 @@
     {
       "heading": "I. MỤC TIÊU",
       "level": 1,
+      "lines": [
+        "90 phút · ~10 học sinh · SGK: Tin học 3 KNTT Bài 14 · Tin học 4 KNTT Bài 13–14",
+        "Từ khoá: Ra lệnh cho robot · Ba vùng màn hình · Kéo–ghép–xoá khối · Cờ xanh chạy, nút đỏ dừng · Lưu .sb3"
+      ],
       "table": {
         "headers": ["Sau buổi này, HS có thể…", "Kiểm tra nhanh"],
         "widths": [3.4, 4.0],

@@ -1,13 +1,11 @@
 {
   "doc_type": "exam",
-  "title": "ĐỀ LUYỆN — BÀI 1. KHÁM PHÁ SÂN KHẤU SCRATCH",
+  "title": "ĐỀ LUYỆN – BÀI 1. KHÁM PHÁ SÂN KHẤU SCRATCH",
   "subject": "Tin học",
-  "topic": "Scratch 1.1 — Sân khấu, chuyển động & sự kiện · Bài 1",
-  "subject_line": "Tin học · Scratch 1.1 — Sân khấu, chuyển động & sự kiện",
+  "topic": "Scratch 1.1 – Sân khấu, chuyển động & sự kiện · Bài 1",
   "time_minutes": 25,
   "student_line": true,
   "exam_codes": ["01"],
-  "answers": "inline",
   "instructions": "Phần A làm trên giấy. Phần B làm trực tiếp trên máy, lưu tệp đúng tên quy định rồi gọi giáo viên chấm tại chỗ.",
   "scoring": "Phần A: 16 câu × 0,25 điểm = 4 điểm. Phần B: 3 bài × 2 điểm = 6 điểm. Tổng 10 điểm.",
   "sections": [
