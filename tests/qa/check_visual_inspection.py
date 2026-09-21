@@ -24,6 +24,20 @@ sys.path.insert(0, str(IT_SCRIPTS_DIR))
 from common import HOWLS_PY, run_cmd, run_py_script, extract_docx_paragraphs, extract_docx_text
 
 
+def fail(msg):
+    """Dừng với lý do rõ ràng và exit code khác 0 (không để bước nào 'đạt giả')."""
+    print(f"   => KHÔNG ĐẠT: {msg}")
+    raise SystemExit(1)
+
+
+def must_run(rc_out_err, what):
+    """run_cmd/run_py_script trả tuple chứ không raise — lệnh hỏng mà bỏ qua là nguồn của đạt giả."""
+    rc, out, err = rc_out_err
+    if rc != 0:
+        fail(f"{what} thoát mã {rc}\n{(err or out).strip()[:500]}")
+    return out
+
+
 def main():
     print("=== KIỂM TRA MẮT MÁY (MACHINE VISUAL INSPECTION) ===")
     tmp = Path(tempfile.mkdtemp(prefix="howls_visual_"))
@@ -43,8 +57,10 @@ def main():
     print("\n1. Tiêu đề giáo án hai môn:")
     lp_math = tmp / "lp_math.docx"
     lp_it = tmp / "lp_it.docx"
-    run_py_script(build_docx, [str(CORE_SAMPLES_DIR / "lesson_plan_ly_thuyet.json"), str(lp_math)], env_vars=env)
-    run_py_script(build_docx, [str(IT_SAMPLES_DIR / "giao_an_scratch.json"), str(lp_it)], env_vars=env)
+    must_run(run_py_script(build_docx, [str(CORE_SAMPLES_DIR / "lesson_plan_ly_thuyet.json"), str(lp_math)], env_vars=env),
+             "dựng giáo án Toán")
+    must_run(run_py_script(build_docx, [str(IT_SAMPLES_DIR / "giao_an_scratch.json"), str(lp_it)], env_vars=env),
+             "dựng giáo án Tin")
 
     p_math = [p.strip() for p in extract_docx_paragraphs(lp_math) if p.strip()]
     p_it = [p.strip() for p in extract_docx_paragraphs(lp_it) if p.strip()]
@@ -59,16 +75,19 @@ def main():
     print("\n2. Bộ Tin đủ 7 file:")
     bo7 = tmp / "bo7"
     bo7.mkdir()
-    run_py_script(build_docx, [str(IT_SAMPLES_DIR / "giao_an_scratch.json"), str(bo7 / "1_GIAO_AN.docx")], env_vars=env)
-    run_py_script(slide_script, [str(bo7 / "2_SLIDE.pptx")], env_vars=env)
+    must_run(run_py_script(build_docx, [str(IT_SAMPLES_DIR / "giao_an_scratch.json"), str(bo7 / "1_GIAO_AN.docx")], env_vars=env),
+             "dựng 1_GIAO_AN.docx")
+    must_run(run_py_script(slide_script, [str(bo7 / "2_SLIDE.pptx")], env_vars=env), "dựng 2_SLIDE.pptx")
     pack_code = f"""
 import sys; sys.path.insert(0, r"{IT_SCRIPTS_DIR}")
 from zip_product import pack
 pack(r"{bo7}", {{"test.sb3": b"data"}}, "README TEST\\n")
 """
-    run_cmd([HOWLS_PY, "-c", pack_code], env_vars=env)
-    run_py_script(build_docx, [str(IT_SAMPLES_DIR / "de_luyen_scratch.json"), str(bo7 / "4_DE_LUYEN.docx")], env_vars=env)
-    run_py_script(build_docx, [str(IT_SAMPLES_DIR / "phieu_bt_scratch.json"), str(bo7 / "5_PHIEU_BT.docx")], env_vars=env)
+    must_run(run_cmd([HOWLS_PY, "-c", pack_code], env_vars=env), "đóng 3_SAN_PHAM.zip")
+    must_run(run_py_script(build_docx, [str(IT_SAMPLES_DIR / "de_luyen_scratch.json"), str(bo7 / "4_DE_LUYEN.docx")], env_vars=env),
+             "dựng 4_DE_LUYEN.docx")
+    must_run(run_py_script(build_docx, [str(IT_SAMPLES_DIR / "phieu_bt_scratch.json"), str(bo7 / "5_PHIEU_BT.docx")], env_vars=env),
+             "dựng 5_PHIEU_BT.docx")
     files = sorted([f.name for f in bo7.iterdir()])
     for f in files:
         print(f"   + {f}")
@@ -83,18 +102,25 @@ pack(r"{bo7}", {{"test.sb3": b"data"}}, "README TEST\\n")
     # 3. Không có dòng "Môn:"
     print("\n3. Kiểm tra dòng 'Môn:':")
     exam_doc = tmp / "exam.docx"
-    run_py_script(build_docx, [str(CORE_SAMPLES_DIR / "exam.json"), str(exam_doc)], env_vars=env)
+    must_run(run_py_script(build_docx, [str(CORE_SAMPLES_DIR / "exam.json"), str(exam_doc)], env_vars=env),
+             "dựng exam.json")
+    # exam.json có exam_codes ["01","02"] ⇒ phải ra đúng hai file mã đề. Thiếu file là KHÔNG ĐẠT,
+    # không được bỏ qua: bỏ qua thì bước này đạt mà chẳng kiểm gì.
+    exam_docs = [tmp / "exam_DE_01.docx", tmp / "exam_DE_02.docx"]
+    missing = [d.name for d in exam_docs if not d.is_file()]
+    if missing:
+        fail(f"không dựng ra {', '.join(missing)} — không có file thì không kiểm được dòng 'Môn:'")
+    checked = []
     has_mon = False
-    de01_doc = tmp / "exam_DE_01.docx"
-    if de01_doc.is_file():
-        for p in extract_docx_paragraphs(de01_doc)[:10]:
-            if p.strip().startswith("Môn:"):
+    for d in exam_docs + [bo7 / "4_DE_LUYEN.docx"]:
+        checked.append(d.name)
+        for p in extract_docx_paragraphs(d)[:10]:
+            if p.strip().startswith("Môn:") or "Tin học ·" in p:
                 has_mon = True
-    for p in extract_docx_paragraphs(bo7 / "4_DE_LUYEN.docx")[:10]:
-        if p.strip().startswith("Môn:") or "Tin học ·" in p:
-            has_mon = True
+    print(f"   - File đã soi: {', '.join(checked)}")
     print(f"   - Có dòng 'Môn:' hay 'Tin học ·': {has_mon}")
-    assert not has_mon
+    if has_mon:
+        fail("còn dòng môn ở đầu đề")
     print("   => ĐẠT: Không có dòng 'Môn:' ở đầu đề thi.")
 
     # 4. Slide font Montserrat + cover có tên GV
@@ -114,7 +140,13 @@ pack(r"{bo7}", {{"test.sb3": b"data"}}, "README TEST\\n")
     print(f"   - Tên GV ở cover (slide 1): {has_teacher_cover}")
     print(f"   - Danh sách font trong slide: {fonts}")
     assert has_teacher_cover
-    assert fonts.issubset({"Montserrat", "Courier New"})
+    # set() rỗng là subset của mọi tập ⇒ phải đòi có font thật, nếu không bước này đạt mà không kiểm gì
+    if not fonts:
+        fail("không run nào trong slide đặt font tường minh — không kết luận được font slide")
+    if "Montserrat" not in fonts:
+        fail(f"slide không dùng Montserrat (thấy: {sorted(fonts)})")
+    if not fonts.issubset({"Montserrat", "Courier New"}):
+        fail(f"slide có font lạ: {sorted(fonts - {'Montserrat', 'Courier New'})}")
     print("   => ĐẠT: Cover có tên GV, font slide chuẩn Montserrat (+ Courier New).")
 
     # 5. README zip có "Giao vien: …" ASCII
@@ -133,13 +165,15 @@ pack(r"{bo7}", {{"test.sb3": b"data"}}, "README TEST\\n")
         "teacher": "GV Nguyễn Văn A",
         "slide_font": "Montserrat"
     }), encoding="utf-8")
-    run_py_script(build_docx, [str(CORE_SAMPLES_DIR / "worksheet.json"), str(tmp / "new_ws.docx")], env_vars=env)
-    run_py_script(slide_script, [str(tmp / "new_slide.pptx")], env_vars=env)
-    run_cmd([HOWLS_PY, "-c", f"""
+    must_run(run_py_script(build_docx, [str(CORE_SAMPLES_DIR / "worksheet.json"), str(tmp / "new_ws.docx")], env_vars=env),
+             "dựng lại phiếu sau khi đổi teacher")
+    must_run(run_py_script(slide_script, [str(tmp / "new_slide.pptx")], env_vars=env),
+             "dựng lại slide sau khi đổi teacher")
+    must_run(run_cmd([HOWLS_PY, "-c", f"""
 import sys; sys.path.insert(0, r"{IT_SCRIPTS_DIR}")
 from zip_product import pack
 pack(r"{tmp}", {{"t.txt": b"1"}}, "README\\n", name="new.zip")
-"""], env_vars=env)
+"""], env_vars=env), "đóng lại zip sau khi đổi teacher")
 
     with zipfile.ZipFile(tmp / "new_ws.docx") as z:
         h_xml = z.read("word/header1.xml").decode("utf-8", errors="ignore")
@@ -160,7 +194,8 @@ pack(r"{tmp}", {{"t.txt": b"1"}}, "README\\n", name="new.zip")
     print("   => ĐẠT: Cả 3 định dạng đều cập nhật theo teacher mới.")
 
     print("\n=== TẤT CẢ 6 MỤC KIỂM TRA MẮT MÁY ĐỀU ĐẠT (PASS) ===")
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())
