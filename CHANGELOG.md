@@ -17,6 +17,7 @@ Format theo [Keep a Changelog](https://keepachangelog.com), version theo [Semant
 - **Dòng kết mặc định**: phiếu bài tập và giáo án tự có `--- Hết ---` như đề kiểm tra đã có; đặt `"footer_note": ""` để tắt.
 - `answers_title` nay đổi được cả tiêu đề của **file đáp án riêng** `_DAP_AN.docx`, không chỉ đáp án in chung file.
 - Bộ kiểm của package: `tests/run_tests.sh` (dựng lại toàn bộ sample, kiểm bằng chính script kiểm, kèm test âm) và `tests/lint.sh` (cú pháp, JSON, bất biến tài liệu, version đồng bộ). Cả hai tự dò Python có `python-docx`/`python-pptx`, ghi đè bằng `HOWLS_PY`.
+- Bộ nghiệm thu `tests/qa/` — `runner.py` chạy toàn bộ 51 tiêu chí nghiệm thu của bản 3.0.0, kèm `check_visual_inspection.py` soi trực tiếp tài liệu dựng ra (tiêu đề giáo án, bộ Tin 7 file, dòng môn, font slide, README zip, đổi tên giáo viên).
 
 ### Changed
 - **Dòng "Họ và tên … Lớp …" nay mặc định CÓ** trên mọi tài liệu phát cho học sinh — phiếu bài tập, đề kiểm tra, đề cương, giáo án lý thuyết, cả hai môn. File đáp án không bao giờ có dòng này.
