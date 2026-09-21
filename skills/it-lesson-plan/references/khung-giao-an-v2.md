@@ -31,7 +31,11 @@ Tiêu đề trong file in ra đúng chuẩn S-14: `GIÁO ÁN CHUYÊN ĐỀ – <
 
 ## 2. I. MỤC TIÊU
 
-Một bảng 2 cột (`widths: [3.4, 4.0]`) + một box nối cầu. 5–6 dòng; dòng cuối luôn là dòng **lưu bài**, nêu
+Hai dòng đầu của Mục I (`theory[0].lines`, trước bảng):
+- Dòng 1: `<thời lượng> · ~<sĩ số> học sinh · SGK: …` (ví dụ: `90 phút · ~10 học sinh · SGK: Tin học 3 KNTT Bài 14 · Tin học 4 KNTT Bài 13–14`). **Không có bài SGK tương ứng thì bỏ hẳn cụm `SGK: …`, không ghi "không có".**
+- Dòng 2: `Từ khoá: <3–5 keyword cách nhau · >` (ví dụ: `Từ khoá: Ra lệnh cho robot · Ba vùng màn hình · Kéo–ghép–xoá khối · Cờ xanh chạy, nút đỏ dừng · Lưu .sb3`).
+
+Tiếp theo là **một bảng 2 cột** (`widths: [3.4, 4.0]`) + một box nối cầu. 5–6 dòng; dòng cuối luôn là dòng **lưu bài**, nêu
 đúng tên file HS nộp: `B1_MeoDiNgang_<HoTen>.sb3`.
 
 - Cột **Sau buổi này, HS có thể…**: một hành động HS làm được, mở đầu bằng động từ — "Kéo khối từ hộp lệnh,
@@ -116,6 +120,8 @@ Bản đầy đủ: `../assets/samples/giao_an_scratch.json`. Bộ khung tối t
   "part1_title": "", "notes": [], "sections": [],
   "theory": [
     { "heading": "I. MỤC TIÊU", "level": 1,
+      "lines": ["90 phút · ~10 học sinh · SGK: Tin học 3 KNTT Bài 14",
+                "Từ khoá: Ra lệnh cho robot · Ba vùng màn hình · Kéo–ghép–xoá khối · Lưu .sb3"],
       "table": { "headers": ["Sau buổi này, HS có thể…", "Kiểm tra nhanh"], "widths": [3.4, 4.0],
                  "rows": [["Kéo, ghép, tách, xoá khối lệnh", "Ghép 3 khối · tách 1 khối · kéo 1 khối trả về hộp"]] },
       "box": { "title": "NỐI CẦU — bài này nằm ở đâu?",
