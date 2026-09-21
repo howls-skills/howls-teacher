@@ -1,6 +1,6 @@
 # Bộ tài liệu một buổi Tin học (7 file)
 
-Chuẩn V3 của kho giáo trình Tin học trung tâm: mỗi bài (một buổi 90 phút, ~10 HS) có **bộ 7 file tài liệu**,
+Chuẩn V2 của kho giáo trình Tin học trung tâm: mỗi bài (một buổi 90 phút, ~10 HS) có **bộ 7 file tài liệu**,
 đánh số cố định, tên cố định: thầy mở thư mục bài là biết ngay cầm gì đi dạy, phát gì cho học sinh.
 
 ## 1. Bảy tài liệu

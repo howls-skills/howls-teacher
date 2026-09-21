@@ -1,6 +1,6 @@
 ---
 name: it-lesson-plan
-description: 'Soạn trọn bộ 7 file tài liệu cho một buổi dạy Tin học 90 phút ở trung tâm (~10 học sinh): 1_GIAO_AN.docx (mục tiêu · tiến trình 90 phút · demo từng bước), 2_SLIDE.pptx (12 slide elegant minimal), 3_SAN_PHAM.zip (đáp án mẫu + template trống + README), 4_DE_LUYEN.docx (16 câu trắc nghiệm + 3 bài thực hành), 4_DE_LUYEN_DAP_AN.docx, 5_PHIEU_BT.docx (10 bài dễ → khó) và 5_PHIEU_BT_DAP_AN.docx. Dùng skill này khi người dùng nói "giáo án tin học", "soạn bài Scratch", "soạn bài Python", "soạn bài Excel", "soạn bài PowerPoint", "soạn bài Word", "bài dạy lập trình", "slide bài giảng tin", "đề luyện tin học", "phiếu bài tập tin", "file .sb3 mẫu", "template cho học sinh", "bộ tài liệu tin học", "project cuối chương", hoặc cần tài liệu cho một buổi học tin học ở trung tâm. Không dùng cho môn Toán (math-lesson-plan / math-worksheet).'
+description: 'Soạn trọn bộ 7 file tài liệu cho một buổi dạy Tin học 90 phút ở trung tâm (~10 học sinh): 1_GIAO_AN.docx (mục tiêu · tiến trình 90 phút · demo từng bước), 2_SLIDE.pptx (12 slide elegant minimal), 3_SAN_PHAM.zip (đáp án mẫu + template trống + README), 4_DE_LUYEN.docx (16 câu trắc nghiệm + 3 bài thực hành), 4_DE_LUYEN_DAP_AN.docx, 5_PHIEU_BT.docx (10 bài dễ → khó) và 5_PHIEU_BT_DAP_AN.docx. Dùng skill này khi người dùng nói "giáo án tin học", "soạn bài Scratch", "soạn bài Python", "soạn bài Excel", "soạn bài PowerPoint", "soạn bài Word", "bài dạy lập trình", "slide bài giảng tin", "đề luyện tin học", "phiếu bài tập tin", "file .sb3 mẫu", "template cho học sinh", "bộ 5 tài liệu", "bộ 7 file tài liệu", "bộ tài liệu tin học", "project cuối chương", hoặc cần tài liệu cho một buổi học tin học ở trung tâm. Không dùng cho môn Toán (math-lesson-plan / math-worksheet).'
 ---
 
 # it-lesson-plan — bộ tài liệu một buổi Tin học (7 file)
@@ -49,7 +49,8 @@ khung riêng của môn Tin, engine dựng slide và sản phẩm, và chuẩn *
    python $B/b1_sanpham.py        # → $BAI/3_SAN_PHAM.zip
    ```
 6. **Verify.** Gọi các script kiểm tra tự động:
-   - `python ../howls-core/scripts/check_docx.py` cho cả 4 file docx (`1_GIAO_AN.docx`, `4_DE_LUYEN.docx`, `4_DE_LUYEN_DAP_AN.docx`, `5_PHIEU_BT.docx`, `5_PHIEU_BT_DAP_AN.docx` kèm cờ `--json` tương ứng).
+   - `python ../howls-core/scripts/check_docx.py` cho cả 5 file docx (`1_GIAO_AN.docx`, `4_DE_LUYEN.docx`,
+     `4_DE_LUYEN_DAP_AN.docx`, `5_PHIEU_BT.docx`, `5_PHIEU_BT_DAP_AN.docx` kèm cờ `--json` tương ứng).
    - `python scripts/check_pptx.py $BAI/2_SLIDE.pptx` (đúng 12 slide, 16:9, font theo config `slide_font` mặc định Montserrat, footer n/12, cover slide có tên GV).
    - `python scripts/check_zip.py $BAI/3_SAN_PHAM.zip` (kiểm tra zip phẳng, `README.txt` chuẩn ASCII và có dòng `Giao vien: <tên bỏ dấu>`).
    - Không xuất PDF để verify (quy tắc: xem `../howls-core/references/quy-cach-tai-lieu.md §Kiểm tra sau khi dựng`). Báo cáo xong luôn nhắc thầy **mở Word / PowerPoint / Scratch / Excel thật** để soát `1_GIAO_AN.docx` **3–4 trang**, bảng không tràn lề, không trang trống nửa chừng, thẩm mỹ và font tiếng Việt — script không thay được mắt người.
