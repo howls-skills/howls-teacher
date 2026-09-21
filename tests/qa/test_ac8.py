@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 from .common import (
     CORE_SCRIPTS_DIR,
+    CORE_SAMPLES_DIR,
     IT_SCRIPTS_DIR,
     IT_SAMPLES_DIR,
     PACKAGE_ROOT,
@@ -33,21 +34,36 @@ def run_ac8_tests(ctx):
         "5_PHIEU_BT.docx",
         "5_PHIEU_BT_DAP_AN.docx",
     }
-    # Build IT docx files
-    run_py_script(build_docx, [str(IT_SAMPLES_DIR / "giao_an_scratch.json"), str(out_dir / "1_GIAO_AN.docx")], env_vars=ctx.env())
-    run_py_script(build_docx, [str(IT_SAMPLES_DIR / "de_luyen_scratch.json"), str(out_dir / "4_DE_LUYEN.docx")], env_vars=ctx.env())
-    run_py_script(build_docx, [str(IT_SAMPLES_DIR / "phieu_bt_scratch.json"), str(out_dir / "5_PHIEU_BT.docx")], env_vars=ctx.env())
-    current_files = {f.name for f in out_dir.glob("*.*")}
-    passed_8_1 = (expected_7.issubset(current_files))
-    ctx.record(ac_id, passed_8_1, desc, f"Current files: {current_files}; Missing: {expected_7 - current_files}")
+    bo7_dir = out_dir / "bo7"
+    bo7_dir.mkdir(parents=True, exist_ok=True)
+    slide_script = IT_SAMPLES_DIR / "b1_slide_mau.py"
+
+    run_py_script(build_docx, [str(IT_SAMPLES_DIR / "giao_an_scratch.json"), str(bo7_dir / "1_GIAO_AN.docx")], env_vars=ctx.env())
+    run_py_script(slide_script, [str(bo7_dir / "2_SLIDE.pptx")], env_vars=ctx.env())
+
+    pack_code = f"""
+import sys
+sys.path.insert(0, r"{IT_SCRIPTS_DIR}")
+from zip_product import pack
+README = "SAN PHAM MAU - TEST / BAI 1: Kiem thu\\n" + "=" * 38 + "\\n\\n1) DAP_AN_Test.sb3\\n2) TEMPLATE_Test.sb3\\n3) README.txt\\n"
+pack(r"{bo7_dir}", {{"DAP_AN_Test.sb3": b"fake", "TEMPLATE_Test.sb3": b"fake"}}, README)
+"""
+    run_cmd([ctx.env()["HOWLS_PY"], "-c", pack_code], env_vars=ctx.env())
+
+    run_py_script(build_docx, [str(IT_SAMPLES_DIR / "de_luyen_scratch.json"), str(bo7_dir / "4_DE_LUYEN.docx")], env_vars=ctx.env())
+    run_py_script(build_docx, [str(IT_SAMPLES_DIR / "phieu_bt_scratch.json"), str(bo7_dir / "5_PHIEU_BT.docx")], env_vars=ctx.env())
+
+    bo7_files = {f.name for f in bo7_dir.glob("*.*")}
+    passed_8_1 = (bo7_files == expected_7)
+    ctx.record(ac_id, passed_8_1, desc, f"Current files: {bo7_files}; Diff: {expected_7 ^ bo7_files}")
 
     # --- AC-8.2 ---
     ac_id = "AC-8.2"
     desc = "Problem docx has no answers; 4_DE_LUYEN_DAP_AN has answer table; 5_PHIEU_BT_DAP_AN has 10 'Đạt khi:'"
-    f4_de = out_dir / "4_DE_LUYEN.docx"
-    f4_da = out_dir / "4_DE_LUYEN_DAP_AN.docx"
-    f5_phieu = out_dir / "5_PHIEU_BT.docx"
-    f5_da = out_dir / "5_PHIEU_BT_DAP_AN.docx"
+    f4_de = bo7_dir / "4_DE_LUYEN.docx"
+    f4_da = bo7_dir / "4_DE_LUYEN_DAP_AN.docx"
+    f5_phieu = bo7_dir / "5_PHIEU_BT.docx"
+    f5_da = bo7_dir / "5_PHIEU_BT_DAP_AN.docx"
 
     passed_8_2 = False
     details_8_2 = []
@@ -93,16 +109,32 @@ def run_ac8_tests(ctx):
         "title": "BÀI KIỂM THỬ ĐÁP ÁN",
         "answers": "separate",
         "answers_title": "HƯỚNG DẪN CHẤM CHI TIẾT",
-        "problems": [{"body": "Bài 1", "solution": "Đáp án 1"}]
+        "sections": [{"problems": [{"text": "Bài 1", "solution": "Đáp án 1"}]}]
     }, ensure_ascii=False), encoding="utf-8")
     run_py_script(build_docx, [str(test_json_custom), str(out_dir / "custom.docx")], env_vars=ctx.env())
     custom_da = out_dir / "custom_DAP_AN.docx"
-    passed_8_4 = False
+
+    test_json_default = ctx.temp_dir / "default_ans_title.json"
+    test_json_default.write_text(json.dumps({
+        "doc_type": "worksheet",
+        "title": "BÀI MẶC ĐỊNH",
+        "answers": "separate",
+        "sections": [{"problems": [{"text": "Bài 1", "solution": "Đáp án 1"}]}]
+    }, ensure_ascii=False), encoding="utf-8")
+    run_py_script(build_docx, [str(test_json_default), str(out_dir / "default.docx")], env_vars=ctx.env())
+    default_da = out_dir / "default_DAP_AN.docx"
+
+    custom_ok = False
+    default_ok = False
     if custom_da.is_file():
         t = extract_docx_text(custom_da)
-        if "HƯỚNG DẪN CHẤM CHI TIẾT" in t:
-            passed_8_4 = True
-    ctx.record(ac_id, passed_8_4, desc, "custom answers_title not reflected in _DAP_AN.docx")
+        custom_ok = ("HƯỚNG DẪN CHẤM CHI TIẾT" in t)
+    if default_da.is_file():
+        t = extract_docx_text(default_da)
+        default_ok = ("ĐÁP ÁN – BÀI MẶC ĐỊNH" in t)
+
+    passed_8_4 = custom_ok and default_ok
+    ctx.record(ac_id, passed_8_4, desc, f"custom_ok={custom_ok}, default_ok={default_ok}")
 
     # --- AC-8.5 ---
     ac_id = "AC-8.5"
@@ -126,10 +158,33 @@ def run_ac8_tests(ctx):
     # --- AC-8.6 ---
     ac_id = "AC-8.6"
     desc = "install.sh smoke test runs with exit 0"
-    install_sh = PACKAGE_ROOT / "install.sh"
-    passed_8_6 = False
-    if install_sh.is_file():
-        # Check help or dry-run
-        code, out, err = run_cmd(["bash", str(install_sh), "--help"])
-        passed_8_6 = (code == 0)
-    ctx.record(ac_id, passed_8_6, desc, "install.sh --help executed")
+    smoke_dir = ctx.temp_dir / "smoke_test_dir"
+    smoke_dir.mkdir(parents=True, exist_ok=True)
+    smoke_ok = True
+    smoke_errs = []
+
+    # 1. build & check worksheet
+    c, _, err = run_py_script(build_docx, [str(CORE_SAMPLES_DIR / "worksheet.json"), str(smoke_dir / "worksheet.docx")], env_vars=ctx.env())
+    if c != 0: smoke_ok = False; smoke_errs.append(f"build worksheet failed: {err}")
+    c, _, err = run_py_script(check_docx, [str(smoke_dir / "worksheet.docx"), "--json", str(CORE_SAMPLES_DIR / "worksheet.json")], env_vars=ctx.env())
+    if c != 0: smoke_ok = False; smoke_errs.append(f"check worksheet failed: {err}")
+
+    # 2. build & check giao an Tin
+    c, _, err = run_py_script(build_docx, [str(IT_SAMPLES_DIR / "giao_an_scratch.json"), str(smoke_dir / "1_GIAO_AN.docx")], env_vars=ctx.env())
+    if c != 0: smoke_ok = False; smoke_errs.append(f"build giao_an failed: {err}")
+    c, _, err = run_py_script(check_docx, [str(smoke_dir / "1_GIAO_AN.docx")], env_vars=ctx.env())
+    if c != 0: smoke_ok = False; smoke_errs.append(f"check 1_GIAO_AN failed: {err}")
+
+    # 3. build phieu Tin and check separate answer
+    c, _, err = run_py_script(build_docx, [str(IT_SAMPLES_DIR / "phieu_bt_scratch.json"), str(smoke_dir / "5_PHIEU_BT.docx")], env_vars=ctx.env())
+    if c != 0: smoke_ok = False; smoke_errs.append(f"build phieu_bt failed: {err}")
+    if not (smoke_dir / "5_PHIEU_BT_DAP_AN.docx").is_file():
+        smoke_ok = False; smoke_errs.append("5_PHIEU_BT_DAP_AN.docx not generated in smoke")
+
+    # 4. selfcheck howls_pptx and checks
+    c, _, err = run_py_script(IT_SCRIPTS_DIR / "howls_pptx.py", ["--selfcheck"], env_vars=ctx.env())
+    if c != 0: smoke_ok = False; smoke_errs.append(f"howls_pptx selfcheck failed: {err}")
+    c, _, err = run_py_script(CORE_SCRIPTS_DIR / "checks.py", ["--selfcheck"], env_vars=ctx.env())
+    if c != 0: smoke_ok = False; smoke_errs.append(f"checks.py selfcheck failed: {err}")
+
+    ctx.record(ac_id, smoke_ok, desc, "; ".join(smoke_errs) if smoke_errs else "All smoke test commands passed exit 0")

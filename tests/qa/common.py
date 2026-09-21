@@ -141,6 +141,13 @@ class QAContext:
             "details": details,
         }
 
+    def record_pending(self, ac_id, description, details=""):
+        self.results[ac_id] = {
+            "status": "PENDING",
+            "desc": description,
+            "details": details,
+        }
+
     def cleanup(self):
         if not self.keep_temp and self.temp_dir.exists():
             shutil.rmtree(self.temp_dir, ignore_errors=True)

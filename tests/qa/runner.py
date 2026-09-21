@@ -100,6 +100,7 @@ def main():
     print(" TEST RESULTS SUMMARY (51 ACs)")
     print("================================================================================")
     pass_count = 0
+    pending_count = 0
     fail_count = 0
 
     for ac in EXPECTED_ACS:
@@ -110,13 +111,17 @@ def main():
         if status == "PASS":
             pass_count += 1
             print(f"  [{status}] {ac}: {desc}")
+        elif status == "PENDING":
+            pending_count += 1
+            detail_str = f" | {details}" if details else ""
+            print(f"  [{status}] {ac}: {desc}{detail_str}")
         else:
             fail_count += 1
             detail_str = f" | {details}" if details else ""
             print(f"  [{status}] {ac}: {desc}{detail_str}")
 
     print("--------------------------------------------------------------------------------")
-    print(f" Total ACs: {len(EXPECTED_ACS)} | PASS: {pass_count} | FAIL: {fail_count}")
+    print(f" Total ACs: {len(EXPECTED_ACS)} | PASS: {pass_count} | PENDING: {pending_count} | FAIL: {fail_count}")
     print("================================================================================")
 
     ctx.cleanup()

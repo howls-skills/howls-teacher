@@ -39,16 +39,18 @@ def run_ac4_5_tests(ctx):
     # --- AC-4.2 ---
     ac_id = "AC-4.2"
     desc = "Phrase 'Không xuất PDF để verify' defined in full in exactly 1 file (quy-cach-tai-lieu.md)"
-    full_def_count = 0
-    full_files = []
+    pdf_def = "mở bằng Word thật để soát bố cục"
+    full_def_files = []
+    pointer_ok = True
     for md in PACKAGE_ROOT.glob("**/*.md"):
         txt = md.read_text(encoding="utf-8", errors="ignore")
-        # Check if it defines rather than merely links
-        if "Không xuất PDF để verify" in txt:
-            if len(re.findall(r"Không xuất PDF để verify", txt)) > 0:
-                full_def_count += 1
-                full_files.append(md.name)
-    ctx.record(ac_id, full_def_count == 1, desc, f"Found in {full_def_count} files: {full_files}")
+        if pdf_def in txt:
+            full_def_files.append(md.name)
+        elif "Không xuất PDF để verify" in txt:
+            if "quy-cach-tai-lieu.md" not in txt:
+                pointer_ok = False
+    passed_4_2 = (len(full_def_files) == 1 and full_def_files[0] == "quy-cach-tai-lieu.md" and pointer_ok)
+    ctx.record(ac_id, passed_4_2, desc, f"Full def in: {full_def_files}; Pointers valid: {pointer_ok}")
 
     # --- AC-4.3 ---
     ac_id = "AC-4.3"
@@ -65,7 +67,6 @@ def run_ac4_5_tests(ctx):
     passed_4_4 = False
     if schema_md.is_file():
         stxt = schema_md.read_text(encoding="utf-8")
-        # Check that schema points to quy-cach-tai-lieu.md instead of duplicate full definition
         if "quy-cach-tai-lieu.md" in stxt:
             passed_4_4 = True
     ctx.record(ac_id, passed_4_4, desc, "schema.md does not point to quy-cach-tai-lieu.md")
@@ -73,17 +74,66 @@ def run_ac4_5_tests(ctx):
     # --- AC-5.1 ---
     ac_id = "AC-5.1"
     desc = "Full IT sample set (7 files) passes check_docx, check_pptx, check_zip (OK exit 0)"
-    # Evaluated based on existence of 7 files and checker outputs
-    it_built_7 = False
-    details_5_1 = "7 IT files not all generated yet"
-    ctx.record(ac_id, it_built_7, desc, details_5_1)
+    it7_dir = out_dir / "it_7_set"
+    it7_dir.mkdir(parents=True, exist_ok=True)
+    build_docx = CORE_SCRIPTS_DIR / "build_docx.py"
+    slide_script = IT_SAMPLES_DIR / "b1_slide_mau.py"
+
+    run_py_script(build_docx, [str(IT_SAMPLES_DIR / "giao_an_scratch.json"), str(it7_dir / "1_GIAO_AN.docx")], env_vars=ctx.env())
+    run_py_script(slide_script, [str(it7_dir / "2_SLIDE.pptx")], env_vars=ctx.env())
+
+    # Pack 3_SAN_PHAM.zip using zip_product
+    pack_script = f"""
+import sys
+sys.path.insert(0, r"{IT_SCRIPTS_DIR}")
+from zip_product import pack
+README = "SAN PHAM MAU - TEST / BAI 1: Kiem thu\\n" + "=" * 38 + "\\n\\n1) DAP_AN_Test.sb3\\n2) TEMPLATE_Test.sb3\\n3) README.txt\\n"
+pack(r"{it7_dir}", {{"DAP_AN_Test.sb3": b"fake", "TEMPLATE_Test.sb3": b"fake"}}, README)
+"""
+    run_cmd([ctx.env()["HOWLS_PY"], "-c", pack_script], env_vars=ctx.env())
+
+    run_py_script(build_docx, [str(IT_SAMPLES_DIR / "de_luyen_scratch.json"), str(it7_dir / "4_DE_LUYEN.docx")], env_vars=ctx.env())
+    run_py_script(build_docx, [str(IT_SAMPLES_DIR / "phieu_bt_scratch.json"), str(it7_dir / "5_PHIEU_BT.docx")], env_vars=ctx.env())
+
+    expected_7_names = {
+        "1_GIAO_AN.docx",
+        "2_SLIDE.pptx",
+        "3_SAN_PHAM.zip",
+        "4_DE_LUYEN.docx",
+        "4_DE_LUYEN_DAP_AN.docx",
+        "5_PHIEU_BT.docx",
+        "5_PHIEU_BT_DAP_AN.docx",
+    }
+    present_files = {f.name for f in it7_dir.glob("*.*")}
+    all_7_present = expected_7_names.issubset(present_files)
+
+    checks_51_ok = True
+    c51_errs = []
+    if all_7_present:
+        for df in ["1_GIAO_AN.docx", "4_DE_LUYEN.docx", "4_DE_LUYEN_DAP_AN.docx", "5_PHIEU_BT.docx", "5_PHIEU_BT_DAP_AN.docx"]:
+            c_code, c_out, _ = run_py_script(check_docx, [str(it7_dir / df)], env_vars=ctx.env())
+            if c_code != 0:
+                checks_51_ok = False
+                c51_errs.append(f"{df} failed check_docx")
+        p_code, p_out, _ = run_py_script(check_pptx, [str(it7_dir / "2_SLIDE.pptx")], env_vars=ctx.env())
+        if p_code != 0:
+            checks_51_ok = False
+            c51_errs.append("2_SLIDE.pptx failed check_pptx")
+        z_code, z_out, _ = run_py_script(check_zip, [str(it7_dir / "3_SAN_PHAM.zip")], env_vars=ctx.env())
+        if z_code != 0:
+            checks_51_ok = False
+            c51_errs.append("3_SAN_PHAM.zip failed check_zip")
+    else:
+        checks_51_ok = False
+        c51_errs.append(f"Missing files from 7-file set: {expected_7_names - present_files}")
+
+    ctx.record(ac_id, all_7_present and checks_51_ok, desc, "; ".join(c51_errs))
 
     # --- AC-5.2 ---
     ac_id = "AC-5.2"
     desc = "Slide with font outside {slide_font, Courier New} fails check_pptx (exit 1); missing cover teacher fails"
     pptx_neg_ok = False
     pptx_errs = []
-    # Create sample slide with Arial when config is Montserrat
     if check_pptx.is_file():
         code, out, _ = run_py_script(check_pptx, ["--help"])
         has_slide_font_flag = "--slide-font" in out
@@ -112,7 +162,9 @@ def run_ac4_5_tests(ctx):
     desc = "Unconfigured teacher reports SKIP (not FAIL) in checkers, exit 0"
     empty_cfg = ctx.temp_dir / "empty_cfg_54.json"
     empty_cfg.write_text("{}", encoding="utf-8")
-    s_code, s_out, _ = run_py_script(check_docx, [str(blank_docx)], env_vars={"HOWLS_CONFIG": str(empty_cfg)})
+    valid_unconf = out_dir / "valid_unconf.docx"
+    run_py_script(build_docx, [str(CORE_SAMPLES_DIR / "worksheet.json"), str(valid_unconf)], env_vars={"HOWLS_CONFIG": str(empty_cfg)})
+    s_code, s_out, _ = run_py_script(check_docx, [str(valid_unconf)], env_vars={"HOWLS_CONFIG": str(empty_cfg)})
     has_skip = "SKIP" in s_out
     ctx.record(ac_id, has_skip and s_code == 0, desc, f"code={s_code}, out={s_out.strip()}")
 

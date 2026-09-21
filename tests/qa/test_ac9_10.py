@@ -173,7 +173,7 @@ def run_ac9_10_tests(ctx):
         "doc_type": "worksheet",
         "title": "PHIẾU TEST SL FALSE",
         "student_line": False,
-        "problems": [{"body": "Bài 1", "solution": "Đáp án 1"}]
+        "sections": [{"problems": [{"text": "Bài 1", "solution": "Đáp án 1"}]}]
     }, ensure_ascii=False), encoding="utf-8")
     doc_false = out_dir / "ws_false.docx"
     run_py_script(build_docx, [str(override_false), str(doc_false)], env_vars=ctx.env())
