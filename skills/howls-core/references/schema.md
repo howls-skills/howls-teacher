@@ -28,7 +28,9 @@ Một file JSON = một tài liệu. Viết nội dung vào JSON rồi chạy
 | `exam_code` | | Một mã đề duy nhất (không xáo) |
 | `instructions` | | Đề kiểm tra: dòng hướng dẫn in nghiêng |
 | `scoring` | | Đề kiểm tra: mô tả thang điểm in trong file đáp án |
-| `part1_title`, `part2_title`, `part3_title` | | Giáo án: đổi tên 3 phần nếu cần |
+| `part1_title`, `part2_title`, `part3_title` | | Giáo án: đổi tên 3 phần nếu cần. `"part1_title": ""` ⇒ không in heading Phần I (giáo án tự đặt mục I/II/III trong `theory[]`) |
+| `title_lines` | | Chỉ `lesson_plan`: danh sách dòng thay hẳn khối tiêu đề mặc định `GIÁO ÁN CHUYÊN ĐỀ – <title>` (dòng đầu in đậm, các dòng sau in thường, căn giữa) |
+| `answers_title` | | Chỉ `worksheet` với `answers: inline`: đổi tiêu đề phần đáp án cuối tài liệu, VD `GỢI Ý CHẤM (dành cho giáo viên)`. Mặc định `ĐÁP ÁN – HƯỚNG DẪN GIẢI` |
 
 ## `sections[]`
 
@@ -49,7 +51,7 @@ Số thứ tự: `Bài` cho essay/fill, `Câu` cho mcq/truefalse; mỗi loại �
 
 | Khoá | Ý nghĩa |
 |---|---|
-| `text` ✔ | Đề bài. Hỗ trợ `**đậm**`, `*nghiêng*`. Ký hiệu: `×`, `:`, `−`, `3,5`, `12.000 đồng`, `cm²`, `∈`, `≤` |
+| `text` ✔ | Đề bài. Hỗ trợ `**đậm**`, `*nghiêng*`, phân số xếp tầng `{tử/mẫu}` (xem dưới). Ký hiệu: `×`, `:`, `−`, `3,5`, `12.000 đồng`, `cm²`, `∈`, `≤` |
 | `level` | `NB` · `TH` · `VD` · `VDC` (hoặc viết đầy đủ) |
 | `source` | `mau` = lấy nguyên văn từ đề mẫu / SGK · `moi` = tự soạn |
 | `source_ref` | Vị trí ở tài liệu gốc, in trong đáp án "(nguồn: …)": `"BT Tổng tỉ.docx – Bài 3"`, `"SGK Toán 5 KNTT tập 2, tr. 12, Bài 2"`. Quy ước `<Tên nguồn> – <mục> – <bài/ý>`: `"Bai 4 (Toan_6/Tai_lieu) – Dạng 2 – Bài 1 ý 3"`, `"Phân dạng Toán 6 T1 (CĐOT) – Bài 4 – Mục C – Câu 16"`; bài ghép nhiều nguồn nối bằng "; ". Bài SGK thay số thêm hậu tố `(đã thay số)`: `"SGK Toán 6 KNTT tập 1 – tr. 17 – Bài 1.21 (đã thay số)"`. Bắt buộc với mọi bài `source: "mau"` — thầy cần tra lại tài liệu gốc khi chữa |
@@ -65,17 +67,37 @@ Số thứ tự: `Bài` cho essay/fill, `Câu` cho mcq/truefalse; mỗi loại �
 | `solution` | Lời giải: danh sách dòng (essay) hoặc một chuỗi (mcq: giải thích + vì sao phương án nhiễu sai). Dòng bắt đầu `Đáp số:` tự căn phải; dòng bắt đầu 2 khoảng trắng = phép tính, thụt thêm |
 | `check` | Chuỗi hoặc danh sách biểu thức kiểm chứng máy chạy: `"48/(1+3)*1 == 12"`, `"x^2-5x+6 = 0 ; x=2"` (quan hệ ; gán biến), `"a+b==48 and a==3b ; a=36 b=12"`. Chạy bằng `math_verify.py check-json`. Mọi bài có tính toán **phải** có `check` |
 
+## Phân số xếp tầng `{tử/mẫu}`
+
+Mọi trường text (`title`, `notes`, `text`, `parts`, `hint`, `options`, `solution`, `theory[].lines`, ô bảng…) đều đi qua `rich()` nên nhận cú pháp này.
+
+| Viết | In ra |
+|---|---|
+| `{1/4}` | phân số xếp tầng, gạch ngang, chữ số **thẳng** (không nghiêng) |
+| `10{1/4}` | hỗn số — phần nguyên là chữ thường, phân số dính ngay sau |
+| `{2x + 1/3}` | tử/mẫu được phép có chữ, khoảng trắng, `×`, `−`, `√` (khoảng trắng hai đầu tự cắt) |
+| `**Đáp số: {41/4} kg**` | phân số trong `**đậm**` / `*nghiêng*` vẫn đúng đậm + màu của ngữ cảnh |
+| `3/4` | **không** có ngoặc nhọn ⇒ giữ nguyên một dòng như cũ (dùng cho tỉ số trong câu, `points_each`) |
+| `\{`, `\}` | in ngoặc nhọn thật (giống cơ chế `\*` để in dấu sao) |
+
+Giới hạn: tử và mẫu **không** được chứa `{`, `}` hay dấu `/` thứ hai ⇒ không lồng phân số, không viết phân số tầng. Cần phân số phức tạp hơn thì tách thành nhiều bước trong `solution`.
+
+Trường `check` là biểu thức cho máy chạy, **không** dùng cú pháp này — vẫn viết tường minh `"10 + 1/4 == 41/4"` hoặc `"Rational(41,4)"`.
+
 ## `theory[]` (giáo án)
 
 ```json
 { "heading": "Dạng 2. Cho tổng và tỉ số gián tiếp", "level": 3,
   "lines": ["**Nhận dạng:** …", "**Các bước:** (1) … (2) …", "- gạch đầu dòng", "**Lỗi thường gặp:** …"],
+  "code": ["for i in range(3):", "    print(i)"],
   "table": {"headers": ["Đại lượng", "Công thức"], "rows": [["Vận tốc", "v = s : t"]]},
   "box": {"title": "Mẹo", "lines": ["…"]},
   "examples": [{"text": "…", "solution": ["…", "Đáp số: …"]}] }
 ```
 
-`level` 2 = mục lớn (2. Các dạng toán), 3 = từng dạng. Dòng trong `lines` bắt đầu `- ` thành gạch đầu dòng; bắt đầu `  - ` (2 khoảng trắng) thành gạch đầu dòng **cấp 2** thụt vào. `notes` cũng nhận `  - ` cho ý con dưới một ý lớn. Quy tắc viết: **mỗi dòng một ý** (một công thức / một câu), không gộp nhiều ý bằng `;` `,`.
+Thứ tự in trong một khối: `heading` → `lines` → `code` → `table` → `box` → `examples`; mọi khoá đều tuỳ chọn. `code` = danh sách dòng in font đơn cách (Courier New), giữ nguyên khoảng trắng thụt lề, không tô nền; cần code nằm **sau** bảng ⇒ tách thành khối kế tiếp chỉ có `code`.
+
+`level` 1 = mục lớn có gạch chân (I. MỤC TIÊU), 2 = mục lớn (2. Các dạng toán), 3 = từng dạng. Dòng trong `lines` bắt đầu `- ` thành gạch đầu dòng; bắt đầu `  - ` (2 khoảng trắng) thành gạch đầu dòng **cấp 2** thụt vào. `notes` cũng nhận `  - ` cho ý con dưới một ý lớn. Quy tắc viết: **mỗi dòng một ý** (một công thức / một câu), không gộp nhiều ý bằng `;` `,`.
 
 ## Ví dụ tối thiểu
 

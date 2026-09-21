@@ -100,7 +100,7 @@ Quy tắc viết trong JSON:
 - Dòng lời giải viết đủ câu, đặt **trước** dòng phép tính tương ứng (tiểu học bắt buộc).
 - Dòng cuối: tiểu học `"Đáp số: 90 quyển; 66 quyển."` (tự căn phải); THCS–THPT `"Vậy quãng đường AB dài 150 km."`.
 - Bài nhiều ý: mở mỗi ý bằng dòng `"a) …"`.
-- Ký hiệu dùng đúng kiểu Việt Nam: `×`, `:`, `−`, dấu phẩy thập phân `3,5`, `12.000 đồng`, `cm²`.
+- Ký hiệu dùng đúng kiểu Việt Nam: `×`, `:`, `−`, dấu phẩy thập phân `3,5`, `12.000 đồng`, `cm²`. Phân số xếp tầng viết `{1/4}`, hỗn số `10{1/4}` (`../../howls-core/references/schema.md` § Phân số xếp tầng); riêng `check` vẫn viết `10 + 1/4`.
 
 ## 7. Viết `check` theo từng kiểu
 

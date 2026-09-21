@@ -21,6 +21,16 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent))
 from config import load_config  # noqa: E402
 
+_OMML_F = re.compile(r"<m:f>.*?<m:num>(.*?)</m:num>\s*<m:den>(.*?)</m:den>\s*</m:f>", re.S)
+
+
+def plain_text(body):
+    """XML đoạn văn -> text phẳng. Phân số xếp tầng (OMML) trả về dạng 'tử/mẫu' như trong JSON,
+    nếu không hai chữ số bị thẻ ngăn thành hai từ rời và mọi phép so khớp text đều lệch."""
+    body = _OMML_F.sub(lambda m: "{%s/%s}" % (re.sub(r"<[^>]+>", "", m.group(1)),
+                                              re.sub(r"<[^>]+>", "", m.group(2))), body)
+    return re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", body))
+
 
 def main(argv):
     args = [a for a in argv if not a.startswith("--")]
@@ -56,8 +66,7 @@ def main(argv):
     report('w:instr="PAGE"' in "".join(z.read(n).decode("utf-8") for n in names if "footer" in n),
            "footer có số trang")
 
-    text = re.sub(r"<[^>]+>", " ", body)
-    text = re.sub(r"\s+", " ", text)
+    text = plain_text(body)
     if opt.get("--json") and "DAP_AN" in path.stem.upper():
         print("SKIP đếm bài (file đáp án riêng, không chứa đề)")
     elif opt.get("--json"):
@@ -66,9 +75,10 @@ def main(argv):
         n_cau = sum(len(s.get("problems", [])) for s in data["sections"] if s.get("kind") in ("mcq", "truefalse"))
         answers = data.get("answers") or ("separate" if data["doc_type"] == "exam"
                                           else cfg.get("answers_default", "separate"))
-        has_key = bool(re.search(r"ĐÁP ÁN", text))
+        key = data.get("answers_title") or "ĐÁP ÁN"
+        has_key = key in text
         # phần đề = trước tiêu đề đáp án (nếu đáp án inline)
-        de = text.split("ĐÁP ÁN")[0] if has_key else text
+        de = text.split(key)[0] if has_key else text
         got_bai = len(set(re.findall(r"\bBài (\d+)\s*[.(:]", de)))
         got_cau = len(set(re.findall(r"\bCâu (\d+)\s*[.(:]", de)))
         if n_bai:

@@ -1,0 +1,290 @@
+{
+  "doc_type": "exam",
+  "title": "ĐỀ LUYỆN — BÀI 1. KHÁM PHÁ SÂN KHẤU SCRATCH",
+  "subject": "Tin học",
+  "topic": "Scratch 1.1 — Sân khấu, chuyển động & sự kiện · Bài 1",
+  "subject_line": "Tin học · Scratch 1.1 — Sân khấu, chuyển động & sự kiện",
+  "time_minutes": 25,
+  "student_line": true,
+  "exam_codes": ["01"],
+  "answers": "inline",
+  "instructions": "Phần A làm trên giấy. Phần B làm trực tiếp trên máy, lưu tệp đúng tên quy định rồi gọi giáo viên chấm tại chỗ.",
+  "scoring": "Phần A: 16 câu × 0,25 điểm = 4 điểm. Phần B: 3 bài × 2 điểm = 6 điểm. Tổng 10 điểm.",
+  "sections": [
+    {
+      "title": "PHẦN A. TRẮC NGHIỆM (4 điểm)",
+      "kind": "mcq",
+      "points_each": 0.25,
+      "problems": [
+        {
+          "text": "Khi ra lệnh cho máy tính, máy sẽ làm gì?",
+          "options": [
+            "Làm đúng điều được bảo, theo đúng thứ tự các lệnh",
+            "Tự đoán ý người dùng rồi làm cho đúng",
+            "Chỉ làm những lệnh mà nó thích",
+            "Bỏ qua lệnh nào viết sai thứ tự"
+          ],
+          "answer": "A",
+          "level": "NB",
+          "unit": "KT1. Ra lệnh đúng thứ tự",
+          "solution": "Máy làm đúng điều được bảo, theo đúng thứ tự. Máy không đoán ý người dùng, không chọn lệnh để làm, cũng không tự bỏ qua lệnh nào — lệnh sai thứ tự thì máy vẫn làm sai y như vậy."
+        },
+        {
+          "text": "Trong màn robot pha sữa, vì sao robot đổ sữa ra bàn?",
+          "options": [
+            "Vì robot bị hỏng",
+            "Vì sữa quá nhiều",
+            "Vì lệnh thiếu bước “lấy cốc” trước khi rót — lỗi ở người ra lệnh",
+            "Vì robot cố tình phá"
+          ],
+          "answer": "C",
+          "level": "TH",
+          "unit": "KT1. Ra lệnh đúng thứ tự",
+          "solution": "Robot làm đúng từng lệnh được đọc; dãy lệnh thiếu bước “lấy cốc” nên sữa rót xuống bàn. Đây là lỗi của người ra lệnh, không phải máy hỏng, không phải máy bướng."
+        },
+        {
+          "text": "Khối nào phải đặt ở ĐẦU cụm để chương trình chạy khi bấm cờ xanh?",
+          "options": [
+            "“khi bấm vào lá cờ xanh”",
+            "“đi tới x: … y: …”",
+            "“nói … trong … giây”",
+            "“lướt … giây tới x: … y: …”"
+          ],
+          "answer": "A",
+          "level": "TH",
+          "unit": "KT1. Ra lệnh đúng thứ tự",
+          "solution": "Chỉ khối sự kiện “khi bấm vào lá cờ xanh” mới khởi động được cụm lệnh. Ba khối còn lại là lệnh chuyển động hoặc lệnh nói, tự nó không chạy khi bấm cờ."
+        },
+        {
+          "text": "Bấm cờ xanh mà mèo KHÔNG nhúc nhích. Nguyên nhân thường gặp nhất là gì?",
+          "options": [
+            "Máy tính bị hỏng",
+            "Cụm lệnh chưa được gắn dưới khối “khi bấm cờ xanh”",
+            "Sân khấu quá nhỏ",
+            "Chưa lưu tệp"
+          ],
+          "answer": "B",
+          "level": "VD",
+          "unit": "KT1. Ra lệnh đúng thứ tự",
+          "solution": "Khối lệnh nằm rời, không cắn dưới khối cờ xanh thì bấm cờ không có gì chạy. Máy hỏng và sân khấu nhỏ không liên quan; chưa lưu tệp chỉ mất bài khi đóng, không làm mèo đứng im."
+        },
+        {
+          "text": "Lắp lệnh xong nhưng NHÂN VẬT KHÁC lại chạy. Cần làm gì?",
+          "options": [
+            "Xoá cả chương trình làm lại",
+            "Tắt máy rồi mở lại",
+            "Bấm chọn đúng nhân vật (mèo) trong danh sách nhân vật rồi lắp lại",
+            "Đổi phông nền"
+          ],
+          "answer": "C",
+          "level": "VD",
+          "unit": "KT1. Ra lệnh đúng thứ tự",
+          "solution": "Mỗi nhân vật có vùng lắp lệnh riêng; lắp nhầm là do đang chọn nhân vật khác. Chỉ cần bấm chọn đúng mèo rồi lắp lại, không phải xoá chương trình, không phải tắt máy, đổi phông nền cũng không đổi được nhân vật."
+        },
+        {
+          "text": "Trong Scratch, “nhân vật (sprite)” giống vai trò nào của một vở kịch?",
+          "options": [
+            "Cái sân khấu",
+            "Diễn viên",
+            "Khán giả",
+            "Tấm màn sân khấu"
+          ],
+          "answer": "B",
+          "level": "NB",
+          "unit": "KT2. Ba vùng màn hình và thao tác với khối",
+          "solution": "Nhân vật là diễn viên — thứ nhận lệnh và diễn trên sân khấu. Sân khấu là nơi diễn, còn khán giả và tấm màn không có trong cửa sổ Scratch."
+        },
+        {
+          "text": "Sân khấu (Stage) trong Scratch là gì?",
+          "options": [
+            "Chỗ chứa các khối lệnh",
+            "Danh sách các nhân vật",
+            "Nút bấm để chạy chương trình",
+            "Nơi diễn — chỗ nhân vật xuất hiện và hoạt động"
+          ],
+          "answer": "D",
+          "level": "NB",
+          "unit": "KT2. Ba vùng màn hình và thao tác với khối",
+          "solution": "Sân khấu là khung hình chữ nhật góc trên bên trái, nơi nhân vật xuất hiện và hoạt động. Chỗ chứa khối lệnh là hộp lệnh, danh sách nhân vật nằm dưới sân khấu, nút chạy là lá cờ xanh."
+        },
+        {
+          "text": "Vùng lắp lệnh (bên phải màn hình Scratch) dùng để làm gì?",
+          "options": [
+            "Hiển thị nhân vật đang diễn",
+            "Chọn phông nền cho sân khấu",
+            "Kéo khối lệnh ra và ghép thành kịch bản cho nhân vật",
+            "Đặt tên cho tệp khi lưu"
+          ],
+          "answer": "C",
+          "level": "NB",
+          "unit": "KT2. Ba vùng màn hình và thao tác với khối",
+          "solution": "Vùng lắp lệnh là chỗ kéo khối ra và ghép thành kịch bản. Hiển thị nhân vật là việc của sân khấu, chọn phông nền nằm ở góc dưới bên phải, đặt tên tệp là ở hộp thoại lưu."
+        },
+        {
+          "text": "Danh sách nhân vật nằm ở vị trí nào trên màn hình?",
+          "options": [
+            "Ngay dưới sân khấu",
+            "Trên cùng màn hình",
+            "Bên phải cùng vùng lắp lệnh",
+            "Không có trên màn hình"
+          ],
+          "answer": "A",
+          "level": "NB",
+          "unit": "KT2. Ba vùng màn hình và thao tác với khối",
+          "solution": "Danh sách nhân vật là dãy ô vuông ngay dưới sân khấu. Trên cùng là thanh thực đơn, bên phải là vùng lắp lệnh."
+        },
+        {
+          "text": "Các khối lệnh trong Scratch ghép với nhau giống thứ gì?",
+          "options": [
+            "Những viên bi tròn",
+            "Những tờ giấy rời",
+            "Những hạt cát",
+            "Những mảnh LEGO — chỉ chỗ khớp mới cắn vào nhau"
+          ],
+          "answer": "D",
+          "level": "TH",
+          "unit": "KT2. Ba vùng màn hình và thao tác với khối",
+          "solution": "Khối lệnh có mấu lồi và khe lõm như LEGO, chỉ cắn vào nhau ở chỗ khớp. Bi tròn, giấy rời hay hạt cát đều không diễn tả được chuyện khối phải khớp mới dính."
+        },
+        {
+          "text": "Muốn xoá một khối lệnh đã kéo ra, em làm cách nào?",
+          "options": [
+            "Nhấn phím cách (Space)",
+            "Kéo khối trả về hộp lệnh bên trái (hoặc chuột phải → Xoá khối)",
+            "Bấm lá cờ xanh",
+            "Đổi tên tệp"
+          ],
+          "answer": "B",
+          "level": "NB",
+          "unit": "KT2. Ba vùng màn hình và thao tác với khối",
+          "solution": "Xoá khối bằng cách kéo nó trả về hộp lệnh, hoặc chuột phải rồi chọn Xoá khối. Phím cách không xoá khối, cờ xanh là để chạy, đổi tên tệp không đụng tới khối nào."
+        },
+        {
+          "text": "Bấm vào cái gì để CHẠY chương trình?",
+          "options": [
+            "Nút đỏ hình bát giác",
+            "Lá cờ xanh phía trên sân khấu",
+            "Ô nhân vật trong danh sách",
+            "Khối lệnh màu tím"
+          ],
+          "answer": "B",
+          "level": "NB",
+          "unit": "KT3. Chạy – dừng chương trình và lưu tệp .sb3",
+          "solution": "Lá cờ xanh phía trên sân khấu là nút chạy. Nút đỏ bát giác là nút dừng, bấm ô nhân vật chỉ để chọn nhân vật, khối màu tím là nhóm lệnh Hiển thị."
+        },
+        {
+          "text": "Bấm vào cái gì để DỪNG chương trình đang chạy?",
+          "options": [
+            "Lá cờ xanh",
+            "Phím Enter",
+            "Khối “nói”",
+            "Nút đỏ hình bát giác kề bên lá cờ xanh"
+          ],
+          "answer": "D",
+          "level": "NB",
+          "unit": "KT3. Chạy – dừng chương trình và lưu tệp .sb3",
+          "solution": "Nút đỏ hình bát giác nằm ngay cạnh lá cờ xanh là nút dừng. Cờ xanh là chạy, phím Enter không có tác dụng, khối “nói” chỉ hiện bong bóng thoại."
+        },
+        {
+          "text": "Trong bài “mèo đi ngang”, khối nào giúp mèo đi MƯỢT để thấy cả đường đi?",
+          "options": [
+            "“đi tới x: … y: …”",
+            "“nói … trong … giây”",
+            "“lướt … giây tới x: … y: …”",
+            "“ẩn”"
+          ],
+          "answer": "C",
+          "level": "TH",
+          "unit": "KT3. Chạy – dừng chương trình và lưu tệp .sb3",
+          "solution": "Khối “lướt … giây tới …” trải chuyển động ra trong khoảng thời gian cho trước nên nhìn thấy cả đường đi. Khối “đi tới” nhảy tức thì, khối “nói” không làm mèo di chuyển, khối “ẩn” còn làm mèo biến mất."
+        },
+        {
+          "text": "Muốn mèo nói “meo” hiện bong bóng thoại, em dùng khối nào?",
+          "options": [
+            "“đi tới x: … y: …”",
+            "“khi bấm cờ xanh”",
+            "“bắt đầu âm thanh Meow”",
+            "“nói [meo] trong 1 giây”"
+          ],
+          "answer": "D",
+          "level": "TH",
+          "unit": "KT3. Chạy – dừng chương trình và lưu tệp .sb3",
+          "solution": "Bong bóng thoại là việc của khối “nói … trong … giây”. Khối “bắt đầu âm thanh Meow” chỉ phát tiếng kêu chứ không hiện chữ; hai khối còn lại là lệnh di chuyển và khối sự kiện."
+        },
+        {
+          "text": "Tên tệp nào là tên CÓ NGHĨA theo quy ước của lớp?",
+          "options": [
+            "B1_MeoDiNgang_NguyenAn.sb3",
+            "project 1.sb3",
+            "aaaa.sb3",
+            "Untitled.sb3"
+          ],
+          "answer": "A",
+          "level": "TH",
+          "unit": "KT3. Chạy – dừng chương trình và lưu tệp .sb3",
+          "solution": "Quy ước của lớp là B<số bài>_<TenBai>_<HoTen>.sb3, nhìn tên biết ngay bài nào của ai. Ba tên còn lại là tên máy tự đặt hoặc gõ đại, cả lớp nộp lên sẽ trùng nhau và không biết của ai."
+        }
+      ]
+    },
+    {
+      "title": "PHẦN B. THỰC HÀNH (6 điểm)",
+      "kind": "essay",
+      "intro": "Làm trực tiếp trên máy. Xong mỗi bài thì gọi giáo viên chấm tại chỗ (3 bài × 2 điểm = 6 điểm).",
+      "problems": [
+        {
+          "text": "**Ba vùng màn hình và kéo – ghép – xoá khối.**",
+          "points": 2,
+          "space": 0,
+          "level": "NB",
+          "parts": [
+            "a) Mở Scratch (Desktop hoặc scratch.mit.edu → Tạo).",
+            "b) Chỉ tay và gọi tên đủ ba vùng cho giáo viên nghe: sân khấu · danh sách nhân vật · vùng lắp lệnh.",
+            "c) Kéo khối “khi bấm cờ xanh” ra, ghép thêm một khối “đi tới x: 0 y: 0” bên dưới.",
+            "d) Tách khối “đi tới” ra khỏi cụm, rồi xoá nó bằng cách kéo về hộp lệnh."
+          ],
+          "solution": [
+            "Gọi đúng tên và vai trò cả ba vùng: 0,75 điểm (mỗi vùng 0,25).",
+            "Kéo và ghép hai khối cắn khớp nhau: 0,5 điểm.",
+            "Tách khối ra khỏi cụm đúng cách: 0,25 điểm.",
+            "Xoá khối bằng cách kéo về hộp lệnh: 0,5 điểm."
+          ]
+        },
+        {
+          "text": "**Lắp bài mèo đi ngang và kêu “meo”.**",
+          "points": 2,
+          "space": 0,
+          "level": "TH",
+          "parts": [
+            "a) Chọn nhân vật Mèo trong danh sách nhân vật.",
+            "b) Lắp cụm: khi bấm cờ xanh → đi tới x: −200 y: 0 → lướt 2 giây tới x: 200 y: 0 → nói [meo] trong 1 giây.",
+            "c) Bấm lá cờ xanh chạy thử; bấm nút đỏ dừng giữa chừng một lần.",
+            "d) Nói được: khối nào chạy trước, khối nào chạy sau."
+          ],
+          "solution": [
+            "Có khối “khi bấm cờ xanh” làm đầu cụm: 0,5 điểm.",
+            "Đủ và đúng thứ tự: đi tới trái → lướt sang phải → nói “meo”: 1 điểm.",
+            "Chạy được bằng cờ xanh, dừng được bằng nút đỏ: 0,25 điểm.",
+            "Nói đúng khối nào chạy trước, khối nào chạy sau: 0,25 điểm."
+          ]
+        },
+        {
+          "text": "**Lưu tệp .sb3 và mở lại.**",
+          "points": 2,
+          "space": 0,
+          "level": "VD",
+          "parts": [
+            "a) Lưu bài: Tệp → Lưu vào máy tính, đặt tên B1_MeoDiNgang_<HoTen>.sb3 vào thư mục lớp.",
+            "b) Đóng Scratch (hoặc đóng tab), rồi mở lại tệp .sb3 vừa lưu.",
+            "c) Kiểm tra: cụm khối còn nguyên, bấm cờ xanh mèo vẫn đi và kêu như trước.",
+            "d) (Tuỳ chọn) thêm khối “bắt đầu âm thanh Meow” để mèo kêu thành tiếng thật."
+          ],
+          "solution": [
+            "Lưu đúng tên B1_MeoDiNgang_<HoTen>.sb3 vào đúng thư mục: 1 điểm.",
+            "Mở lại được tệp, cụm khối còn nguyên: 0,75 điểm.",
+            "Có thêm khối âm thanh Meow (tuỳ chọn): 0,25 điểm."
+          ]
+        }
+      ]
+    }
+  ]
+}

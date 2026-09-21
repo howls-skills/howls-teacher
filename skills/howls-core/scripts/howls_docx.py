@@ -10,7 +10,7 @@ API chính (giữ tương thích với Tin_hoc/_lib/common_docx.py):
   title_block(doc, cfg, left, right)   -> khối tiêu đề 2 cột (brand | tên đề)
   problem(doc, label, text, parts, space, hint)
   solution_lines(doc, lines)           -> dòng "Đáp số:" tự căn phải
-Text hỗ trợ **đậm** và *nghiêng* (markup nhẹ), xử lý trong rich().
+Text hỗ trợ **đậm**, *nghiêng* và phân số xếp tầng {tử/mẫu} (markup nhẹ), xử lý trong rich().
 """
 import re
 from docx import Document
@@ -64,15 +64,83 @@ def run(p, text, size=None, bold=False, italic=False, color=INK, font=None):
 
 
 _MARK = re.compile(r"(\*\*[^*]+\*\*|\*[^*]+\*)")
+_FRAC = re.compile(r"\{([^{}/]+)/([^{}/]+)\}")
 
 
-_ESC = "\u0000"
+# `\*` `\{` `\}` -> chỗ giữ tạm (không đụng markup), khôi phục khi đã tách xong
+_ESC = {"\\" + c: chr(i) for i, c in enumerate("*{}")}
+
+
+def _esc(s):
+    for k, v in _ESC.items():
+        s = s.replace(k, v)
+    return s
+
+
+def _unesc(s):
+    for k, v in _ESC.items():
+        s = s.replace(v, k[1])
+    return s
+
+
+def text_width(s):
+    """Độ rộng hiển thị ước lượng: phân số {tử/mẫu} xếp tầng chỉ chiếm max(len tử, len mẫu),
+    không phải toàn bộ ký tự thô. Dùng để chọn bố cục phương án trắc nghiệm."""
+    return len(_FRAC.sub(lambda m: "x" * max(len(m.group(1).strip()), len(m.group(2).strip())), s))
+
+
+def _math_rpr(size, bold, color):
+    """w:rPr cho run trong công thức: font/cỡ/đậm/màu lấy theo ngữ cảnh đoạn văn."""
+    rpr = OxmlElement('w:rPr')
+    rf = OxmlElement('w:rFonts')
+    for k in ('w:ascii', 'w:hAnsi', 'w:cs'):
+        rf.set(qn(k), FONT())
+    rpr.append(rf)
+    if bold:
+        rpr.append(OxmlElement('w:b'))
+    c = OxmlElement('w:color'); c.set(qn('w:val'), str(color)); rpr.append(c)
+    sz = OxmlElement('w:sz'); sz.set(qn('w:val'), str(int(round((size or BODY()) * 2)))); rpr.append(sz)
+    return rpr
+
+
+def omath_frac(p, num, den, size=None, bold=False, color=INK):
+    """Chèn phân số xếp tầng (OMML m:f) vào cuối paragraph p; chữ thẳng (m:sty 'p'), không nghiêng."""
+    om = OxmlElement('m:oMath')
+    f = OxmlElement('m:f')
+    fpr = OxmlElement('m:fPr')
+    ctrl = OxmlElement('m:ctrlPr'); ctrl.append(_math_rpr(size, bold, color))
+    fpr.append(ctrl); f.append(fpr)
+    for tag, txt in (('m:num', num), ('m:den', den)):
+        part = OxmlElement(tag)
+        r = OxmlElement('m:r')
+        mpr = OxmlElement('m:rPr')
+        sty = OxmlElement('m:sty'); sty.set(qn('m:val'), 'p'); mpr.append(sty)
+        r.append(mpr); r.append(_math_rpr(size, bold, color))
+        t = OxmlElement('m:t'); t.text = txt; r.append(t)
+        part.append(r); f.append(part)
+    om.append(f)
+    p._p.append(om)
+    return om
+
+
+def _plain(p, text, size, bold, italic, color):
+    """Mảnh text đã tách **đậm**/*nghiêng*: tách tiếp {tử/mẫu} thành phân số, phần còn lại là run thường."""
+    last = 0
+    for m in _FRAC.finditer(text):
+        if m.start() > last:
+            run(p, _unesc(text[last:m.start()]), size, bold, italic, color)
+        omath_frac(p, _unesc(m.group(1)).strip(), _unesc(m.group(2)).strip(), size, bold, color)
+        last = m.end()
+    if last < len(text):
+        run(p, _unesc(text[last:]), size, bold, italic, color)
 
 
 def rich(p, text, size=None, bold=False, italic=False, color=INK):
-    r"""Thêm text có markup **đậm** / *nghiêng* vào paragraph p. Viết `\*` để in dấu * thật (ℕ\*, x\*y);
-    *nghiêng* chỉ được nhận khi dấu * không dính chữ/số ở phía ngoài (3*4*5 giữ nguyên)."""
-    text = text.replace("\\*", _ESC)
+    r"""Thêm text có markup **đậm** / *nghiêng* / phân số {tử/mẫu} vào paragraph p.
+    Viết `\*` để in dấu * thật (ℕ\*, x\*y), `\{` `\}` để in ngoặc nhọn thật;
+    *nghiêng* chỉ được nhận khi dấu * không dính chữ/số ở phía ngoài (3*4*5 giữ nguyên).
+    Phân số: {1/4} xếp tầng, hỗn số viết liền 10{1/4}; "3/4" không ngoặc giữ nguyên như cũ."""
+    text = _esc(text)
     last = 0
     for m in _MARK.finditer(text):
         tok = m.group(0)
@@ -83,14 +151,14 @@ def rich(p, text, size=None, bold=False, italic=False, color=INK):
             if before.isalnum() or after.isalnum() or inner.startswith(" ") or inner.endswith(" "):
                 continue
         if m.start() > last:
-            run(p, text[last:m.start()].replace(_ESC, "*"), size, bold, italic, color)
+            _plain(p, text[last:m.start()], size, bold, italic, color)
         if tok.startswith("**"):
-            run(p, inner.replace(_ESC, "*"), size, True, italic, color)
+            _plain(p, inner, size, True, italic, color)
         else:
-            run(p, inner.replace(_ESC, "*"), size, bold, True, color)
+            _plain(p, inner, size, bold, True, color)
         last = m.end()
     if last < len(text):
-        run(p, text[last:].replace(_ESC, "*"), size, bold, italic, color)
+        _plain(p, text[last:], size, bold, italic, color)
     return p
 
 
@@ -335,7 +403,7 @@ def _opt_par(cell, first, letter, text):
     run(p, f"{letter}. ", bold=True); rich(p, text)
 
 
-MCQ_INLINE_MAX = 14   # phương án dài nhất <= ngần này ký tự => xếp 4 phương án một dòng
+MCQ_INLINE_MAX = 14   # phương án dài nhất <= ngần này ký tự (độ rộng hiển thị) => xếp 4 phương án một dòng
 
 
 def mcq(doc, label, q, opts, level_tag=None, points=None):
@@ -351,7 +419,7 @@ def mcq(doc, label, q, opts, level_tag=None, points=None):
         for i, o in enumerate(opts):
             para(doc, f"**{chr(65 + i)}.** {o}", space_after=1, indent=0.3)
         return p
-    if max(len(o) for o in opts) <= MCQ_INLINE_MAX:
+    if max(text_width(o) for o in opts) <= MCQ_INLINE_MAX:
         # Phương án ngắn (số, ký hiệu): 4 phương án trên cùng một dòng, bảng 1x4
         t = doc.add_table(rows=1, cols=4)
         _no_borders(t)
@@ -381,3 +449,14 @@ def solution_lines(doc, lines, indent=0.3):
             para(doc, ln.strip(), space_after=1, indent=indent + 0.4)
         else:
             para(doc, ln, space_after=1, indent=indent)
+
+
+def code_block(doc, lines, font="Courier New", size=None, indent=0.3):
+    """Khối code: mỗi phần tử một dòng, font đơn cách, giữ nguyên khoảng trắng thụt lề, không tô nền."""
+    if isinstance(lines, str):
+        lines = lines.split("\n")
+    size = size or BODY() - 1
+    for i, ln in enumerate(lines):
+        p = para(doc, space_after=6 if i == len(lines) - 1 else 0, indent=indent)
+        p.paragraph_format.line_spacing = 1.0
+        run(p, ln, size=size, font=font)

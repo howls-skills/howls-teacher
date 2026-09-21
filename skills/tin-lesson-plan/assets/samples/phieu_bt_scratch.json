@@ -1,0 +1,156 @@
+{
+  "doc_type": "worksheet",
+  "title": "PHIẾU BÀI TẬP — BÀI 1. KHÁM PHÁ SÂN KHẤU SCRATCH",
+  "subtitle": "Scratch 1.1 — Sân khấu, chuyển động & sự kiện · 10 bài luyện từ dễ đến khó",
+  "subject": "Tin học",
+  "topic": "Scratch 1.1 — Bài 1. Khám phá sân khấu Scratch",
+  "student_line": true,
+  "notes": [],
+  "answers": "inline",
+  "answers_title": "GỢI Ý CHẤM (dành cho giáo viên)",
+  "sections": [
+    {
+      "kind": "essay",
+      "problems": [
+        {
+          "text": "**Ra lệnh cho robot trên giấy** — *dãy lệnh đúng thứ tự*",
+          "level": "NB",
+          "space": 0,
+          "parts": [
+            "a) Viết ra giấy dãy lệnh để một “robot” đi từ cửa lớp tới bảng: mỗi bước một lệnh, đánh số.",
+            "b) Nhờ một bạn làm robot, làm đúng từng lệnh em đọc.",
+            "c) Robot đi sai chỗ nào? Sửa lại dãy lệnh ở đúng bước đó, đọc lại."
+          ],
+          "solution": [
+            "Đạt khi: viết được dãy lệnh đánh số, mỗi bước một lệnh; chỉ đúng bước làm robot đi sai và sửa lại ngay ở bước đó rồi đọc lại chạy đúng."
+          ]
+        },
+        {
+          "text": "**Nhận mặt ba vùng màn hình** — *gọi đúng tên*",
+          "level": "NB",
+          "space": 0,
+          "parts": [
+            "a) Mở Scratch (Desktop hoặc scratch.mit.edu → Tạo).",
+            "b) Chỉ tay và nói to tên ba vùng: sân khấu · danh sách nhân vật · vùng lắp lệnh.",
+            "c) Viết ra giấy: vùng nào là “nơi diễn”, vùng nào là “dàn diễn viên”?"
+          ],
+          "solution": [
+            "Đạt khi: gọi đúng tên và vai trò cả ba vùng mà không cần nhắc; viết đúng sân khấu là “nơi diễn”, danh sách nhân vật là “dàn diễn viên”. HS chậm được làm cùng giáo viên từng bước."
+          ]
+        },
+        {
+          "text": "**Kéo và ghép hai khối** — *khối cắn như LEGO*",
+          "level": "NB",
+          "space": 0,
+          "parts": [
+            "a) Kéo khối “khi bấm cờ xanh” ra vùng lắp lệnh.",
+            "b) Kéo khối “đi tới x: 0 y: 0” lại gần đáy nó đến khi thấy BÓNG MỜ rồi thả.",
+            "c) Hai khối đã cắn khớp chưa? Nếu chưa dính, kéo gần hơn rồi thử lại."
+          ],
+          "solution": [
+            "Đạt khi: hai khối cắn khớp thật (kéo khối trên thì khối dưới đi theo), không phải chỉ đặt cạnh nhau.",
+            "Lỗi hay gặp: thả khối khi chưa thấy bóng mờ nên khối không dính."
+          ]
+        },
+        {
+          "text": "**Tách và xoá khối** — *tách · xoá*",
+          "level": "TH",
+          "space": 0,
+          "parts": [
+            "a) Tách khối “đi tới” ra khỏi khối cờ xanh (kéo nó rời ra).",
+            "b) Xoá khối “đi tới” bằng cách kéo trả về hộp lệnh bên trái.",
+            "c) Kéo nhầm khối cần dùng? Lấy lại nó từ hộp lệnh."
+          ],
+          "solution": [
+            "Đạt khi: tách được khối ra khỏi cụm mà không làm mất khối còn lại; xoá bằng cách kéo khối trả về hộp lệnh; lấy lại được khối vừa kéo nhầm."
+          ]
+        },
+        {
+          "text": "**Cho mèo về mép trái** — *khối “đi tới”*",
+          "level": "TH",
+          "space": 0,
+          "parts": [
+            "a) Chọn nhân vật Mèo. Ghép “đi tới x: −200 y: 0” dưới khối cờ xanh.",
+            "b) Bấm cờ xanh: mèo có nhảy về sát mép trái sân khấu không?",
+            "c) Thử đổi số −200 thành 0 rồi bấm lại — mèo đứng ở đâu?"
+          ],
+          "solution": [
+            "Đạt khi: bấm cờ xanh mèo nhảy tức thì về sát mép trái; đổi −200 thành 0 thì mèo đứng giữa sân khấu.",
+            "Toạ độ sẽ học kỹ ở Bài 2, ở đây chỉ cần thấy đổi số thì mèo đứng chỗ khác."
+          ]
+        },
+        {
+          "text": "**Cho mèo lướt sang phải** — *khối “lướt”*",
+          "level": "TH",
+          "space": 0,
+          "parts": [
+            "a) Ghép tiếp “lướt 2 giây tới x: 200 y: 0” bên dưới.",
+            "b) Bấm cờ xanh: mèo đi mượt từ trái sang phải trong 2 giây.",
+            "c) Đổi 2 giây thành 4 giây — mèo đi nhanh hơn hay chậm hơn?"
+          ],
+          "solution": [
+            "Đạt khi: phân biệt được “đi tới” (nhảy tức thì) với “lướt” (đi mượt trong một số giây); trả lời đúng đổi 2 giây thành 4 giây thì mèo đi chậm hơn."
+          ]
+        },
+        {
+          "text": "**Cho mèo nói “meo”** — *khối “nói”*",
+          "level": "TH",
+          "space": 0,
+          "parts": [
+            "a) Ghép “nói [ ] trong 1 giây” vào cuối cụm.",
+            "b) Bấm vào ô chữ trong khối, gõ chữ meo.",
+            "c) Bấm cờ xanh: tới nơi mèo có hiện bong bóng thoại “meo” không?"
+          ],
+          "solution": [
+            "Đạt khi: sửa được chữ trong khối “nói” (bấm vào ô chữ rồi gõ), chạy thử thấy bong bóng thoại “meo”.",
+            "Nhắc: khối lệnh không gõ được, chỉ ô chữ bên trong khối mới gõ được."
+          ]
+        },
+        {
+          "text": "**Cờ xanh chạy, nút đỏ dừng** — *chạy và dừng*",
+          "level": "TH",
+          "space": 0,
+          "parts": [
+            "a) Bấm lá cờ xanh cho mèo chạy trọn cụm lệnh.",
+            "b) Đang chạy, bấm nút đỏ hình bát giác — mèo có dừng ngay không?",
+            "c) Viết ra giấy: lá cờ xanh làm gì, nút đỏ làm gì?"
+          ],
+          "solution": [
+            "Đạt khi: bấm cờ xanh mèo chạy trọn cụm, bấm nút đỏ mèo dừng ngay; viết đúng cờ xanh để chạy, nút đỏ để dừng."
+          ]
+        },
+        {
+          "text": "**Lưu tệp .sb3 và mở lại** — *Ctrl+S của Scratch*",
+          "level": "VD",
+          "space": 0,
+          "parts": [
+            "a) Tệp → Lưu vào máy tính, đặt tên B1_MeoDiNgang_<HoTen>.sb3 vào thư mục lớp.",
+            "b) Đóng Scratch (hoặc đóng tab), rồi mở lại tệp .sb3 vừa lưu.",
+            "c) Kiểm tra: cụm khối còn nguyên, bấm cờ xanh mèo vẫn đi và kêu như trước."
+          ],
+          "solution": [
+            "Đạt khi: lưu đúng tên B1_MeoDiNgang_<HoTen>.sb3 vào đúng thư mục và mở lại được, cụm khối còn nguyên.",
+            "Đây là kỹ năng quan trọng nhất buổi — không đạt thì buổi sau không có bài để làm tiếp."
+          ]
+        },
+        {
+          "text": "**Thử thách: vở kịch dài hơn** — *tổng hợp + sáng tạo*",
+          "level": "VDC",
+          "space": 0,
+          "hint": "Ghép thêm từng khối một, bấm cờ xanh chạy thử sau mỗi lần ghép — sai ở đâu sửa ngay ở đó.",
+          "parts": [
+            "a) Thêm khối “bắt đầu âm thanh Meow” để mèo kêu thành tiếng thật.",
+            "b) Cho mèo đi thêm một chặng nữa: ghép “lướt 1 giây tới x: 0 y: 0” để mèo quay về giữa.",
+            "c) Thêm “nói [Xin chào!] trong 1 giây” ở đầu cụm trước khi mèo đi.",
+            "d) Bấm cờ xanh chạy thử cả vở, sửa cho trôi chảy.",
+            "e) Lưu tên B1_VoKich_<HoTen>.sb3."
+          ],
+          "solution": [
+            "Đạt khi: có âm thanh Meow và ít nhất một chặng đi mới, cả vở chạy trôi chảy chỉ bằng một lần bấm cờ xanh, lưu đúng tên B1_VoKich_<HoTen>.sb3.",
+            "Khuyến khích, không bắt buộc với HS chậm."
+          ]
+        }
+      ]
+    }
+  ]
+}

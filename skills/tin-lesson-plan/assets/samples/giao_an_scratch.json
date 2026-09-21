@@ -1,0 +1,176 @@
+{
+  "doc_type": "lesson_plan",
+  "title": "Khám phá sân khấu Scratch",
+  "subject": "Tin học",
+  "topic": "Scratch – Sân khấu, chuyển động & sự kiện",
+  "title_lines": [
+    "CHUYÊN ĐỀ 5.1 — SCRATCH · SÂN KHẤU, CHUYỂN ĐỘNG & SỰ KIỆN",
+    "GIÁO ÁN BÀI 1",
+    "Khám phá sân khấu Scratch — Ra lệnh cho robot · Ba vùng màn hình · Kéo–ghép–xoá khối · Cờ xanh chạy, nút đỏ dừng · Lưu .sb3",
+    "90 phút · ~10 học sinh · SGK: Tin học 3 KNTT Bài 14 · Tin học 4 KNTT Bài 13–14"
+  ],
+  "part1_title": "",
+  "notes": [],
+  "sections": [],
+  "theory": [
+    {
+      "heading": "I. MỤC TIÊU",
+      "level": 1,
+      "table": {
+        "headers": ["Sau buổi này, HS có thể…", "Kiểm tra nhanh"],
+        "widths": [3.4, 4.0],
+        "rows": [
+          ["Viết một dãy lệnh cho “robot” và sửa lệnh khi robot làm sai",
+           "Ra lệnh cho GV-robot pha sữa đúng thứ tự: lấy cốc → rót sữa → khuấy; robot làm trọn không đổ"],
+          ["Chỉ đúng tên và vai trò ba vùng màn hình Scratch",
+           "Chỉ tay gọi tên: sân khấu (góc trên trái) · danh sách nhân vật (dưới sân khấu) · vùng lắp lệnh (bên phải)"],
+          ["Kéo khối từ hộp lệnh, ghép khối, tách khối, xoá khối",
+           "Ghép 3 khối thành cụm · tách 1 khối ra · kéo 1 khối trả về hộp lệnh để xoá"],
+          ["Chạy chương trình bằng lá cờ xanh, dừng bằng nút đỏ",
+           "Bấm cờ xanh → mèo chạy; bấm nút đỏ (kề bên) → mèo dừng ngay"],
+          ["Lắp chương trình mèo đi ngang sân khấu và kêu “meo” khi bấm cờ xanh",
+           "Bấm cờ xanh: mèo lướt từ trái sang phải rồi nói “meo” — đúng như đáp án mẫu"],
+          ["Lưu tệp .sb3 vào đúng thư mục, đóng rồi mở lại",
+           "Tệp B1_MeoDiNgang_<HoTen>.sb3 mở lại được, khối còn nguyên"]
+        ]
+      },
+      "box": {
+        "title": "NỐI CẦU — bài này nằm ở đâu?",
+        "lines": [
+          "**TRƯỚC** (1_Nen_tang Bài 4): em đã học bài toán = vào → xử lý → ra và xếp các thẻ bước trên giấy qua trò chơi không máy tính.",
+          "**BÀI NÀY:** dãy thẻ bước trên giấy nay thành KHỐI LỆNH chạy thật — máy làm đúng điều được bảo, theo đúng thứ tự; lệnh sai là lỗi người ra lệnh, không phải máy bướng.",
+          "**SAU** (Bài 2 — Toạ độ & chuyển động chính xác): sân khấu là bản đồ có ô toạ độ, điều khiển nhân vật đi đúng điểm định trước.",
+          "**XA HƠN** (1.2 Kể chuyện hoạt hình nhiều cảnh): từ tiết mục lẻ của một nhân vật thành phim nhiều cảnh, nhiều nhân vật."
+        ]
+      }
+    },
+    {
+      "heading": "II. TIẾN TRÌNH 90 PHÚT",
+      "level": 1,
+      "table": {
+        "headers": ["Thời gian", "Hoạt động", "Giáo viên", "Học sinh"],
+        "widths": [0.9, 1.5, 2.6, 2.4],
+        "rows": [
+          [["0–15'", "HOOK"],
+           "GV đóng robot pha sữa + chiếu tiết mục 45 giây cuối chương",
+           "Đóng vai robot pha sữa, làm ĐÚNG TỪNG CHỮ HS hô. Nghe “đổ sữa” là đổ thẳng ra bàn vì chưa ai bảo lấy cốc. Cả lớp cười, rồi sửa lại dãy lệnh cho đúng. Chốt: máy chỉ làm đúng điều được bảo, theo đúng thứ tự. Bật DAP_AN_Meo_di_ngang chạy cờ xanh và chiếu tiết mục 45 giây cuối chương: “cuối chương mỗi em có một tiết mục như thế”.",
+           "Hô lệnh cho robot, phát hiện lệnh thiếu bước, sửa lại dãy lệnh cho robot pha xong cốc sữa. Xem sản phẩm đầu tay và tiết mục cuối chương sẽ tự làm được."],
+          [["15–30'", "UNPLUGGED"],
+           "Màn “ra lệnh cho robot” trên giấy",
+           "Phát phiếu lưới ô. Ra đề: viết dãy lệnh để robot đi từ ô A tới ô B rồi vẫy tay. Cho một cặp thử: một em đọc lệnh, một em làm robot đúng từng lệnh. Sai ở đâu, sửa dãy lệnh ở đó — không trách “robot”.",
+           "Viết dãy lệnh đánh số bước, đổi vai đọc–làm robot, sửa lệnh tới khi robot đi đúng."],
+          [["30–48'", "DEMO 1–2"],
+           "Mở Scratch, gọi tên ba vùng → kéo, ghép, tách, xoá khối",
+           "Mở Scratch trước lớp, chỉ tay gọi tên ba vùng: sân khấu, danh sách nhân vật, vùng lắp lệnh. Ẩn dụ: sprite = diễn viên · sân khấu = nơi diễn · khối = lời thoại; khối ghép như LEGO, chỉ chỗ khớp mới cắn. Demo kéo khối ra, ghép hai khối, tách một khối, kéo trả về hộp để xoá.",
+           "Mở máy, chỉ tay gọi tên đủ ba vùng cho bạn bên cạnh nghe. Tập kéo–ghép–tách–xoá một vài khối cho quen tay."],
+          [["48–58'", "DEMO 3–4"],
+           "Lắp cụm mèo đi ngang + kêu “meo” → cờ xanh chạy, nút đỏ dừng",
+           "Lắp trước lớp: khi bấm cờ xanh → đi tới x:-200 y:0 → lướt 2 giây tới x:200 y:0 → nói “meo”. Bấm cờ xanh chạy, bấm nút đỏ dừng. Dạy đúng lúc HS hỏi “gõ chữ ở đâu?” — không gõ, chỉ kéo–lắp; chữ trong khối chọn từ danh sách.",
+           "Nhìn GV lắp, đọc to từng khối theo thứ tự. Trả lời: khối nào chạy trước, khối nào sau."],
+          [["58–82'", "THỰC HÀNH"],
+           "Lắp bài “Mèo đi ngang” từ TEMPLATE và lưu .sb3",
+           "Phát TEMPLATE_Meo_di_ngang.sb3 (chỉ có 1 hat cờ xanh trống). Đi từng máy, hỏi mỗi HS 1 câu: “Khối này chạy trước hay sau khối kia? Vì sao?”. Nhắc: khối chỉ cắn khi khớp; cờ xanh chạy, nút đỏ dừng. Nhắc lưu sau mỗi bước.",
+           "Kéo đủ khối vào cụm cờ xanh: đi tới điểm trái → lướt sang phải → nói “meo”. Bấm cờ xanh chạy thử, nút đỏ dừng. Lưu B1_MeoDiNgang_<HoTen>.sb3."],
+          [["82–90'", "TỔNG KẾT"],
+           "Chạy thử trước lớp, chốt kiến thức, giao BTVN",
+           "Gọi 3–4 HS bấm cờ xanh chạy bài trước lớp; một em bấm nút đỏ dừng giữa chừng. Chốt: máy làm đúng thứ tự · ba vùng màn hình · khối ghép như LEGO · lưu .sb3 mở lại được. Giao BTVN, nhắc kiểm tra tệp đã nằm đúng thư mục.",
+           "Chạy bài của mình bằng cờ xanh, dừng bằng nút đỏ. Nói 1 câu: khối nào của em chạy trước, khối nào sau. Ghi BTVN."]
+        ]
+      }
+    },
+    { "heading": "III. DEMO TỪNG BƯỚC", "level": 1, "lines": [] },
+    {
+      "heading": "Bước 1 — Mở Scratch và gọi tên ba vùng màn hình",
+      "level": 2,
+      "table": {
+        "headers": ["Thao tác", "Cách làm", "Kết quả"],
+        "widths": [1.6, 3.6, 2.2],
+        "rows": [
+          ["Mở Scratch", "Mở Scratch Desktop, hoặc vào https://scratch.mit.edu → Tạo (Create)", "Hiện sân khấu có sẵn chú mèo, khung lắp lệnh trống bên phải"],
+          ["Vùng 1 — Sân khấu", "Khung chữ nhật lớn góc TRÊN BÊN TRÁI, có chú mèo đứng", "Đây là NƠI DIỄN: mọi thứ nhân vật làm sẽ hiện ở đây"],
+          ["Vùng 2 — Danh sách nhân vật", "Dải ô nhỏ NGAY DƯỚI sân khấu, mỗi ô một nhân vật (sprite)", "Đây là DÀN DIỄN VIÊN: bấm chọn nhân vật nào thì lắp lệnh cho nhân vật đó"],
+          ["Vùng 3 — Vùng lắp lệnh", "Khoảng trống RỘNG BÊN PHẢI; hộp khối lệnh nhiều màu nằm giữa", "Đây là chỗ KÉO KHỐI RA VÀ GHÉP thành kịch bản cho nhân vật"],
+          ["Kiểm tra hiểu", "Gọi 3 HS lên chỉ tay và gọi tên đủ ba vùng, không nhắc", "Nói được: trên trái = sân khấu · dưới = dàn nhân vật · phải = chỗ lắp lệnh"]
+        ]
+      }
+    },
+    {
+      "heading": "Bước 2 — Kéo, ghép, tách và xoá khối lệnh",
+      "level": 2,
+      "table": {
+        "headers": ["Thao tác", "Cách làm", "Kết quả"],
+        "widths": [1.6, 3.6, 2.2],
+        "rows": [
+          ["Kéo một khối ra", "Bấm giữ một khối trong hộp lệnh, kéo sang vùng lắp lệnh rồi thả", "Khối rời nằm trong vùng lắp lệnh, sẵn sàng để ghép"],
+          ["Ghép hai khối", "Kéo khối thứ hai lại gần đáy khối thứ nhất đến khi thấy BÓNG MỜ xuất hiện, thả ra", "Hai khối “cắn” khớp vào nhau như hai mảnh LEGO"],
+          ["Tách một khối", "Bấm giữ khối cần tách rồi kéo nó (và các khối dưới) rời khỏi khối trên", "Khối tách ra thành cụm riêng, không mất khối nào"],
+          ["Xoá một khối", "Kéo khối TRẢ VỀ hộp lệnh bên trái rồi thả (hoặc chuột phải → Xoá khối)", "Khối biến mất; kéo nhầm thì lấy lại từ hộp lệnh"],
+          ["Vì sao không sợ gõ sai?", "Khối chỉ cắn vào nhau ở chỗ KHỚP; chữ trong khối chọn từ danh sách, không tự gõ", "HS yên tâm thử — sai thì tách ra ghép lại, không hỏng gì"]
+        ]
+      }
+    },
+    {
+      "heading": "Bước 3 — Lắp cụm “mèo đi ngang và kêu meo”",
+      "level": 2,
+      "table": {
+        "headers": ["Thao tác", "Cách làm", "Kết quả"],
+        "widths": [1.6, 3.6, 2.2],
+        "rows": [
+          ["Đặt khối bắt đầu", "Hộp Sự kiện (vàng) → kéo khối “khi bấm cờ xanh” vào vùng lắp lệnh", "Có khối HAT làm đầu cụm — công tắc khởi động cả cụm"],
+          ["Đưa mèo về mép trái", "Hộp Chuyển động (xanh dương) → kéo “đi tới x: -200 y: 0” ghép dưới khối cờ xanh", "Bấm cờ xanh, mèo nhảy về sát mép trái sân khấu"],
+          ["Cho mèo lướt sang phải", "Kéo “lướt 2 giây tới x: 200 y: 0” ghép tiếp bên dưới", "Mèo đi mượt từ trái sang phải trong 2 giây — khán giả thấy cả đường đi"],
+          ["Cho mèo kêu “meo”", "Hộp Ngoại hình (tím) → kéo “nói [meo] trong 1 giây”, sửa chữ thành meo, ghép cuối cụm", "Tới nơi, mèo hiện bong bóng thoại “meo”"],
+          ["(Tuỳ chọn) thêm tiếng meo", "Hộp Âm thanh (hồng) → kéo “bắt đầu âm thanh Meow” ghép cuối", "Mèo vừa nói vừa phát tiếng “meo” thật"],
+          ["Chạy và dừng", "Bấm LÁ CỜ XANH trên sân khấu để chạy; bấm NÚT ĐỎ kề bên để dừng", "Cờ xanh = mở màn · nút đỏ = hạ màn dừng ngay"]
+        ]
+      }
+    },
+    {
+      "heading": "Bước 4 — Lưu tệp .sb3 và mở lại",
+      "level": 2,
+      "table": {
+        "headers": ["Thao tác", "Cách làm", "Kết quả"],
+        "widths": [1.6, 3.6, 2.2],
+        "rows": [
+          ["Lưu bài (Scratch Desktop)", "Tệp (File) → Lưu vào máy tính (Save to your computer) → chọn đúng thư mục lớp", "Có tệp đuôi .sb3 — cả bài gói trong một tệp"],
+          ["Đặt tên có nghĩa", "Đặt tên B1_MeoDiNgang_<HoTen>.sb3 (ví dụ B1_MeoDiNgang_NguyenAn.sb3)", "Nhìn tên là biết bài nào, của ai — không đặt “project 1”"],
+          ["Lưu bản trên web (nếu dùng scratch.mit.edu)", "Tệp → Tải xuống máy tính của bạn để có tệp .sb3 mang về", "Có bản .sb3 lưu ngoài, không sợ mất khi hết mạng"],
+          ["Mở lại kiểm tra", "Tệp → Tải từ máy tính (Load from your computer) → chọn tệp .sb3 vừa lưu", "Bài mở lại đủ khối như cũ — coi như lưu thành công"],
+          ["Lỡ tay hỏng cụm khối", "Tách khối sai ra, ghép lại đúng thứ tự; hoặc mở lại tệp .sb3 đã lưu", "Không cần dựng lại từ đầu"]
+        ]
+      }
+    },
+    {
+      "heading": "Lỗi thường gặp khi HS ngồi máy",
+      "level": 2,
+      "table": {
+        "headers": ["Hiện tượng", "Xử lý ngay"],
+        "widths": [3.7, 3.7],
+        "rows": [
+          ["Bấm cờ xanh mà mèo không nhúc nhích", "Cụm lệnh chưa gắn dưới khối “khi bấm cờ xanh”. Ghép cụm vào đúng khối hat"],
+          ["Hai khối không chịu dính vào nhau", "Kéo khối lại gần đáy khối trên đến khi thấy bóng mờ rồi mới thả"],
+          ["Lắp lệnh mà nhân vật khác chạy", "Chưa chọn đúng nhân vật. Bấm ô mèo trong danh sách nhân vật rồi lắp lại"],
+          ["Mèo lướt xong không về chỗ cũ khi chạy lại", "Bình thường ở bài này — đặt “đi tới x:-200 y:0” ngay đầu cụm là mèo luôn xuất phát đúng chỗ"],
+          ["Muốn xoá khối mà không biết cách", "Kéo khối trả về hộp lệnh bên trái, hoặc chuột phải khối → Xoá khối"],
+          ["Không thấy sửa được chữ trong khối “nói”", "Bấm vào ô chữ trong khối rồi gõ; ô này cho gõ, khối lệnh thì không gõ"],
+          ["Đóng Scratch mà quên lưu", "Trước khi đóng: Tệp → Lưu vào máy tính, đặt tên B1_MeoDiNgang_<HoTen>.sb3"],
+          ["Mở lại không thấy bài", "Tệp → Tải từ máy tính, tìm đúng tệp .sb3 trong thư mục lớp đã lưu"]
+        ]
+      }
+    },
+    {
+      "heading": "Đề bài thực hành (58–82')",
+      "level": 2,
+      "lines": [
+        "**Lắp chương trình đầu tay: mèo đi ngang sân khấu và kêu “meo” khi bấm cờ xanh.**",
+        "- Chọn nhân vật Mèo trong danh sách nhân vật.",
+        "- Kéo khối “khi bấm cờ xanh” làm đầu cụm.",
+        "- Ghép “đi tới x: -200 y: 0” để mèo về mép trái.",
+        "- Ghép “lướt 2 giây tới x: 200 y: 0” để mèo đi mượt sang phải.",
+        "- Ghép “nói [meo] trong 1 giây” (tuỳ chọn thêm “bắt đầu âm thanh Meow”).",
+        "- Bấm cờ xanh chạy thử, bấm nút đỏ dừng.",
+        "- Lưu B1_MeoDiNgang_<HoTen>.sb3 vào thư mục lớp, đóng lại và mở kiểm tra một lần."
+      ]
+    }
+  ]
+}

@@ -27,7 +27,7 @@ Mặc định **một tiêu đề in đậm căn giữa** (`title`, ví dụ `B�
 
 - Tự luận: `Bài 1.`, `Bài 2.` … ; trắc nghiệm / đúng-sai: `Câu 1.`, `Câu 2.` … — dấu chấm, in đậm, màu navy.
 - Số chạy liên tục qua các phần cùng loại (giáo án: Bài 1–20 xuyên CẤP 1/2/3). Muốn đánh lại từ 1: `numbering: "restart"` ở phần đó.
-- Ý nhỏ: `a)`, `b)`, `c)` thụt vào. Trắc nghiệm 4 phương án: phương án ngắn (≤ 14 ký tự, VD số, ký hiệu) xếp **4 trên một dòng** A B C D; phương án dài xếp 2×2 (hàng 1: A B, hàng 2: C D); script tự hoán vị phương án để đáp án đúng rải đều A/B/C/D (`balance_mcq` mặc định bật, kể cả câu mẫu).
+- Ý nhỏ: `a)`, `b)`, `c)` thụt vào. Trắc nghiệm 4 phương án: phương án ngắn (≤ 14 ký tự **hiển thị** — phân số `{41/4}` chỉ tính 2, không tính 6 — VD số, ký hiệu) xếp **4 trên một dòng** A B C D; phương án dài xếp 2×2 (hàng 1: A B, hàng 2: C D); script tự hoán vị phương án để đáp án đúng rải đều A/B/C/D (`balance_mcq` mặc định bật, kể cả câu mẫu).
 - Nhãn mức độ `[NB]` chỉ hiện khi `show_levels: true` (bản giáo viên); bản in cho học sinh tắt.
 - Chỗ trống làm bài: `space` mặc định 0 (học sinh làm vào vở); chỉ đặt khi thầy yêu cầu chừa chỗ.
 
@@ -37,6 +37,7 @@ Mặc định **một tiêu đề in đậm căn giữa** (`title`, ví dụ `B�
 |---|---|
 | Thập phân / hàng nghìn | `3,5` · `12.000` (hoặc `12 000` trong phép tính) |
 | Nhân / chia | `×` · `:` (tiểu học, lớp 6); `·` và phân số (lớp 7+) |
+| Phân số, hỗn số | `{1/4}` ⇒ phân số **xếp tầng** trong Word (chữ số thẳng, cỡ theo chữ xung quanh); hỗn số viết liền `10{1/4}`; trong `**đậm**` vẫn đúng. `3/4` không ngoặc nhọn giữ nguyên một dòng (tỉ số trong câu). `\{` `\}` để in ngoặc nhọn thật. Trường `check` **không** dùng cú pháp này — viết `10 + 1/4` hoặc `Rational(41,4)` |
 | Trừ | dấu `−` (U+2212), không dùng gạch nối `-` |
 | Đơn vị | `km/giờ` (tiểu học), `km/h` (THCS); `cm²`, `m³`; `25.000 đồng` |
 | Luỹ thừa, căn, góc | `2³`, `x²`, `√2`, `45°`, `∠ABC`, `ΔABC` |

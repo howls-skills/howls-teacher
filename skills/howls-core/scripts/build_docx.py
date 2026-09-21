@@ -297,7 +297,7 @@ def render_worksheet(doc, data, cfg, answers_mode):
     if data.get("footer_note"):
         cd.para(doc, data["footer_note"], align=WD_ALIGN_PARAGRAPH.CENTER, space_before=8, italic=True)
     if answers_mode == "inline":
-        render_answers(doc, data)
+        render_answers(doc, data, title=data.get("answers_title", "ĐÁP ÁN – HƯỚNG DẪN GIẢI"))
 
 
 # ---------- exam ----------
@@ -361,7 +361,9 @@ def render_exam_answers(doc, data, cfg, variants):
                     ans = [str(p.get("answer", "")) for p in probs]
                 else:
                     ans = ["".join("Đ" if s.get("answer") else "S" for s in p.get("statements", [])) for p in probs]
-                cd.para(doc, f"**Mã đề {code}** – {sec.get('title') or 'Trắc nghiệm'}", space_before=6)
+                title = sec.get("title") or "Trắc nghiệm"
+                named = len(variants) > 1 or data.get("exam_code")  # một mã không tên: đầu đề cũng không in mã
+                cd.para(doc, f"**Mã đề {code}** – {title}" if named else f"**{title}**", space_before=6)
                 cd.table(doc, ["Câu"] + nums, [["Đáp án"] + ans])
     if data.get("scoring"):
         cd.para(doc, f"**Thang điểm:** {data['scoring']}")
@@ -424,6 +426,8 @@ def render_theory(doc, data):
             cd.heading(doc, ent["heading"], lvl)
         for ln in ent.get("lines", []):
             _line(doc, ln)
+        if ent.get("code"):
+            cd.code_block(doc, ent["code"])
         if ent.get("table"):
             cd.table(doc, ent["table"]["headers"], ent["table"]["rows"], ent["table"].get("widths"))
         if ent.get("box"):
@@ -438,10 +442,13 @@ def render_theory(doc, data):
 
 
 def render_lesson_plan(doc, data, cfg, answers_mode):
-    doc_title(doc, data, cfg, ["GIÁO ÁN CHUYÊN ĐỀ – " + data["title"]] + ([data["subtitle"]] if data.get("subtitle") else []))
+    doc_title(doc, data, cfg, data.get("title_lines")
+              or ["GIÁO ÁN CHUYÊN ĐỀ – " + data["title"]] + ([data["subtitle"]] if data.get("subtitle") else []))
     if data.get("objectives"):
         cd.boxed(doc, "Mục tiêu", data["objectives"])
-    cd.heading(doc, data.get("part1_title", "PHẦN I. LÝ THUYẾT VÀ CÁC DẠNG TOÁN"), 1)
+    part1 = data.get("part1_title", "PHẦN I. LÝ THUYẾT VÀ CÁC DẠNG TOÁN")
+    if part1:
+        cd.heading(doc, part1, 1)
     render_notes(doc, data, title="1. Kiến thức cần nhớ")
     render_theory(doc, data)
     if not any(s.get("problems") for s in data.get("sections", [])):

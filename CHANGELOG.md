@@ -2,6 +2,24 @@
 
 Format theo [Keep a Changelog](https://keepachangelog.com), version theo [Semantic Versioning](https://semver.org).
 
+## [1.4.0] - 2026-09-21
+
+### Added
+- **Phân số xếp tầng trong mọi text JSON**: viết `{1/4}` ⇒ Word in phân số có gạch ngang (OMML), chữ số thẳng, cỡ và màu theo chữ xung quanh; hỗn số viết liền `10{1/4}`; trong `**đậm**` vẫn đậm. `3/4` không ngoặc nhọn giữ nguyên một dòng như cũ, `\{` `\}` in ngoặc nhọn thật. Tử/mẫu không được chứa `{`, `}` hay dấu `/` thứ hai (không lồng phân số). Trường `check` không đổi — vẫn viết `10 + 1/4`.
+- `howls_docx.py`: bố cục phương án trắc nghiệm đo theo **độ rộng hiển thị** (`text_width`) nên 4 phương án phân số `{41/4}` vẫn xếp một dòng thay vì bị đẩy thành 2×2.
+- Skill mới **`tin-lesson-plan`** — soạn trọn bộ 5 tài liệu cho một buổi dạy Tin học 90 phút (Scratch, Python, Excel, PowerPoint, Word…): `1_GIAO_AN.docx` (Mục tiêu + Nối cầu · Tiến trình 90 phút · Demo từng bước), `2_SLIDE.pptx` (12 slide 16:9), `3_SAN_PHAM.zip` (đáp án mẫu + template trống + README), `4_DE_LUYEN.docx` (16 trắc nghiệm + 3 bài thực hành), `5_PHIEU_BT.docx` (10 bài dễ → khó). Khung chương trình đọc từ `0_Design/` của dự án; có rubric tự chấm riêng cho Tin học.
+- Thư viện đi kèm skill: `howls_pptx.py` (dựng slide, tên giáo viên lấy từ signature), `scratch_blocks.py` (vẽ khối lệnh Scratch trên slide), `sb3.py` (sinh file `.sb3` không cần mở Scratch), `fetch_assets.py`, `zip_product.py`, `check_pptx.py`.
+- `build_docx.py`: khoá `theory[].code` in khối code font đơn cách, giữ nguyên thụt lề, không tô nền; khoá `title_lines` thay khối tiêu đề mặc định của giáo án; khoá `answers_title` đổi tiêu đề phần đáp án cuối phiếu (VD "GỢI Ý CHẤM").
+- Phụ thuộc mới: `python-pptx`, `openpyxl` (`install.sh` tự cài và dựng thử giáo án Tin học mẫu).
+
+### Changed
+- `build_docx.py`: giáo án đặt `"part1_title": ""` thì không in heading "PHẦN I…" (giáo án tự chia mục I/II/III trong `theory[]`). Giáo án Toán hiện có không đổi.
+
+### Fixed
+- `build_docx.py`: đề kiểm tra chỉ có một mã và không đặt `exam_code` (đầu đề không in mã) thì bảng đáp án cũng không còn ghi "Mã đề 01".
+- `check_docx.py`: tìm phần đáp án cuối tài liệu theo `answers_title` của JSON, không báo thiếu đáp án khi phiếu đổi tiêu đề phần này.
+- `check_docx.py`: đọc cả chữ trong công thức (`m:t`) và trả phân số về dạng `{tử/mẫu}` trước khi đếm bài / so khớp text; trước đây tử và mẫu bị thẻ XML tách thành hai từ rời.
+
 ## [1.3.0] - 2026-09-21
 
 ### Changed

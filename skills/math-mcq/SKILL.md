@@ -13,6 +13,7 @@ description: Soạn câu hỏi trắc nghiệm Toán tiếng Việt đúng chu�
 - **Đáp án đúng** đã tính trước, đẹp theo cấp, có `check`.
 - **Ba phương án nhiễu = ba lỗi có tên** (quên đổi đơn vị, cộng thay trừ số phần, sai dấu chuyển vế, quên điều kiện, dùng công thức dạng khác…). Trong `solution` ghi vì sao từng nhiễu sai — thầy dùng để chữa bài. Nhiễu cùng loại, cùng đơn vị, độ dài tương đương; số thì xếp tăng dần; không "tất cả/không có đáp án trên".
 - **Phân bố A/B/C/D**: không phải lo khi viết — `build_docx.py` tự hoán vị phương án để rải đều (kể cả câu mẫu), trừ câu `fixed_options: true` (ví dụ phương án "Cả A và B").
+- **Phân số trong phương án** viết `{1/4}`, hỗn số `10{1/4}` ⇒ in xếp tầng (`../howls-core/references/schema.md` § Phân số xếp tầng); script đo độ rộng hiển thị nên 4 phương án phân số vẫn xếp một dòng. Riêng `check` vẫn viết `1/4`.
 - **Nguồn theo 3 bậc** (chi tiết: `../howls-core/references/nguyen-tac-ra-de.md` §1): ① câu từ tài liệu/đề mẫu thầy đưa — giữ nguyên stem và 4 phương án, `source: "mau"` + `source_ref`; ② câu SGK — giữ dạng, cách hỏi, ngữ cảnh, **chỉ thay số**, rồi **dựng lại 4 phương án** (nhiễu = lỗi thật theo số mới), `source: "moi"` + `source_ref … (đã thay số)`; ③ tự soạn. Bậc nào cũng tự giải lại và `check`; câu mẫu có 2 đáp án đúng hoặc không có đáp án ⇒ báo ở bước approval, không tự sửa.
 
 Chi tiết kỹ thuật (bảng lỗi → nhiễu theo dạng, ba định dạng theo cấp, ma trận mức độ, ví dụ JSON): `references/trac-nghiem.md`.

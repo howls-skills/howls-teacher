@@ -27,7 +27,7 @@ Chỉ hỏi khi thiếu thứ không đoán được; gộp thành một câu.
 - Trắc nghiệm ⇒ theo `../math-mcq/SKILL.md` (nhiễu = lỗi thật, `solution` giải thích, script tự cân bằng A/B/C/D).
 - Tự luận ⇒ theo `../math-essay/SKILL.md` (tính trước ra đề sau, ngữ cảnh cụ thể, lời giải đúng văn phong cấp: `../math-knowledge/references/loi-giai/`).
 - Mỗi chủ đề một `section` (đề cương nhiều chủ đề); `numbering: "restart"` nếu muốn đánh số lại từng phần.
-- Ký hiệu Việt: `3,5`; `12.000 đồng`; `×`, `:`; `km/giờ` (tiểu học) / `km/h` (THCS+); dấu trừ `−`.
+- Ký hiệu Việt: `3,5`; `12.000 đồng`; `×`, `:`; `km/giờ` (tiểu học) / `km/h` (THCS+); dấu trừ `−`. Phân số xếp tầng viết `{1/4}`, hỗn số `10{1/4}` (`../howls-core/references/schema.md` § Phân số xếp tầng); `3/4` không ngoặc vẫn in một dòng.
 
 ## Kiểm chứng (check) → trình duyệt (approval)
 
