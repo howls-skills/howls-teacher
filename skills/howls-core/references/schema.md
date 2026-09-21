@@ -21,7 +21,7 @@ Một file JSON = một tài liệu. Viết nội dung vào JSON rồi chạy
 | `objectives` | | Chỉ `lesson_plan`: 2–4 dòng mục tiêu, in trong khung |
 | `sections` | ✔ | Danh sách phần bài tập (xem dưới) |
 | `answers` | | `separate` (mặc định) · `inline` · `none`. Chi tiết quy tắc tách file: xem `quy-cach-tai-lieu.md §Mặc định answers: separate` |
-| `footer_note` | | Dòng kết thúc tài liệu. Mặc định `--- Hết ---` cho `worksheet` và `lesson_plan`, `--------- HẾT ---------` cho `exam`. Đặt chuỗi khác để ghi đè (xem `quy-cach-tai-lieu.md §S-6`) |
+| `footer_note` | | Dòng kết thúc tài liệu. Mặc định `--- Hết ---` cho `worksheet` và `lesson_plan`, `--------- HẾT ---------` cho `exam`. Đặt chuỗi khác để ghi đè; đặt `"footer_note": ""` ⇒ không in dòng kết (xem `quy-cach-tai-lieu.md §S-6`) |
 | `time_minutes` | | Đề kiểm tra: thời gian làm bài |
 | `subject_line` | | Khoá cũ: bị bỏ qua và cảnh báo qua stderr (v3 không in dòng môn; xem `quy-cach-tai-lieu.md §S-5`) |
 | `exam_codes` | | Đề kiểm tra: mặc định `["01","02"]` (01 = ĐỀ LẺ, 02 = ĐỀ CHẴN, đổi tên qua `exam_code_names`) ⇒ mỗi mã một file `_DE_01.docx`, `_DE_02.docx`; xáo thứ tự câu trắc nghiệm và phương án theo mã, tự luận giữ thứ tự; đáp án gộp trong `_DAP_AN.docx` |
@@ -30,7 +30,7 @@ Một file JSON = một tài liệu. Viết nội dung vào JSON rồi chạy
 | `scoring` | | Đề kiểm tra: mô tả thang điểm in trong file đáp án |
 | `part1_title`, `part2_title`, `part3_title` | | Giáo án: đổi tên 3 phần nếu cần. `"part1_title": ""` ⇒ không in heading Phần I (giáo án tự đặt mục I/II/III trong `theory[]`) |
 | `title_lines` | | Khoá cũ: bị bỏ qua và cảnh báo qua stderr (v3 giáo án dùng 1 dòng tiêu đề; xem `quy-cach-tai-lieu.md §S-14`) |
-| `answers_title` | | Đổi tiêu đề phần đáp án (áp dụng cho mọi loại tài liệu, cả `separate` và `inline`), VD `GỢI Ý CHẤM (dành cho giáo viên)`. Mặc định: `ĐÁP ÁN – <title>` (hoặc theo `quy-cach-tai-lieu.md §S-15`) |
+| `answers_title` | | Đổi tiêu đề phần đáp án (áp dụng cho mọi loại tài liệu, cả `separate` và `inline`), VD `GỢI Ý CHẤM (dành cho giáo viên)`. Mặc định: file đáp án riêng `_DAP_AN.docx` và đáp án đề ⇒ `ĐÁP ÁN – <title>`; `answers: "inline"` ⇒ `ĐÁP ÁN – HƯỚNG DẪN GIẢI` (giáo án: `part3_title`, xem `quy-cach-tai-lieu.md §S-15`) |
 
 ## `sections[]`
 
