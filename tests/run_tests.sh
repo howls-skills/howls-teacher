@@ -421,11 +421,17 @@ if bad:
 EOF
 ' _ "$PY" "$CORE" "$SAMPLES_CORE" "$SAMPLES_IT" "$WORK"
 
+# Bước này phải thấy "không có config nào cả". Ba lớp cách ly, kiểm lại bằng `config.py --path`
+# trước khi dựng: (1) $HOME đã trỏ vào thư mục tạm từ đầu file nên ~/.config/howls/config.json
+# của thầy không lọt vào; (2) fixture nằm ở $WORK/cfg/ nên không phải thư mục cha của $WORK/nocfg;
+# (3) HOWLS_CONFIG bị unset. Không bước nào của bộ test ghi vào config thật của người dùng.
 check "chưa cấu hình ⇒ cả ba định dạng vẫn dựng, đúng 1 cảnh báo mỗi lệnh" bash -c '
   set -e
   PY="$1"; CORE="$2"; IT="$3"; SC="$4"; SI="$5"; W="$6"
   unset HOWLS_CONFIG
   mkdir -p "$W/nocfg"; cd "$W/nocfg"
+  seen=$("$PY" "$CORE/config.py" --path || true)
+  [ -z "$seen" ] || { echo "cách ly hỏng: vẫn thấy config $seen"; exit 1; }
   "$PY" "$CORE/build_docx.py" "$SC/worksheet.json" "$W/nocfg/w.docx" >/dev/null 2>"$W/nocfg/docx.err"
   "$PY" "$SI/b1_slide_mau.py" "$W/nocfg/s.pptx" >/dev/null 2>"$W/nocfg/pptx.err"
   "$PY" - "$IT" "$W/nocfg" >/dev/null 2>"$W/nocfg/zip.err" <<'"'"'EOF'"'"'
