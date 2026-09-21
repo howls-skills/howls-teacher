@@ -1,12 +1,17 @@
 # -*- coding: utf-8 -*-
 """Helper pptx dùng chung cho slide Tin học — style elegant minimal.
 
-Slide 16:9, font Calibri duy nhất, nền sáng; cover + tổng kết nền charcoal
-có thanh accent dọc trái. 1 màu accent duy nhất theo chủ đề (bảng ACCENT bên
-dưới), cảnh báo lỗi dùng xám trung tính BAD — không đỏ.
+Slide 16:9, một font duy nhất lấy từ config (`slide_font`, mặc định Montserrat),
+nền sáng; cover + tổng kết nền charcoal có thanh accent dọc trái. 1 màu accent
+duy nhất theo chủ đề (bảng ACCENT bên dưới), cảnh báo lỗi dùng xám trung tính
+BAD — không đỏ.
 
-Dùng: deck = Deck(accent="C43E1C", accent2="E8703A", title="Bài 1 — ...")
+Máy chiếu chưa cài font đó thì PowerPoint tự thay font khác (không nhúng font) —
+đổi `slide_font` trong config nếu muốn font có sẵn trên máy dạy.
+
+Dùng: deck = Deck(accent="C43E1C", accent2="E8703A", title="Bài 1 – ...")
       deck.teacher  → tên GV lấy từ config howls-core (chưa cấu hình: rỗng)
+      dot_join("90 phút", "10 học sinh", deck.teacher)  → nối bằng " · ", bỏ phần rỗng
 
 Self-check: python howls_pptx.py --selfcheck
 """
@@ -19,7 +24,31 @@ from pptx.dml.color import RGBColor
 from pptx.enum.text import PP_ALIGN, MSO_ANCHOR
 from pptx.enum.shapes import MSO_SHAPE
 
-FONT = "Calibri"
+def _load_config():
+    """Config của howls-core; lỗi/chưa cài => dict rỗng (slide vẫn dựng được)."""
+    try:
+        sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "howls-core" / "scripts"))
+        from config import load_config
+        return load_config()
+    except Exception:
+        return {}
+
+
+_CFG = _load_config()
+
+try:
+    from config import signature_text, slide_font, warn_unconfigured
+except ImportError:  # thiếu howls-core: dùng mặc định, không làm hỏng script bài
+    def signature_text(cfg):
+        return ""
+
+    def slide_font(cfg):
+        return "Montserrat"
+
+    def warn_unconfigured(where):
+        pass
+
+FONT = slide_font(_CFG)     # font slide theo config, mặc định Montserrat
 CODE_FONT = "Courier New"   # ngoại lệ font duy nhất — chỉ cho khối code
 
 # Palette trung tính dùng chung — accent truyền theo chủ đề khi tạo Deck
@@ -62,14 +91,16 @@ def accent_for(path_or_name):
 
 
 def _load_teacher():
-    """Tên GV in trên slide, lấy từ config của howls-core. Lỗi/chưa cấu hình => rỗng."""
-    try:
-        sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "howls-core" / "scripts"))
-        from config import load_config
-        cfg = load_config()
-        return cfg.get("header_text") or cfg.get("teacher") or ""
-    except Exception:
-        return ""
+    """Tên GV in trên slide (cover), lấy từ config của howls-core. Chưa cấu hình => rỗng + cảnh báo."""
+    name = signature_text(_CFG)
+    if not name:
+        warn_unconfigured("slide")
+    return name
+
+
+def dot_join(*parts):
+    """Nối các phần bằng ' · ', bỏ phần rỗng — dòng chân cover không còn '·' treo khi chưa cấu hình."""
+    return " · ".join(str(p).strip() for p in parts if p and str(p).strip())
 
 
 def C(hexv):
@@ -171,7 +202,7 @@ class Deck:
 
     def code_card(self, s, x, y, w, lines, size=15, title=None, h=None,
                   fill=LIGHT, line=None, font=CODE_FONT):
-        """Khối code monospace — ngoại lệ font duy nhất ngoài Calibri, chỉ dùng
+        """Khối code monospace — ngoại lệ font duy nhất ngoài font slide, chỉ dùng
         cho code. Giữ nguyên khoảng trắng thụt lề để canh cột."""
         line = line or self.accent
         head = 0.5 if title else 0.0
@@ -214,7 +245,7 @@ if __name__ == "__main__":
     d = Deck(acc, acc2, title="self-check", total=3)
     s = d.slide(DARKBG); d.cover(s)
     d.text(s, 1.0, 1.85, 11.2, 1.5, "Self-check", size=48, bold=True, color=WHITE)
-    d.text(s, 1.0, 6.9, 11.0, 0.35, f"90 phút · {d.teacher}", size=12, color=DKMUTE)
+    d.text(s, 1.0, 6.9, 11.0, 0.35, dot_join("90 phút", d.teacher), size=12, color=DKMUTE)
     s = d.slide()
     d.title_block(s, "KHÁI NIỆM", "Card · bullet · code · số thứ tự")
     d.card(s, 0.6, 1.95, 5.7, 2.0)
@@ -232,4 +263,4 @@ if __name__ == "__main__":
     assert len(d.prs.slides._sldIdLst) == 3
     assert d.prs.slide_width * 9 == d.prs.slide_height * 16, "không phải 16:9"
     print("SELFCHECK OK:", out, "| slides:", len(d.prs.slides._sldIdLst),
-          "| teacher:", repr(d.teacher))
+          "| font:", FONT, "| teacher:", repr(d.teacher))
