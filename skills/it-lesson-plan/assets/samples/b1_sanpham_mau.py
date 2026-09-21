@@ -61,7 +61,8 @@ README = """SAN PHAM MAU - SCRATCH 1.1 / BAI 1: Kham pha san khau Scratch
      "khi bam co xanh" de trong - HS tu keo them cac khoi con lai.
    - Phat vao may HS truoc gio thuc hanh.
 
-3) README.txt - file nay.
+3) README.txt - file nay. Dong "Giao vien:" o dau file do zip_product.pack()
+   tu chen theo config signature - khong go tay ten giao vien vao day.
 
 CACH MO FILE .sb3
    - Cach 1: mo https://scratch.mit.edu, keo tha file .sb3 vao trang

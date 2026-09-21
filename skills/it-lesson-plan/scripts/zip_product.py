@@ -4,13 +4,22 @@
 Ghi thẳng vào thư mục bài bằng writestr nên không để lại file tạm nào.
 README.txt luôn được thêm, bắt buộc ASCII không dấu (mở bằng Notepad mọi máy).
 
+`pack()` tự chèn dòng `Giao vien: <tên bỏ dấu>` ở đầu README (form chuẩn S-9) — chèn ở đây
+chứ không ở từng script bài, để mọi gói sản phẩm đều mang chữ ký dù script bài viết sau này.
+Chưa cấu hình tên giáo viên ⇒ không chèn gì, chỉ cảnh báo stderr.
+
 Dùng: from zip_product import pack
       pack(TGT, {"DAP_AN_X.sb3": dapan_path, "TEMPLATE_X.sb3": tpl_path}, readme)
 """
+import sys
 import zipfile
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "howls-core" / "scripts"))
+from config import ascii_name, load_config, signature_text, warn_unconfigured  # noqa: E402
+
 README_NAME = "README.txt"
+TEACHER_PREFIX = "Giao vien:"
 
 
 def _blob(value):
@@ -22,6 +31,17 @@ def _blob(value):
     return value.encode("utf-8")
 
 
+def sign_readme(readme, cfg=None):
+    """Thêm dòng `Giao vien: <tên bỏ dấu>` ở đầu README nếu chưa có. Gọi hai lần không nhân đôi dòng."""
+    if any(ln.startswith(TEACHER_PREFIX) for ln in readme.splitlines()):
+        return readme
+    name = ascii_name(signature_text(cfg if cfg is not None else load_config()))
+    if not name:
+        warn_unconfigured("zip")
+        return readme
+    return f"{TEACHER_PREFIX} {name}\n\n{readme}"
+
+
 def pack(tgt_dir, files, readme, name="3_SAN_PHAM.zip", extract=False):
     """Ghi <tgt_dir>/<name>. files: {tên trong zip: bytes | str | Path}.
 
@@ -31,6 +51,7 @@ def pack(tgt_dir, files, readme, name="3_SAN_PHAM.zip", extract=False):
     chỉ giao nộp file zip.
     """
     assert README_NAME not in files, f"{README_NAME} truyền qua tham số readme"
+    readme = sign_readme(readme)
     assert readme.isascii(), f"{README_NAME} phải ASCII không dấu"
 
     blobs = {fn: _blob(v) for fn, v in files.items()}
