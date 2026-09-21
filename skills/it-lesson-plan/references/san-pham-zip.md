@@ -130,7 +130,7 @@ import sys, tempfile
 from pathlib import Path
 
 BASE = Path(__file__).parent                  # <chuong>/_build
-sys.path.insert(0, "<duong_dan_skill>/tin-lesson-plan/scripts")
+sys.path.insert(0, "<duong_dan_skill>/it-lesson-plan/scripts")
 import sb3 as sb                              # chỉ bài Scratch
 from fetch_assets import fetch                # chỉ bài Scratch
 from zip_product import pack

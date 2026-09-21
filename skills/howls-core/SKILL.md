@@ -69,7 +69,7 @@ math-knowledge       kiến thức Toán: chương trình + dạng toán + cách
 math-mcq             kỹ thuật soạn câu trắc nghiệm      math-essay        kỹ thuật soạn bài tự luận
 math-worksheet       lắp ráp phiếu / đề kiểm tra        math-lesson-plan  giáo án chuyên đề + phân hóa
 math-solver-grader   giải, kiểm chứng (math_verify.py), chấm, chẩn đoán lỗi
-tin-lesson-plan      Tin học: bộ 5 tài liệu mỗi buổi (giáo án · slide .pptx · sản phẩm .zip · đề luyện · phiếu)
+it-lesson-plan       Tin học: bộ 5 tài liệu mỗi buổi (giáo án · slide .pptx · sản phẩm .zip · đề luyện · phiếu)
 ```
 
 Môn khác: tạo `skills/<mon>-knowledge/` (chương trình, cách trình bày) và `skills/<mon>-<viec>/SKILL.md` mở đầu bằng "Đọc `../howls-core/SKILL.md`"; nếu cần kiểm chứng máy thì thêm `scripts/<mon>_verify.py` với subcommand `check-json` cùng giao diện (PASS/FAIL theo nhãn bài, exit 1 khi FAIL). Schema JSON và build_docx dùng chung.

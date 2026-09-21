@@ -61,7 +61,7 @@ Grader (subagent opus) tự giải lại mọi bài: toán đúng 100% ở mọi
    ```
    **Bắt buộc vá harness** (`evals/trigger/skill-creator-run_eval.patch`): `run_eval.py` gốc cho N worker dùng chung `.claude/commands/`, model gọi command của worker khác ⇒ chỉ 1/N lượt được đếm ⇒ recall giả ≈ 17% với 5 worker (đã tái hiện: 5 process cùng gọi `math-worksheet-skill-02286a1f`). Bản vá cho mỗi lượt một project root tạm riêng. **`--timeout 150`** vì máy này có 7 hook SessionStart làm `claude -p` khởi động chậm. Có thể làm tương tự cho `math-lesson-plan`, `math-solver-grader` (cần viết bộ trigger riêng, thầy duyệt câu hỏi trước).
 3. **Nhập signature thật** (thầy tự làm) rồi chạy thử một lệnh thật trong Claude Code: "soạn phiếu 10 bài hiệu – tỉ lớp 5".
-4. Việc thầy có thể muốn tiếp: bộ skill Tin học dùng lại `howls-core` (`skills/tin-knowledge/`, `skills/tin-worksheet/`), đề định kỳ THPT theo cấu trúc 2025 (đã có reference, chưa có eval), đóng gói `.skill` (`python -m scripts.package_skill <skill-dir>`).
+4. Việc thầy có thể muốn tiếp: bộ skill Tin học dùng lại `howls-core` (`skills/it-knowledge/`, `skills/it-worksheet/`), đề định kỳ THPT theo cấu trúc 2025 (đã có reference, chưa có eval), đóng gói `.skill` (`python -m scripts.package_skill <skill-dir>`).
 
 ## 5. Bản đồ repo
 

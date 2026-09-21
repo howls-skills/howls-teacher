@@ -2,6 +2,11 @@
 
 Format theo [Keep a Changelog](https://keepachangelog.com), version theo [Semantic Versioning](https://semver.org).
 
+## [2.0.0] - 2026-09-21
+
+### Changed
+- **BREAKING**: skill `tin-lesson-plan` đổi tên thành `it-lesson-plan` (thư mục `skills/it-lesson-plan/`, `name:` trong SKILL.md, entry marketplace). Ai đã cài bản cũ: xoá thư mục `tin-lesson-plan` rồi cài lại; lệnh `npx skills add … -s` dùng tên mới `it-lesson-plan`. Nội dung, script, schema JSON không đổi.
+
 ## [1.4.1] - 2026-09-21
 
 ### Changed

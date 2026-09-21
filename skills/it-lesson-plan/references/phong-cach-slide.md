@@ -91,7 +91,7 @@ from pathlib import Path
 import sys
 
 BASE = Path(__file__).parent
-sys.path.insert(0, "<đường dẫn>/skills/tin-lesson-plan/scripts")
+sys.path.insert(0, "<đường dẫn>/skills/it-lesson-plan/scripts")
 
 from pptx.enum.text import MSO_ANCHOR
 from howls_pptx import (Deck, accent_for, INK, WHITE, MUTE, BAD, DARKBG,

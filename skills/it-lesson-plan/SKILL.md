@@ -1,9 +1,9 @@
 ---
-name: tin-lesson-plan
+name: it-lesson-plan
 description: 'Soạn trọn bộ 5 tài liệu cho một buổi dạy Tin học 90 phút ở trung tâm (~10 học sinh): 1_GIAO_AN.docx (mục tiêu · tiến trình 90 phút · demo từng bước), 2_SLIDE.pptx (12 slide elegant minimal), 3_SAN_PHAM.zip (đáp án mẫu + template trống + README), 4_DE_LUYEN.docx (16 câu trắc nghiệm + 3 bài thực hành) và 5_PHIEU_BT.docx (10 bài dễ → khó). Dùng skill này khi người dùng nói "giáo án tin học", "soạn bài Scratch", "soạn bài Python", "soạn bài Excel", "soạn bài PowerPoint", "soạn bài Word", "bài dạy lập trình", "slide bài giảng tin", "đề luyện tin học", "phiếu bài tập tin", "file .sb3 mẫu", "template cho học sinh", "bộ 5 tài liệu", "project cuối chương", hoặc cần tài liệu cho một buổi học tin học ở trung tâm. Không dùng cho môn Toán (math-lesson-plan / math-worksheet).'
 ---
 
-# tin-lesson-plan — bộ 5 tài liệu một buổi Tin học
+# it-lesson-plan — bộ 5 tài liệu một buổi Tin học
 
 Đọc `../howls-core/SKILL.md` trước (quy trình 6 bước có approval, signature, schema, verify). Skill này thêm:
 khung riêng của môn Tin, engine dựng slide và sản phẩm, và chuẩn **bộ 5 tài liệu** — mỗi buổi đúng 5 file,

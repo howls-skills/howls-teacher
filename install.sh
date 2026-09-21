@@ -13,7 +13,7 @@
 #
 # Cũng chạy được qua npx skills (chỉ chép SKILL.md; vẫn cần install.sh --no-npx để cài deps + signature):
 #   npx skills add https://scm.howlpendragon.io.vn/howlpendragon/howls-skills.git -a claude-code   # tương tác: chọn header nhóm "Howls Teacher" để lấy cả bộ
-#   ... -s howls-core howls-signature math-knowledge math-mcq math-essay math-worksheet math-lesson-plan math-solver-grader tin-lesson-plan   # không tương tác
+#   ... -s howls-core howls-signature math-knowledge math-mcq math-essay math-worksheet math-lesson-plan math-solver-grader it-lesson-plan   # không tương tác
 #   -s '*' cài cả howls-claude-init; thêm -g nếu muốn user-level.
 # Chạy từ thư mục dự án của bạn (nơi đặt tài liệu). Chạy ngay trong thư mục repo => symlink (dev).
 set -euo pipefail
@@ -190,9 +190,9 @@ python3 "$SKILLS_DIR/howls-core/scripts/check_docx.py" "$TMP/worksheet.docx" \
 python3 "$SKILLS_DIR/math-solver-grader/scripts/math_verify.py" check-json \
   "$SKILLS_DIR/howls-core/assets/samples/worksheet.json" | tail -1
 python3 "$SKILLS_DIR/howls-core/scripts/build_docx.py" \
-  "$SKILLS_DIR/tin-lesson-plan/assets/samples/giao_an_scratch.json" "$TMP/tin_giao_an.docx" >/dev/null
+  "$SKILLS_DIR/it-lesson-plan/assets/samples/giao_an_scratch.json" "$TMP/tin_giao_an.docx" >/dev/null
 python3 "$SKILLS_DIR/howls-core/scripts/check_docx.py" "$TMP/tin_giao_an.docx" | tail -1
-python3 "$SKILLS_DIR/tin-lesson-plan/scripts/howls_pptx.py" --selfcheck | tail -1
+python3 "$SKILLS_DIR/it-lesson-plan/scripts/howls_pptx.py" --selfcheck | tail -1
 
 say "Xong. Skill đã cài: $(echo $NAMES | tr '\n' ' ')"
 echo "    Mở Claude Code và thử: \"soạn phiếu 10 bài tổng – tỉ lớp 5, có đáp án\""

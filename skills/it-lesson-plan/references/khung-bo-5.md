@@ -56,7 +56,7 @@ build lại. Sửa tay là lần build sau mất sạch. Làm lại sau góp ý 
 ## 4. Mẫu đoạn đầu script `_build`
 
 Script trong `_build/` cần import thư viện của skill (`howls_pptx`, `scratch_blocks`, `sb3`, `fetch_assets`,
-`zip_product`). Thư mục skill nằm ngoài dự án nên script **nhận đường dẫn tuyệt đối tới `skills/tin-lesson-plan/scripts`**
+`zip_product`). Thư mục skill nằm ngoài dự án nên script **nhận đường dẫn tuyệt đối tới `skills/it-lesson-plan/scripts`**
 — agent điền lúc soạn, ghi thành một hằng ngay đầu file để thầy đổi được khi chuyển máy:
 
 ```python
@@ -65,7 +65,7 @@ Script trong `_build/` cần import thư viện của skill (`howls_pptx`, `scra
 import sys
 from pathlib import Path
 
-SKILL = Path("/Users/…/howls-teacher-skills/skills/tin-lesson-plan/scripts")  # sửa khi chuyển máy
+SKILL = Path("/Users/…/howls-teacher-skills/skills/it-lesson-plan/scripts")  # sửa khi chuyển máy
 sys.path.insert(0, str(SKILL))
 
 from howls_pptx import Deck

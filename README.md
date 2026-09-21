@@ -1,6 +1,6 @@
 # howls-teacher-skills
 
-Bộ skill cho Claude Code (và mọi agent hỗ trợ [Agent Skills](https://agentskills.io)) để **soạn giáo án, phiếu bài tập, đề kiểm tra môn Toán tiếng Việt lớp 1–12 (và đại cương)** cho lớp học thêm: đúng chương trình GDPT 2018, đúng văn phong "Bài giải / Đáp số", đáp án được kiểm chứng bằng SymPy, xuất `.docx` in được ngay với signature của giáo viên. Từ 1.4.0 có thêm skill **Tin học** `tin-lesson-plan`: soạn trọn bộ 5 tài liệu cho một buổi dạy 90 phút (giáo án, slide `.pptx`, gói sản phẩm mẫu `.zip`, đề luyện, phiếu bài tập).
+Bộ skill cho Claude Code (và mọi agent hỗ trợ [Agent Skills](https://agentskills.io)) để **soạn giáo án, phiếu bài tập, đề kiểm tra môn Toán tiếng Việt lớp 1–12 (và đại cương)** cho lớp học thêm: đúng chương trình GDPT 2018, đúng văn phong "Bài giải / Đáp số", đáp án được kiểm chứng bằng SymPy, xuất `.docx` in được ngay với signature của giáo viên. Từ 1.4.0 có thêm skill **Tin học** `it-lesson-plan`: soạn trọn bộ 5 tài liệu cho một buổi dạy 90 phút (giáo án, slide `.pptx`, gói sản phẩm mẫu `.zip`, đề luyện, phiếu bài tập).
 
 ## Các skill
 
@@ -14,7 +14,7 @@ Bộ skill cho Claude Code (và mọi agent hỗ trợ [Agent Skills](https://ag
 | `math-worksheet` | Lắp ráp phiếu bài tập, BTVN, đề kiểm tra (nhiều mã đề), đề cương |
 | `math-lesson-plan` | Giáo án lý thuyết xúc tích + phiếu bài tập riêng theo từng Dạng (hoặc giáo án đầy đủ Lý thuyết · Bài tập 3 cấp khi yêu cầu), đáp án file riêng, phân hóa 3 mức |
 | `math-solver-grader` | Giải bài đúng cấp, `math_verify.py` kiểm chứng đáp án (kể cả đáp án in sẵn của tài liệu tham khảo), chấm bài từ ảnh, chẩn đoán bước sai đầu tiên, nhận xét phụ huynh |
-| `tin-lesson-plan` | Tin học (Scratch, Python, Excel, PowerPoint, Word…): bộ 5 tài liệu mỗi buổi 90 phút — giáo án 3–4 trang (Mục tiêu + Nối cầu · Tiến trình · Demo từng bước), slide 12 trang, gói sản phẩm `.zip` (đáp án mẫu + template trống + README), đề luyện 16 trắc nghiệm + 3 bài thực hành, phiếu 10 bài dễ → khó; đọc khung chương trình từ `0_Design/` của dự án |
+| `it-lesson-plan` | Tin học (Scratch, Python, Excel, PowerPoint, Word…): bộ 5 tài liệu mỗi buổi 90 phút — giáo án 3–4 trang (Mục tiêu + Nối cầu · Tiến trình · Demo từng bước), slide 12 trang, gói sản phẩm `.zip` (đáp án mẫu + template trống + README), đề luyện 16 trắc nghiệm + 3 bài thực hành, phiếu 10 bài dễ → khó; đọc khung chương trình từ `0_Design/` của dự án |
 
 Điểm khác các skill soạn bài chung chung:
 - **Thứ tự nguồn bài tập**: bài trong tài liệu bạn đưa (giữ nguyên văn) → bài SGK nhưng **thay số** → tự soạn; bài thêm được đánh dấu "(bài bổ sung)" trong đáp án.
@@ -56,7 +56,7 @@ Cách khác — cài trực tiếp bằng `npx skills` cho một agent (chỉ ch
 
 ```bash
 npx skills add https://scm.howlpendragon.io.vn/howlpendragon/howls-skills.git -a codex   # tương tác: bấm space trên header nhóm "Howls Teacher" để chọn cả bộ; đổi -a theo bảng trên (-g: user-level)
-npx skills add https://scm.howlpendragon.io.vn/howlpendragon/howls-skills.git -a codex -s howls-core howls-signature math-knowledge math-mcq math-essay math-worksheet math-lesson-plan math-solver-grader tin-lesson-plan   # không tương tác; -s '*' cài kèm cả howls-claude-init
+npx skills add https://scm.howlpendragon.io.vn/howlpendragon/howls-skills.git -a codex -s howls-core howls-signature math-knowledge math-mcq math-essay math-worksheet math-lesson-plan math-solver-grader it-lesson-plan   # không tương tác; -s '*' cài kèm cả howls-claude-init
 bash howls-skills/howls-teacher-skills/install.sh --no-npx                                # rồi cài deps + signature
 ```
 
@@ -98,7 +98,7 @@ skills/
   math-worksheet/       SKILL.md · references/dinh-dang-de.md
   math-lesson-plan/     SKILL.md · references/{khung-giao-an,phan-hoa}.md
   math-solver-grader/   SKILL.md · references/chan-doan-loi.md · scripts/math_verify.py
-  tin-lesson-plan/      SKILL.md · references/{khung-bo-5,khung-giao-an-v2,khung-de-phieu,phong-cach-slide,san-pham-zip,scratch-assets}.md · rubric-tu-cham-tin.csv
+  it-lesson-plan/      SKILL.md · references/{khung-bo-5,khung-giao-an-v2,khung-de-phieu,phong-cach-slide,san-pham-zip,scratch-assets}.md · rubric-tu-cham-tin.csv
                         scripts/{howls_pptx,scratch_blocks,check_pptx,sb3,fetch_assets,zip_product}.py · assets/samples/
 evals/                  test prompt + inspect_outputs.py cho skill-creator
 ```
