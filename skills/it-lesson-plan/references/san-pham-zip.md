@@ -1,6 +1,6 @@
 # 3_SAN_PHAM.zip — gói sản phẩm của bài
 
-Gói thứ ba trong bộ 5 tài liệu — một file zip phẳng gồm **đáp án mẫu** (sản phẩm hoàn chỉnh, GV
+Gói thứ ba trong bộ 7 file tài liệu — một file zip phẳng gồm **đáp án mẫu** (sản phẩm hoàn chỉnh, GV
 chiếu đầu buổi làm HOOK và cuối buổi làm mục tiêu), **template trống** (cùng khung, thiếu đúng phần
 HS phải làm, phát vào máy HS trước giờ thực hành) và **README.txt** (hướng dẫn mở, lưu, nghiệm thu;
 ASCII không dấu để Notepad máy nào cũng đọc được).
@@ -94,6 +94,8 @@ Title Only) vì HS phải thấy đúng giao diện PowerPoint thật và tập 
 ## Khung README.txt (ASCII không dấu)
 
 ```
+Giao vien: <Ten giao vien bo dau>
+
 SAN PHAM MAU - <CHU DE> <cap>.<chuong> / BAI <n>: <Ten bai>
 ===========================================================
 
@@ -107,6 +109,8 @@ CAC KHOI / DONG CODE TRONG DAP_AN   (liet ke theo thu tu, kem nhom lenh)
 TIEU CHI NGHIEM THU   (5 y, dat 4/5 la hoan thanh)
 NGUON ASSET           (chi bai Scratch - xem scratch-assets.md)
 ```
+
+`pack()` tự động chèn dòng `Giao vien: <Ten giao vien bo dau>` ở đầu `README.txt` từ config signature (chuẩn S-9); script bài không cần tự gõ dòng này.
 
 ## Assert bắt buộc trong script
 

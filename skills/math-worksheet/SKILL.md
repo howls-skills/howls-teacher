@@ -5,7 +5,7 @@ description: 'Dùng khi soạn hoặc chỉnh sửa phiếu bài tập, BTVN, đ
 
 # math-worksheet — phiếu bài tập & đề kiểm tra Toán
 
-Đọc `../howls-core/SKILL.md` trước (quy trình 6 bước explore → draft → check → approval → artifact → verify, signature, schema, nguồn). Skill này là **người lắp ráp**: chốt khung tài liệu, gọi `../math-mcq` và `../math-essay` để soạn từng câu/bài, `../math-solver-grader` để kiểm chứng, rồi dựng file.
+Đọc `../howls-core/SKILL.md` trước (quy trình 6 bước explore → draft → check → approval → artifact → verify, signature, schema, nguồn; bảng form chuẩn S-1…S-18 tại `../howls-core/references/quy-cach-tai-lieu.md`). Skill này là **người lắp ráp**: chốt khung tài liệu, gọi `../math-mcq` và `../math-essay` để soạn từng câu/bài, `../math-solver-grader` để kiểm chứng, rồi dựng file.
 
 ## Chốt khung (explore)
 
@@ -17,7 +17,7 @@ description: 'Dùng khi soạn hoặc chỉnh sửa phiếu bài tập, BTVN, đ
 | Số bài | Phiếu 10 bài, 4 NB – 3 TH – 2 VD – 1 VDC, tăng dần, bài cuối có `hint` |
 | Đáp án | File riêng `_DAP_AN.docx` cho cả phiếu lẫn đề (`"answers": "separate"`); chỉ để `inline` khi thầy nói rõ muốn đáp án chung file |
 | Mã đề | Đề kiểm tra: mặc định 2 mã 01 (lẻ) / 02 (chẵn), nhiều hơn nếu được yêu cầu — cùng bộ câu, độ khó tương đương, chỉ xáo TN |
-| Đầu trang | Phiếu: một tiêu đề căn giữa (`title`), không brand, không họ tên, không chừa dòng. Đề kiểm tra: tên đề · Môn – Lớp – ĐỀ LẺ (Mã đề 01) · thời gian · Họ tên/Điểm; **không ghi tên chương/bài/phạm vi**; tự luận `Bài 1 (2đ):` + dòng chấm; TN có dòng "Chọn chữ cái … (N câu × p điểm = X điểm)" — script tự lo khi có `points`/`points_each` |
+| Đầu trang | Theo form chuẩn S-1…S-18 (`../howls-core/references/quy-cach-tai-lieu.md`). Phiếu: một tiêu đề căn giữa (`title`), dòng họ tên (`student_line` mặc định có). Đề kiểm tra: tiêu đề · mã đề (nếu nhiều mã: `ĐỀ LẺ (Mã đề 01)`) · thời gian · Họ tên/Điểm (không có dòng môn); **không ghi tên chương/bài/phạm vi**; tự luận `Bài 1 (2đ):` + dòng chấm; TN có dòng "Chọn chữ cái … (N câu × p điểm = X điểm)" — script tự lo khi có `points`/`points_each` |
 | Nguồn | **3 bậc, hết bậc trên mới xuống bậc dưới** (chi tiết: `../howls-core/references/nguyen-tac-ra-de.md` §1): ① tài liệu thầy đưa (đề mẫu, phiếu cũ, tài liệu tham khảo) — giữ nguyên văn, `source: "mau"` + `source_ref`; ② bài SGK — giữ dạng, cách hỏi, ngữ cảnh, **chỉ thay số liệu**, `source: "moi"` + `source_ref: "SGK … – tr. N – Bài X (đã thay số)"`; ③ tự soạn — ngữ cảnh cụ thể, **bắt buộc trình preview để thầy duyệt** (bỏ qua chỉ khi thầy nói rõ làm luôn). Thầy bảo giữ nguyên bài SGK ⇒ coi là bậc ① |
 
 Chỉ hỏi khi thiếu thứ không đoán được; gộp thành một câu.

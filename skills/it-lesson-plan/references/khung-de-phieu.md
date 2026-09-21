@@ -1,27 +1,27 @@
 # Khung đề luyện và phiếu bài tập Tin học
 
-Hai file cuối của bộ 5: `4_DE_LUYEN.docx` và `5_PHIEU_BT.docx`. Cả hai dựng bằng
-`howls-core/scripts/build_docx.py`, JSON mẫu đầy đủ ở `assets/samples/de_luyen_scratch.json`
-và `assets/samples/phieu_bt_scratch.json` (Scratch 1.1 — Bài 1).
+Hai tài liệu bài tập của bộ 7 file: `4_DE_LUYEN.docx` (kèm `4_DE_LUYEN_DAP_AN.docx`) và `5_PHIEU_BT.docx`
+(kèm `5_PHIEU_BT_DAP_AN.docx`). Cả hai dựng bằng `howls-core/scripts/build_docx.py`, JSON mẫu đầy đủ
+ở `assets/samples/de_luyen_scratch.json` và `assets/samples/phieu_bt_scratch.json` (Scratch 1.1 — Bài 1).
 
 Mọi câu hỏi và bài tập chỉ được dùng khối lệnh / hàm **đã dạy ở phần III giáo án cùng bài**.
 Bài nào học sinh chưa được xem demo thì không được xuất hiện ở đề và phiếu.
 
 ## 1. Đề luyện — `doc_type: "exam"`
 
-Đầu đề: tên bài · môn và chuyên đề · thời gian · dòng Họ tên/Lớp/Điểm. Rồi
+Đầu đề: tên bài · thời gian · dòng Họ tên/Lớp/Điểm (không có dòng môn). Rồi
 **PHẦN A. TRẮC NGHIỆM (4 điểm)** 16 câu × 0,25 → **PHẦN B. THỰC HÀNH (6 điểm)** 3 bài × 2,
-làm trên máy → `--------- HẾT ---------` → ngắt trang → đáp án (bảng đáp án · thang điểm ·
-bảng phân bố nội dung · barem thực hành).
+làm trên máy → `--------- HẾT ---------`. Đáp án tách file riêng `4_DE_LUYEN_DAP_AN.docx`
+(bảng đáp án · thang điểm · bảng phân bố nội dung · barem thực hành).
 
 Khoá JSON bắt buộc và lý do:
 
 | Khoá | Giá trị | Vì sao |
 |---|---|---|
 | `doc_type` | `"exam"` | Sinh khối tiêu đề đề kiểm tra, nhãn `Bài 1 (2đ):`, dòng `--------- HẾT ---------` |
-| `exam_codes` | `["01"]` | Một mã duy nhất. Script không xáo câu, không xáo phương án, **không in "Mã đề" ở đầu đề** và ghi ra đúng một file không hậu tố `_DE_01` — bộ 5 có tên file cố định |
-| *(không có)* `exam_code` | — | Có khoá này thì "Mã đề 01" hiện lên đầu đề. Bộ 5 không dùng mã đề nên bỏ hẳn khoá |
-| `answers` | `"inline"` | Ngoại lệ có chủ ý so với mặc định `separate` của package: bộ 5 chỉ có 5 tên file cố định, không được đẻ thêm `_DAP_AN.docx`. Đáp án dồn cuối file sau ngắt trang, thầy in riêng trang đề cho học sinh |
+| `exam_codes` | `["01"]` | Một mã duy nhất. Script không xáo câu, không xáo phương án, **không in "Mã đề" ở đầu đề** và ghi ra đúng tên file không hậu tố `_DE_01` |
+| *(không có)* `exam_code` | — | Có khoá này thì "Mã đề 01" hiện lên đầu đề. Mặc định một mã không dùng mã đề nên bỏ hẳn khoá |
+| `answers` | `"separate"` (hoặc bỏ trống) | Mặc định của package: tách đáp án ra file riêng `4_DE_LUYEN_DAP_AN.docx` (xem `quy-cach-tai-lieu.md §Mặc định answers: separate`) |
 | `points_each` (phần A) | `0.25` | Script tự sinh dòng *Chọn chữ cái đứng trước câu trả lời đúng nhất (16 câu × 0,25 điểm = 4 điểm).* — không gõ tay, không lệch tổng |
 | `points` (mỗi bài phần B) | `2` | Nhãn in `Bài 1 (2đ):`; 3 bài × 2 = 6 điểm |
 | `space` (mỗi bài phần B) | `0` | Học sinh làm trên máy, không viết ra giấy. Bỏ khoá này thì script tự chừa 6 dòng chấm `……` vô nghĩa cho bài thực hành |
@@ -80,7 +80,7 @@ bài 3 lưu tệp và mở lại (kỹ năng phải đạt, không đạt thì b
 
 | Khoá | Giá trị | Vì sao |
 |---|---|---|
-| `answers` | `"inline"` | Cùng lý do với đề luyện: 5 tên file cố định, không đẻ file `_DAP_AN.docx` |
+| `answers` | `"separate"` (hoặc bỏ trống) | Mặc định của package: tách gợi ý chấm ra file riêng `5_PHIEU_BT_DAP_AN.docx` |
 | `answers_title` | `"GỢI Ý CHẤM (dành cho giáo viên)"` | Bài thực hành không có "đáp án" đúng/sai mà có mức đạt; đổi tiêu đề cho đúng việc |
 | `notes` | `[]` | Lý thuyết đã nằm ở giáo án và slide, phiếu không nhắc lại. Để rỗng thì script bỏ luôn mục "A. KIẾN THỨC CẦN NHỚ" và "B. BÀI TẬP" |
 | `student_line` | `true` | Học sinh nộp phiếu, cần dòng họ tên |
@@ -108,15 +108,17 @@ Bài thực hành Tin học không có `check` kiểu SymPy ⇒ **không chạy 
 ```bash
 python ../howls-core/scripts/build_docx.py de_luyen.json <bài>/4_DE_LUYEN.docx
 python ../howls-core/scripts/build_docx.py phieu_bt.json <bài>/5_PHIEU_BT.docx
-ls <bài>        # phải đúng 2 file, không _DAP_AN, không _DE_01
+ls <bài>        # kiểm tra đủ 4 file docx: 4_DE_LUYEN.docx, 4_DE_LUYEN_DAP_AN.docx, 5_PHIEU_BT.docx, 5_PHIEU_BT_DAP_AN.docx
 python ../howls-core/scripts/check_docx.py <bài>/4_DE_LUYEN.docx --json de_luyen.json
+python ../howls-core/scripts/check_docx.py <bài>/4_DE_LUYEN_DAP_AN.docx --json de_luyen.json
 python ../howls-core/scripts/check_docx.py <bài>/5_PHIEU_BT.docx --json phieu_bt.json
+python ../howls-core/scripts/check_docx.py <bài>/5_PHIEU_BT_DAP_AN.docx --json phieu_bt.json
 python ../howls-core/scripts/extract_text.py <bài>/4_DE_LUYEN.docx | head -60
 ```
 
-Soát bằng mắt trên bản `extract_text`: cả đầu đề lẫn trang đáp án không có chữ "Mã đề", có dòng
+Soát bằng mắt trên bản `extract_text`: cả đầu đề lẫn file đáp án không có chữ "Mã đề", có dòng
 *16 câu × 0,25 điểm = 4 điểm*, phần B không có dòng chấm `……`. `check_docx.py` tìm phần đáp án
-cuối file theo `answers_title` của JSON, nên phiếu đặt tiêu đề "GỢI Ý CHẤM" vẫn được kiểm đúng.
+ở file `_DAP_AN.docx` theo `answers_title` của JSON, nên phiếu đặt tiêu đề "GỢI Ý CHẤM" vẫn được kiểm đúng.
 
 Sản phẩm mẫu (`_build/b<n>_sanpham.py` tự assert PASS) là chân lý cho đáp án thực hành: barem
 phải mô tả đúng sản phẩm mà script đó dựng ra, không mô tả một cách làm khác.
@@ -130,5 +132,5 @@ phải mô tả đúng sản phẩm mà script đó dựng ra, không mô tả m
 - [ ] Mọi khối lệnh / hàm trong đề và phiếu đã được demo ở phần III giáo án cùng bài.
 - [ ] Phiếu đủ 10 bài, dễ → khó, bài 10 là thử thách tổng hợp; mỗi bài có dòng "Đạt khi: …".
 - [ ] Tên file học sinh nộp viết giống hệt nhau ở giáo án, slide, README.txt, đề và phiếu.
-- [ ] `ls` thư mục bài ra đúng `4_DE_LUYEN.docx` và `5_PHIEU_BT.docx`, không file đáp án rời.
-- [ ] `check_docx.py` trả KẾT QUẢ: OK cho cả hai file.
+- [ ] `ls` thư mục bài ra đúng 4 file docx bài tập (`4_DE_LUYEN.docx`, `4_DE_LUYEN_DAP_AN.docx`, `5_PHIEU_BT.docx`, `5_PHIEU_BT_DAP_AN.docx`).
+- [ ] `check_docx.py` trả KẾT QUẢ: OK cho cả 4 file docx.

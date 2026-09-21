@@ -11,7 +11,7 @@ Một file JSON = một tài liệu. Viết nội dung vào JSON rồi chạy
 | `title` | ✔ | Tiêu đề in đậm: `PHIẾU BÀI TẬP – CHUYỂN ĐỘNG ĐỀU`, `ĐỀ KIỂM TRA 15 PHÚT`, tên chuyên đề |
 | `subtitle` | | Dòng phụ (phiếu/giáo án): `Toán lớp 5 – Vận tốc, quãng đường, thời gian`. **Không in ở `exam`** — đề kiểm tra không ghi tên chương/bài/phạm vi |
 | `grade`, `subject`, `topic` | | Siêu dữ liệu (không in), dùng để kiểm tra chương trình |
-| `student_line` | | Dòng "Họ và tên … Lớp …". Mặc định **false** cho phiếu/giáo án (thầy chỉ cần với bài kiểm tra), **true** cho `exam` (kèm "Điểm") |
+| `student_line` | | Dòng "Họ và tên … Lớp …". Mặc định **true** cho mọi tài liệu phát cho học sinh (`worksheet`, `exam`, đề cương, giáo án lý thuyết; `exam` kèm "Điểm"). Chỉ không in ở file đáp án và giáo án kịch bản giáo viên (đặt `"student_line": false`). Chi tiết: xem `quy-cach-tai-lieu.md §S-13` |
 | `show_brand` | | `true` ⇒ khối tiêu đề 2 cột brand \| tên đề. Mặc định **false**: một tiêu đề in đậm căn giữa (+ `subtitle` nếu có). Signature giáo viên vẫn ở header mọi trang |
 | `balance_mcq` | | Mặc định `true`: script hoán vị phương án để đáp án đúng rải đều A/B/C/D (giữ nguyên nội dung câu, kể cả câu mẫu; bỏ qua câu `fixed_options`). Đặt `false` khi muốn giữ đúng thứ tự phương án của đề gốc |
 | `show_levels` | | `true` in nhãn `[NB]/[TH]/[VD]/[VDC]` cạnh số bài (bản giáo viên) |
@@ -20,17 +20,17 @@ Một file JSON = một tài liệu. Viết nội dung vào JSON rồi chạy
 | `theory` | | Chỉ `lesson_plan`: các khối lý thuyết/dạng toán (xem dưới) |
 | `objectives` | | Chỉ `lesson_plan`: 2–4 dòng mục tiêu, in trong khung |
 | `sections` | ✔ | Danh sách phần bài tập (xem dưới) |
-| `answers` | | `separate` (đáp án ra file `_DAP_AN.docx` riêng – **mặc định mọi loại tài liệu**) · `inline` (đáp án cuối tài liệu, sau ngắt trang – chỉ khi thầy muốn đáp án chung file) · `none` |
-| `footer_note` | | Dòng cuối, VD `--- Hết ---` |
+| `answers` | | `separate` (mặc định) · `inline` · `none`. Chi tiết quy tắc tách file: xem `quy-cach-tai-lieu.md §Mặc định answers: separate` |
+| `footer_note` | | Dòng kết thúc tài liệu. Mặc định `--- Hết ---` cho `worksheet` và `lesson_plan`, `--------- HẾT ---------` cho `exam`. Đặt chuỗi khác để ghi đè; đặt `"footer_note": ""` ⇒ không in dòng kết (xem `quy-cach-tai-lieu.md §S-6`) |
 | `time_minutes` | | Đề kiểm tra: thời gian làm bài |
-| `subject_line` | | Đề kiểm tra: `Môn: Toán – Lớp 6` |
+| `subject_line` | | Khoá cũ: bị bỏ qua và cảnh báo qua stderr (v3 không in dòng môn; xem `quy-cach-tai-lieu.md §S-5`) |
 | `exam_codes` | | Đề kiểm tra: mặc định `["01","02"]` (01 = ĐỀ LẺ, 02 = ĐỀ CHẴN, đổi tên qua `exam_code_names`) ⇒ mỗi mã một file `_DE_01.docx`, `_DE_02.docx`; xáo thứ tự câu trắc nghiệm và phương án theo mã, tự luận giữ thứ tự; đáp án gộp trong `_DAP_AN.docx` |
 | `exam_code` | | Một mã đề duy nhất (không xáo) |
 | `instructions` | | Đề kiểm tra: dòng hướng dẫn in nghiêng |
 | `scoring` | | Đề kiểm tra: mô tả thang điểm in trong file đáp án |
 | `part1_title`, `part2_title`, `part3_title` | | Giáo án: đổi tên 3 phần nếu cần. `"part1_title": ""` ⇒ không in heading Phần I (giáo án tự đặt mục I/II/III trong `theory[]`) |
-| `title_lines` | | Chỉ `lesson_plan`: danh sách dòng thay hẳn khối tiêu đề mặc định `GIÁO ÁN CHUYÊN ĐỀ – <title>` (dòng đầu in đậm, các dòng sau in thường, căn giữa) |
-| `answers_title` | | Chỉ `worksheet` với `answers: inline`: đổi tiêu đề phần đáp án cuối tài liệu, VD `GỢI Ý CHẤM (dành cho giáo viên)`. Mặc định `ĐÁP ÁN – HƯỚNG DẪN GIẢI` |
+| `title_lines` | | Khoá cũ: bị bỏ qua và cảnh báo qua stderr (v3 giáo án dùng 1 dòng tiêu đề; xem `quy-cach-tai-lieu.md §S-14`) |
+| `answers_title` | | Đổi tiêu đề phần đáp án (áp dụng cho mọi loại tài liệu, cả `separate` và `inline`), VD `GỢI Ý CHẤM (dành cho giáo viên)`. Mặc định: file đáp án riêng `_DAP_AN.docx` và đáp án đề ⇒ `ĐÁP ÁN – <title>`; `answers: "inline"` ⇒ `ĐÁP ÁN – HƯỚNG DẪN GIẢI` (giáo án: `part3_title`, xem `quy-cach-tai-lieu.md §S-15`) |
 
 ## `sections[]`
 
@@ -97,7 +97,7 @@ Trường `check` là biểu thức cho máy chạy, **không** dùng cú pháp 
 
 Thứ tự in trong một khối: `heading` → `lines` → `code` → `table` → `box` → `examples`; mọi khoá đều tuỳ chọn. `code` = danh sách dòng in font đơn cách (Courier New), giữ nguyên khoảng trắng thụt lề, không tô nền; cần code nằm **sau** bảng ⇒ tách thành khối kế tiếp chỉ có `code`.
 
-`level` 1 = mục lớn có gạch chân (I. MỤC TIÊU), 2 = mục lớn (2. Các dạng toán), 3 = từng dạng. Dòng trong `lines` bắt đầu `- ` thành gạch đầu dòng; bắt đầu `  - ` (2 khoảng trắng) thành gạch đầu dòng **cấp 2** thụt vào. `notes` cũng nhận `  - ` cho ý con dưới một ý lớn. Quy tắc viết: **mỗi dòng một ý** (một công thức / một câu), không gộp nhiều ý bằng `;` `,`.
+`level` 1 = mục lớn có gạch chân (I. MỤC TIÊU), 2 = mục lớn (2. Các dạng toán), 3 = từng dạng. Dòng trong `lines` bắt đầu `- ` thành gạch đầu dòng; bắt đầu `  - ` (2 khoảng trắng) thành gạch đầu dòng **cấp 2** thụt vào. `notes` cũng nhận `  - ` cho ý con dưới một ý lớn. Quy tắc viết tuân theo quy tắc **mỗi dòng một ý** (chi tiết xem `quy-cach-tai-lieu.md §Quy tắc "mỗi dòng một ý"`).
 
 ## Ví dụ tối thiểu
 
