@@ -78,7 +78,10 @@ check "0 kết quả cho các chuỗi đã bị bỏ" bash -c '
   S="$1"; rc=0
   # "không họ tên" / "không dòng họ tên" là quy tắc student_line cũ đã bị Q-11 đảo (FR-18).
   # KHÔNG dùng "không chừa dòng": cụm đó còn nghĩa hợp lệ khác (khoá `space`, phan-hoa.md).
-  for pat in "đúng 5 file" "5 tên file" "ngoại lệ có chủ ý" "sửa cho đồng bộ" "không họ tên" "không dòng họ tên"; do
+  # "chuẩn 5 file" / "5 tài liệu mỗi buổi": bộ Tin nay 7 file. KHÔNG cấm cụm "bộ 5 tài liệu" —
+  # it-lesson-plan/SKILL.md giữ nó có chủ ý trong description làm cụm kích hoạt cho thầy gọi theo tên cũ.
+  for pat in "đúng 5 file" "5 tên file" "chuẩn 5 file" "5 tài liệu mỗi buổi" \
+             "ngoại lệ có chủ ý" "sửa cho đồng bộ" "không họ tên" "không dòng họ tên"; do
     hits=$(grep -rn --binary-files=without-match -F "$pat" "$S" 2>/dev/null | grep -v "__pycache__" || true)
     if [ -n "$hits" ]; then echo "còn \"$pat\":"; echo "$hits" | sed "s/^/  /"; rc=1; fi
   done
@@ -87,8 +90,12 @@ check "0 kết quả cho các chuỗi đã bị bỏ" bash -c '
 
 check "mỗi quy tắc dùng chung chỉ định nghĩa ở 1 file" bash -c '
   S="$1"; rc=0
-  n=$(grep -rl --binary-files=without-match -F "Không xuất PDF để verify" "$S" 2>/dev/null | grep -vc "__pycache__" || true)
-  [ "$n" -eq 1 ] || { echo "\"Không xuất PDF để verify\": $n file (cần 1)"; grep -rl -F "Không xuất PDF để verify" "$S" | sed "s/^/  /"; rc=1; }
+  # AC-4.2 đo "định nghĩa ĐẦY ĐỦ ở 1 file", không đo cụm chữ ngắn: các SKILL.md được phép giữ câu
+  # "Không xuất PDF để verify" + con trỏ, vì bước quy trình mà không nhắc luật thì agent dễ bỏ sót.
+  # Dấu hiệu của định nghĩa đầy đủ = câu giải thích phải làm gì thay cho PDF.
+  PDF_DEF="mở bằng Word thật để soát bố cục"
+  n=$(grep -rl --binary-files=without-match -F "$PDF_DEF" "$S" 2>/dev/null | grep -vc "__pycache__" || true)
+  [ "$n" -eq 1 ] || { echo "định nghĩa đầy đủ \"Không xuất PDF để verify\" ($PDF_DEF): $n file (cần 1)"; grep -rl -F "$PDF_DEF" "$S" | sed "s/^/  /"; rc=1; }
   n=$(grep -rl --binary-files=without-match -F "| S-1 |" "$S" 2>/dev/null | wc -l | tr -d " ")
   [ "$n" -eq 1 ] || { echo "bảng form chuẩn S-1…S-18: $n file (cần 1)"; rc=1; }
   n=$(grep -c --binary-files=without-match -F "(nguồn chuẩn duy nhất)" "$S/howls-core/references/quy-cach-tai-lieu.md" 2>/dev/null || true)
