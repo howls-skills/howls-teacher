@@ -19,7 +19,9 @@ Người dùng không cần chạy tay: skill howls-signature dịch yêu cầu 
 """
 import json
 import os
+import re
 import sys
+import unicodedata
 from pathlib import Path
 
 DEFAULTS = {
@@ -32,6 +34,7 @@ DEFAULTS = {
     "font_size": 12,
     "margin_cm": 1.27,
     "answers_default": "separate",  # separate = đáp án ra file _DAP_AN.docx riêng (mặc định) | inline
+    "slide_font": "Montserrat",  # font slide .pptx; khối code luôn Courier New
 }
 
 USER_CONFIG = Path.home() / ".config" / "howls" / "config.json"
@@ -67,6 +70,39 @@ def load_config(path: Path | None = None) -> dict:
     cfg["configured"] = bool(cfg["teacher"])
     cfg["_path"] = str(p) if p else ""
     return cfg
+
+
+# ---------- helper dùng chung (nguồn DUY NHẤT cho docx, pptx, README, script kiểm) ----------
+
+def signature_text(cfg: dict) -> str:
+    """Tên giáo viên in trên artifact. Đây là nơi duy nhất còn biểu thức header_text -> teacher."""
+    return (cfg.get("header_text") or cfg.get("teacher") or "").strip()
+
+
+def slide_font(cfg: dict) -> str:
+    """Font slide .pptx; rỗng hoặc thiếu khoá => Montserrat."""
+    return (cfg.get("slide_font") or DEFAULTS["slide_font"]).strip()
+
+
+_DASHES = re.compile(r"[\u2013\u2014\u2212]")
+
+
+def ascii_name(s: str) -> str:
+    """Tên giáo viên dạng ASCII không dấu cho README.txt trong zip sản phẩm.
+
+    Đổi gạch Unicode thành '-' TRƯỚC khi bỏ dấu, nếu không NFKD bỏ luôn ký tự và
+    để lại hai khoảng trắng dính nhau.
+    """
+    s = (s or "").replace("đ", "d").replace("Đ", "D")
+    s = _DASHES.sub("-", s)
+    s = unicodedata.normalize("NFKD", s).encode("ascii", "ignore").decode("ascii")
+    return re.sub(r"\s+", " ", s).strip()
+
+
+def warn_unconfigured(where: str) -> None:
+    """Một cảnh báo cho mỗi lệnh khi chưa cấu hình tên giáo viên (artifact vẫn dựng được)."""
+    print(f"[{where}] Cảnh báo: chưa cấu hình tên giáo viên (python config.py --init).",
+          file=sys.stderr)
 
 
 def save_config(values: dict, path: Path = LOCAL_CONFIG) -> Path:

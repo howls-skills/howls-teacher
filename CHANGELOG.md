@@ -2,6 +2,53 @@
 
 Format theo [Keep a Changelog](https://keepachangelog.com), version theo [Semantic Versioning](https://semver.org).
 
+## [3.0.0] - 2026-09-21
+
+Đồng nhất form tài liệu giữa **Toán và Tin** và đưa chữ ký giáo viên lên mọi định dạng (docx, slide, zip).
+Đây là bản **major**: tài liệu dựng lại từ JSON cũ sẽ khác bản 2.x ở những chỗ liệt kê trong mục Migration.
+
+### Added
+- **Bảng form chuẩn S-1…S-18** trong `skills/howls-core/references/quy-cach-tai-lieu.md` — nơi duy nhất định nghĩa "tài liệu của thầy trông thế nào"; các skill môn Toán và Tin chỉ trỏ tới.
+- **Chữ ký trên slide và gói sản phẩm**: cover slide lấy tên giáo viên từ config; `README.txt` trong `3_SAN_PHAM.zip` tự có dòng `Giao vien: <tên bỏ dấu>` (đ/Đ → d/D, giữ README thuần ASCII). Đổi tên một lần bằng `howls-signature` là cả docx, slide và zip cùng đổi.
+- **Khoá cấu hình `slide_font`** (mặc định `Montserrat`) cho slide Tin học; khối code vẫn dùng Courier New. Đổi bằng chat: "đổi font slide sang …".
+- **`check_zip.py`** — kiểm `3_SAN_PHAM.zip`: zip phẳng, `README.txt` thuần ASCII và có dòng tên giáo viên.
+- `check_pptx.py` thêm cờ `--slide-font <font>` để kiểm slide dựng bằng font khác mà không phải đổi config (ví dụ slide bản 2.x dùng Calibri).
+- `check_docx.py` báo lỗi khi khối tiêu đề (hoặc `title`/`subtitle` trong JSON) chứa gạch dài `—`.
+- **Dòng kết mặc định**: phiếu bài tập và giáo án tự có `--- Hết ---` như đề kiểm tra đã có; đặt `"footer_note": ""` để tắt.
+- `answers_title` nay đổi được cả tiêu đề của **file đáp án riêng** `_DAP_AN.docx`, không chỉ đáp án in chung file.
+- Bộ kiểm của package: `tests/run_tests.sh` (dựng lại toàn bộ sample, kiểm bằng chính script kiểm, kèm test âm) và `tests/lint.sh` (cú pháp, JSON, bất biến tài liệu, version đồng bộ). Cả hai tự dò Python có `python-docx`/`python-pptx`, ghi đè bằng `HOWLS_PY`.
+
+### Changed
+- **Dòng "Họ và tên … Lớp …" nay mặc định CÓ** trên mọi tài liệu phát cho học sinh — phiếu bài tập, đề kiểm tra, đề cương, giáo án lý thuyết, cả hai môn. File đáp án không bao giờ có dòng này.
+- **Bộ tài liệu Tin học: 5 → 7 file.** Đề luyện và phiếu bài tập tách đáp án ra file riêng như môn Toán: thêm `4_DE_LUYEN_DAP_AN.docx` và `5_PHIEU_BT_DAP_AN.docx`. In đề cho học sinh không phải cắt tay.
+- **Đầu giáo án hai môn cùng một dạng**: một dòng `GIÁO ÁN CHUYÊN ĐỀ – <TÊN BÀI>` + `subtitle` tuỳ chọn. Giáo án Tin không còn khối 4 dòng riêng.
+- **Font slide đọc từ config** thay vì gán cứng Calibri; mặc định Montserrat. Máy chiếu chưa cài font thì PowerPoint tự thay (không nhúng font) — đổi `slide_font` sang font có sẵn nếu cần.
+- **Dấu trong tiêu đề**: dùng `–` (gạch ngắn) và `·` (ngăn từ khoá); `—` (gạch dài) bị cấm trong tiêu đề và bị script kiểm báo lỗi. Dấu trừ trong nội dung toán vẫn là `−`.
+- Tên giáo viên chỉ còn **một nguồn** (`scripts/config.py`); docx, slide, zip và các script kiểm đều đọc qua đó. `header_text` khác `teacher` thì mọi định dạng cùng dùng `header_text`.
+- Ba script kiểm (`check_docx.py`, `check_pptx.py`, `check_zip.py`) in cùng một định dạng `OK` / `FAIL` / `SKIP` và cùng dòng `KẾT QUẢ: …`; trước đây slide in `LỖI`.
+- Chưa cấu hình tên giáo viên: docx, slide và zip vẫn dựng được, mỗi lệnh in đúng một cảnh báo, không chèn chuỗi rỗng hay dấu `·` thừa.
+- `install.sh` dựng thử thêm tài liệu Tin mẫu trong bước smoke và nhận `HOWLS_PY` để chạy bằng bản Python chỉ định.
+- Tài liệu: mỗi quy tắc dùng chung giờ chỉ định nghĩa một chỗ (mặc định `answers: separate`, quy tắc "mỗi dòng một ý", quy tắc tên file ASCII, "không xuất PDF để verify"); nơi khác trỏ tới.
+
+### Removed
+- **Dòng môn dưới tiêu đề đề kiểm tra** (`Môn: Toán – Lớp 6`, `Tin học · Scratch 1.1 …`) — engine không in nữa; khoá `subject_line` trong JSON cũ bị bỏ qua kèm cảnh báo.
+- **Khoá `title_lines`** của giáo án — bị bỏ qua kèm cảnh báo; nội dung chuyển sang `subtitle` và Mục I.
+- Ngoại lệ "đáp án in chung file" của môn Tin. `answers: "inline"` vẫn dùng được khi thầy chủ động chọn.
+
+### Migration — dựng lại tài liệu cũ sẽ khác chỗ nào
+
+JSON của bản 2.x vẫn dựng được, **không lỗi, không phải sửa trước**. Bảy thay đổi thấy được:
+
+1. **Bộ Tin từ 5 thành 7 file.** Bỏ `"answers": "inline"` khỏi JSON đề luyện và phiếu ⇒ tự sinh thêm `4_DE_LUYEN_DAP_AN.docx` và `5_PHIEU_BT_DAP_AN.docx`; file đề và phiếu không còn phần đáp án ở cuối.
+2. **Font slide mặc định Montserrat.** Slide dựng lại đổi font; muốn giữ Calibri thì đặt `slide_font: "Calibri"`. Kiểm slide cũ bằng `check_pptx.py --slide-font Calibri`.
+3. **`student_line` mặc định `true`.** Phiếu và giáo án lý thuyết nay có dòng họ tên. Giáo án Tin là kịch bản của thầy ⇒ **phải đặt `"student_line": false`** trong JSON giáo án; tài liệu nào không muốn dòng này cũng đặt như vậy.
+4. **Không còn dòng môn.** Bỏ `subject_line` khỏi JSON; để lại thì bị bỏ qua và in cảnh báo `[build] Bỏ qua khoá 'subject_line'`.
+5. **Đầu giáo án một dòng.** Bỏ `title_lines`; đưa tên bài vào `title` — **không** kèm tiền tố `GIÁO ÁN CHUYÊN ĐỀ` vì engine tự thêm — mã chuyên đề/số bài vào `subtitle`, thời lượng · sĩ số · SGK và từ khoá vào Mục I.
+6. **Cấm `—` trong tiêu đề.** Đổi `—` trong `title`/`subtitle` thành `–` hoặc `·`; để nguyên thì `check_docx.py` báo `FAIL`.
+7. **`README.txt` trong zip có thêm dòng tên giáo viên** ở đầu file, do `zip_product.pack()` tự chèn; script bài không cần gõ tay.
+
+Ngoài ra: phiếu và giáo án dựng lại sẽ có thêm dòng `--- Hết ---` (đặt `"footer_note": ""` nếu không muốn), và file `_DAP_AN.docx` nay nhận `answers_title` nếu JSON có đặt.
+
 ## [2.0.0] - 2026-09-21
 
 ### Changed

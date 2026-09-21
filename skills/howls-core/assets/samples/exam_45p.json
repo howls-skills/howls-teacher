@@ -1,7 +1,6 @@
 {
   "doc_type": "exam",
   "title": "ĐỀ KIỂM TRA 45 PHÚT",
-  "subject_line": "Môn: Toán – Lớp 8",
   "grade": 8,
   "time_minutes": 45,
   "exam_codes": ["01", "02"],

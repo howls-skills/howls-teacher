@@ -33,7 +33,7 @@ explore → draft → check answers → approval → artifact → verify
    python scripts/build_docx.py out.json out.docx        # [--answers separate|inline|none] [--config path]
    ```
    Mặc định `separate`: đáp án ra file `<tên>_DAP_AN.docx` riêng; `inline` chỉ khi thầy muốn đáp án chung file.
-6. **Verify — kiểm file và báo cáo.** `python scripts/check_docx.py out.docx --json out.json`. **Không xuất PDF để verify.** Báo: đường dẫn docx, số bài (nguồn / mới), kết quả check-json, những gì chưa duyệt; luôn nhắc thầy mở bằng Word thật để soát bố cục: số trang từng phần, ngắt trang đúng chỗ, không trang trống nửa chừng. Để JSON cạnh docx để sửa lại được; sửa lại vòng sau ⇒ copy JSON cũ vào `_build/v1/` trước.
+6. **Verify — kiểm file và báo cáo.** `python scripts/check_docx.py out.docx --json out.json`. Không xuất PDF để verify (quy tắc: xem `references/quy-cach-tai-lieu.md §Kiểm tra sau khi dựng`); luôn nhắc thầy mở Word thật để soát. Báo: đường dẫn docx, số bài (nguồn / mới), kết quả check-json, những gì chưa duyệt. Để JSON cạnh docx để sửa lại được; sửa lại vòng sau ⇒ copy JSON cũ vào `_build/v1/` trước.
 
 Ít bài (≤ 5) hoặc người dùng chỉ hỏi nhanh ⇒ trả lời trong chat, không cần file.
 
@@ -43,7 +43,7 @@ explore → draft → check answers → approval → artifact → verify
 |---|---|
 | `references/schema.md` | Trước khi viết JSON — khoá, loại phần, `source_ref`, `check`, ví dụ tối thiểu |
 | `references/nguyen-tac-ra-de.md` | Có nguồn/đề mẫu; soạn bài mới; chọn độ khó; phân hóa 3 mức |
-| `references/quy-cach-tai-lieu.md` | Bố cục từng loại, đánh số, ký hiệu, đặt tên file |
+| `references/quy-cach-tai-lieu.md` | Bảng form chuẩn S-1…S-18, bố cục từng loại, đánh số, ký hiệu, đặt tên file |
 | `references/rubric-tu-cham.csv` | Bước 3, trước khi trình duyệt |
 | `assets/samples/*.json` | Xem JSON hoàn chỉnh của phiếu / đề / giáo án |
 
@@ -69,7 +69,7 @@ math-knowledge       kiến thức Toán: chương trình + dạng toán + cách
 math-mcq             kỹ thuật soạn câu trắc nghiệm      math-essay        kỹ thuật soạn bài tự luận
 math-worksheet       lắp ráp phiếu / đề kiểm tra        math-lesson-plan  giáo án chuyên đề + phân hóa
 math-solver-grader   giải, kiểm chứng (math_verify.py), chấm, chẩn đoán lỗi
-it-lesson-plan       Tin học: bộ 5 tài liệu mỗi buổi (giáo án · slide .pptx · sản phẩm .zip · đề luyện · phiếu)
+it-lesson-plan       Tin học: bộ 7 file tài liệu mỗi buổi (giáo án · slide · sản phẩm · đề luyện + đáp án · phiếu + đáp án)
 ```
 
 Môn khác: tạo `skills/<mon>-knowledge/` (chương trình, cách trình bày) và `skills/<mon>-<viec>/SKILL.md` mở đầu bằng "Đọc `../howls-core/SKILL.md`"; nếu cần kiểm chứng máy thì thêm `scripts/<mon>_verify.py` với subcommand `check-json` cùng giao diện (PASS/FAIL theo nhãn bài, exit 1 khi FAIL). Schema JSON và build_docx dùng chung.

@@ -11,7 +11,7 @@ TH9,Sản phẩm,Template để trống đúng phần học sinh phải làm,"TE
 TH10,Đề & phiếu,Chỉ dùng khối lệnh đã dạy,"Mọi khối lệnh, hàm, thao tác xuất hiện trong đề luyện và phiếu đều đã được demo ở phần III giáo án cùng bài; không có thứ học sinh chưa từng nhìn thấy",all
 TH11,Đề & phiếu,Cộng đúng 10 điểm và đáp án cân bằng,"16 câu × 0,25 + 3 bài × 2 điểm = 10 điểm; barem mỗi bài thực hành cộng đúng 2,0; sau balance_mcq số câu đáp án A/B/C/D chênh nhau không quá 1",de_luyen
 TH12,Đề & phiếu,Phiếu 10 bài dễ đến khó,"Phiếu đúng 10 bài xếp từ dễ đến khó, bài 10 là thử thách tổng hợp gộp các kỹ năng của buổi; mỗi bài có dòng Đạt khi mô tả sản phẩm quan sát được",phieu_bt
-TH13,Slide,Đúng 12 trang và một accent,"Đúng 12 slide 16:9; một màu accent duy nhất theo phần mềm đang học (bảng accent trong CLAUDE.md kho mẫu); font Calibri toàn bộ, ngoại lệ duy nhất là khối code dùng font đơn cách",slide
+TH13,Slide,Đúng 12 trang và một accent,"Đúng 12 slide 16:9; một màu accent duy nhất theo phần mềm đang học (bảng accent trong CLAUDE.md kho mẫu); font slide lấy từ config (mặc định Montserrat), ngoại lệ duy nhất là khối code dùng Courier New",slide
 TH14,Quy cách,docx không tô màu nền,"File .docx không có w:highlight, không có w:shd fill khác auto; tên giáo viên và footer số trang lấy từ config, không gõ tay vào nội dung",all
 TH15,Quy cách,Tên file học sinh nộp nhất quán,"Quy ước B<n>_<TenBai>_<HoTen>.<ext> viết giống hệt nhau ở giáo án, slide, README.txt, đề luyện và phiếu — không chỗ viết hoa chỗ viết thường, không chỗ thiếu số bài",all
 TH16,Giáo án,Bỏ hẳn mục đã loại khỏi chuẩn V2,"Giáo án không còn rubric đánh giá từng học sinh, không showcase, không phân hóa mixed-level, không phần quản lý lớp; chỉ ba mục I. MỤC TIÊU · II. TIẾN TRÌNH · III. DEMO",giao_an
@@ -20,7 +20,7 @@ T2,Trắc nghiệm,Nhiễu là lỗi thật,"Mỗi phương án nhiễu ứng v�
 T4,Trắc nghiệm,Không dùng phương án gộp,"Không xuất hiện ""Tất cả các đáp án trên"", ""Không có đáp án nào"", ""Cả A và B""",de_luyen
 T5,Trắc nghiệm,Giải thích nhiễu theo nội dung,"Lời giải không dùng chữ cái A/B/C/D để chỉ phương án (script hoán vị phương án); viết ""Phương án đi tới sai: …""; build_docx không in cảnh báo [build] về chữ cái",de_luyen
 K4,Kết cấu,Không lộ đáp án trong đề,"Phần đề không chứa kết quả hay hướng dẫn làm chi tiết; trường hint chỉ định hướng cách nghĩ, không nêu thao tác cụ thể cần làm",all
-K8,Kết cấu,Đáp án dồn cuối file sau ngắt trang,"answers = inline cho cả đề luyện và phiếu, đáp án nằm sau ngắt trang để thầy in riêng trang đề; thư mục bài chỉ có đúng 5 file, không sinh thêm _DAP_AN hay _DE_01",all
+K8,Kết cấu,Đáp án tách file riêng,"answers = separate (mặc định) cho cả đề luyện và phiếu, đáp án tách ra file riêng _DAP_AN.docx; bộ tài liệu gồm đủ 7 file; đề một mã không sinh _DE_01",all
 S1,Signature,Header đúng config,"Tên giáo viên và brand lấy từ config.py; nếu configured = false thì báo người dùng chạy config.py --init trước khi giao file",all
 W1,Quy trình,Đã duyệt bản nháp,"Trước khi dựng file đã trình bản nháp (3 kiến thức chính + timeline + danh sách câu hỏi và bài tập) và được người dùng đồng ý, hoặc người dùng đã nói làm luôn / không thể hỏi (chạy tự động) và điều đó được ghi trong báo cáo",all
 W4,Quy trình,Sản phẩm mẫu là chân lý,"Barem thực hành và gợi ý chấm mô tả đúng sản phẩm mà script _build/b<n>_sanpham.py dựng ra; không mô tả một cách làm khác, không chấm theo trí nhớ",all

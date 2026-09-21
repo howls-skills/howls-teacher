@@ -7,5 +7,6 @@
   "font": "Times New Roman",
   "font_size": 12,
   "margin_cm": 1.27,
-  "answers_default": "separate"
+  "answers_default": "separate",
+  "slide_font": "Montserrat"
 }

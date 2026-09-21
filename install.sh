@@ -10,6 +10,7 @@
 #   bash install.sh --plugin             # cài thêm dạng Claude Code plugin (marketplace local)
 #   bash install.sh --copy               # copy thay vì symlink/npx (khi không dùng npx skills)
 #   bash install.sh --no-deps            # bỏ qua pip install
+#   HOWLS_PY=/đường/dẫn/python3 bash install.sh   # dùng bản Python khác (mặc định python3 trên PATH)
 #
 # Cũng chạy được qua npx skills (chỉ chép SKILL.md; vẫn cần install.sh --no-npx để cài deps + signature):
 #   npx skills add https://scm.howlpendragon.io.vn/howlpendragon/howls-skills.git -a claude-code   # tương tác: chọn header nhóm "Howls Teacher" để lấy cả bộ
@@ -116,22 +117,23 @@ fi
 LINK=${LINK:-0}
 
 # ---- 1. Python ----
-if ! command -v python3 >/dev/null 2>&1; then
+PY="${HOWLS_PY:-python3}"     # HOWLS_PY để chỉ định bản Python khác (dùng cả trong tests/)
+if ! command -v "$PY" >/dev/null 2>&1; then
   echo "Cần Python 3.10+ (brew install python hoặc https://python.org)" >&2; exit 1
 fi
-PYV=$(python3 -c 'import sys; print("%d.%d" % sys.version_info[:2])')
-python3 -c 'import sys; sys.exit(0 if sys.version_info >= (3, 10) else 1)' || {
+PYV=$("$PY" -c 'import sys; print("%d.%d" % sys.version_info[:2])')
+"$PY" -c 'import sys; sys.exit(0 if sys.version_info >= (3, 10) else 1)' || {
   echo "Python $PYV quá cũ, cần ≥ 3.10" >&2; exit 1; }
-say "Python $PYV"
+say "Python $PYV ($PY)"
 
 if [ "$NODEPS" -eq 0 ]; then
   say "Cài phụ thuộc Python (python-docx, sympy, pypdf, python-pptx, openpyxl)"
-  python3 -m pip install -q -r "$HERE/requirements.txt" 2>/dev/null \
-    || python3 -m pip install -q --user -r "$HERE/requirements.txt" 2>/dev/null \
-    || python3 -m pip install -q --user --break-system-packages -r "$HERE/requirements.txt" \
-    || { echo "pip thất bại. Tự cài: python3 -m pip install python-docx sympy pypdf python-pptx openpyxl" >&2; exit 1; }
+  "$PY" -m pip install -q -r "$HERE/requirements.txt" 2>/dev/null \
+    || "$PY" -m pip install -q --user -r "$HERE/requirements.txt" 2>/dev/null \
+    || "$PY" -m pip install -q --user --break-system-packages -r "$HERE/requirements.txt" \
+    || { echo "pip thất bại. Tự cài: $PY -m pip install python-docx sympy pypdf python-pptx openpyxl" >&2; exit 1; }
 fi
-python3 -c "import docx, sympy, pypdf, pptx, openpyxl" || { echo "Thiếu module Python sau khi cài." >&2; exit 1; }
+"$PY" -c "import docx, sympy, pypdf, pptx, openpyxl" || { echo "Thiếu module Python sau khi cài." >&2; exit 1; }
 
 # ---- 2. Cài skill ----
 NAMES=$(ls "$SKILLS_DIR")
@@ -170,29 +172,36 @@ fi
 CFG_PY="$SKILLS_DIR/howls-core/scripts/config.py"
 if [ -n "$TEACHER$BRAND$CONTACT" ]; then
   say "Ghi signature vào $CONFIG"
-  python3 "$CFG_PY" --set $INIT_G ${TEACHER:+"teacher=$TEACHER"} ${BRAND:+"brand=$BRAND"} ${CONTACT:+"contact=$CONTACT"}
-elif [ "$RECONF" -eq 1 ] || ! python3 "$CFG_PY" >/dev/null 2>&1; then
+  "$PY" "$CFG_PY" --set $INIT_G ${TEACHER:+"teacher=$TEACHER"} ${BRAND:+"brand=$BRAND"} ${CONTACT:+"contact=$CONTACT"}
+elif [ "$RECONF" -eq 1 ] || ! "$PY" "$CFG_PY" >/dev/null 2>&1; then
   if [ -t 0 ]; then
     say "Cấu hình signature → $CONFIG (tên giáo viên in trên header, tên lớp in ở tiêu đề)"
-    python3 "$CFG_PY" --init $INIT_G
+    "$PY" "$CFG_PY" --init $INIT_G
   else
     echo "Chưa có signature. Nói với Claude: \"ký tên GV Nguyễn Văn A\" (skill howls-signature tự ghi), hoặc: install.sh --teacher ..." >&2
   fi
 fi
 
 # ---- 4. Smoke test ----
-TMP="${TMPDIR:-/tmp}/howls-smoke"; mkdir -p "$TMP"
+# Phiếu Toán: dựng + kiểm + kiểm chứng đáp án. Tài liệu Tin: giáo án (đầu trang một dòng,
+# không còn title_lines) và phiếu (đáp án tách ra file _DAP_AN riêng — bộ Tin 7 file).
+TMP="${TMPDIR:-/tmp}/howls-smoke"; rm -rf "$TMP"; mkdir -p "$TMP"
 say "Dựng thử phiếu mẫu → $TMP/worksheet.docx"
-python3 "$SKILLS_DIR/howls-core/scripts/build_docx.py" \
+"$PY" "$SKILLS_DIR/howls-core/scripts/build_docx.py" \
   "$SKILLS_DIR/howls-core/assets/samples/worksheet.json" "$TMP/worksheet.docx" >/dev/null
-python3 "$SKILLS_DIR/howls-core/scripts/check_docx.py" "$TMP/worksheet.docx" \
+"$PY" "$SKILLS_DIR/howls-core/scripts/check_docx.py" "$TMP/worksheet.docx" \
   --json "$SKILLS_DIR/howls-core/assets/samples/worksheet.json" | tail -1
-python3 "$SKILLS_DIR/math-solver-grader/scripts/math_verify.py" check-json \
+"$PY" "$SKILLS_DIR/math-solver-grader/scripts/math_verify.py" check-json \
   "$SKILLS_DIR/howls-core/assets/samples/worksheet.json" | tail -1
-python3 "$SKILLS_DIR/howls-core/scripts/build_docx.py" \
-  "$SKILLS_DIR/it-lesson-plan/assets/samples/giao_an_scratch.json" "$TMP/tin_giao_an.docx" >/dev/null
-python3 "$SKILLS_DIR/howls-core/scripts/check_docx.py" "$TMP/tin_giao_an.docx" | tail -1
-python3 "$SKILLS_DIR/it-lesson-plan/scripts/howls_pptx.py" --selfcheck | tail -1
+say "Dựng thử tài liệu Tin mẫu → $TMP"
+"$PY" "$SKILLS_DIR/howls-core/scripts/build_docx.py" \
+  "$SKILLS_DIR/it-lesson-plan/assets/samples/giao_an_scratch.json" "$TMP/1_GIAO_AN.docx" >/dev/null
+"$PY" "$SKILLS_DIR/howls-core/scripts/check_docx.py" "$TMP/1_GIAO_AN.docx" | tail -1
+"$PY" "$SKILLS_DIR/howls-core/scripts/build_docx.py" \
+  "$SKILLS_DIR/it-lesson-plan/assets/samples/phieu_bt_scratch.json" "$TMP/5_PHIEU_BT.docx" >/dev/null
+echo "    file phiếu Tin dựng ra: $(cd "$TMP" && ls 5_PHIEU_BT*.docx | tr '\n' ' ')"
+"$PY" "$SKILLS_DIR/it-lesson-plan/scripts/howls_pptx.py" --selfcheck | tail -1
+"$PY" "$SKILLS_DIR/howls-core/scripts/checks.py" --selfcheck | tail -1
 
 say "Xong. Skill đã cài: $(echo $NAMES | tr '\n' ' ')"
 echo "    Mở Claude Code và thử: \"soạn phiếu 10 bài tổng – tỉ lớp 5, có đáp án\""

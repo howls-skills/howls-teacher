@@ -15,6 +15,11 @@ doc_type:
                   đề + 1 file đáp án gộp (luôn separate)
   lesson_plan  -> giáo án chuyên đề: I. Lý thuyết · II. Bài tập; đáp án file riêng (inline => III. Đáp án)
 
+Form chuẩn (references/quy-cach-tai-lieu.md, bảng S-1…S-18): không in dòng môn; đầu giáo án một
+dòng `GIÁO ÁN CHUYÊN ĐỀ – <title>`; `student_line` mặc định TRUE cho cả ba loại (đặt false cho
+tài liệu của riêng giáo viên, ví dụ giáo án kịch bản); phiếu và giáo án kết bằng `--- Hết ---`.
+Khoá cũ `subject_line` và `title_lines` bị bỏ qua, chỉ cảnh báo stderr (tài liệu cũ vẫn dựng được).
+
 Kết quả: in ra đường dẫn các file đã ghi. Thoát khác 0 nếu JSON sai schema.
 """
 import copy
@@ -254,6 +259,12 @@ def has_sample(data):
     return any(p.get("source") == "mau" for s in data.get("sections", []) for p in s.get("problems", []))
 
 
+def answers_heading(data, default=None):
+    """Tiêu đề phần/ file đáp án. `answers_title` của JSON luôn thắng; không đặt thì dùng `default`
+    của chỗ gọi, không có `default` thì tiêu đề chung hai môn `ĐÁP ÁN – <title>`."""
+    return data.get("answers_title") or default or f"ĐÁP ÁN – {data['title']}"
+
+
 def render_answers(doc, data, title="ĐÁP ÁN – HƯỚNG DẪN GIẢI", with_break=True, key_tables=True):
     if with_break:
         cd.page_break(doc)
@@ -286,18 +297,24 @@ def doc_title(doc, data, cfg, lines_right):
                 align=WD_ALIGN_PARAGRAPH.CENTER, space_after=2 if i < len(lines_right) - 1 else 8)
 
 
+def footer_note(doc, data, default="--- Hết ---"):
+    """Dòng kết của phiếu và giáo án (S-6). `footer_note: ""` trong JSON ⇒ không in."""
+    note = data.get("footer_note", default)
+    if note:
+        cd.para(doc, note, align=WD_ALIGN_PARAGRAPH.CENTER, space_before=8, italic=True)
+
+
 def render_worksheet(doc, data, cfg, answers_mode):
     doc_title(doc, data, cfg, [data["title"]] + ([data["subtitle"]] if data.get("subtitle") else []))
-    if data.get("student_line", False):
+    if data.get("student_line", True):
         cd.student_line(doc)
     render_notes(doc, data)
     if data.get("notes"):
         cd.heading(doc, data.get("problems_title", "B. BÀI TẬP"), 2)
     render_sections(doc, data, heading_level=3 if data.get("notes") else 2)
-    if data.get("footer_note"):
-        cd.para(doc, data["footer_note"], align=WD_ALIGN_PARAGRAPH.CENTER, space_before=8, italic=True)
+    footer_note(doc, data)
     if answers_mode == "inline":
-        render_answers(doc, data, title=data.get("answers_title", "ĐÁP ÁN – HƯỚNG DẪN GIẢI"))
+        render_answers(doc, data, title=answers_heading(data, "ĐÁP ÁN – HƯỚNG DẪN GIẢI"))
 
 
 # ---------- exam ----------
@@ -322,16 +339,12 @@ CODE_NAMES = {"01": "ĐỀ LẺ", "02": "ĐỀ CHẴN"}
 
 
 def exam_header(doc, data, cfg, code=None):
-    """Đầu đề kiểm tra: tên đề · Môn – Lớp – ĐỀ LẺ (Mã đề 01) · thời gian. KHÔNG in tên chương/bài/phạm vi
-    (thầy yêu cầu đề không ghi phạm vi kiến thức; `subtitle` chỉ dùng cho phiếu/giáo án)."""
+    """Đầu đề kiểm tra: tên đề · ĐỀ LẺ (Mã đề 01) · thời gian. KHÔNG in dòng môn (S-5) và KHÔNG in tên
+    chương/bài/phạm vi (thầy yêu cầu đề không ghi phạm vi kiến thức; `subtitle` chỉ dùng cho phiếu/giáo án)."""
     lines = [data["title"]]
-    sub = data.get("subject_line", "")
     if code:
         name = (data.get("exam_code_names") or CODE_NAMES).get(code)
-        tag = f"{name} (Mã đề {code})" if name else f"Mã đề {code}"
-        sub = f"{sub} – {tag}" if sub else tag
-    if sub:
-        lines.append(sub)
+        lines.append(f"{name} (Mã đề {code})" if name else f"Mã đề {code}")
     if data.get("time_minutes"):
         lines.append(f"Thời gian làm bài: {data['time_minutes']} phút (không kể thời gian giao đề)")
     doc_title(doc, data, cfg, lines)
@@ -349,9 +362,7 @@ def render_exam_variant(doc, v, data, cfg, code):
 
 
 def render_exam_answers(doc, data, cfg, variants):
-    cd.heading(doc, f"ĐÁP ÁN – {data['title']}", 1)
-    if data.get("subject_line"):
-        cd.para(doc, data["subject_line"], italic=True)
+    cd.heading(doc, answers_heading(data), 1)
     for code, v in variants:
         for sec in v.get("sections", []):
             if sec.get("kind") in ("mcq", "truefalse"):
@@ -442,8 +453,10 @@ def render_theory(doc, data):
 
 
 def render_lesson_plan(doc, data, cfg, answers_mode):
-    doc_title(doc, data, cfg, data.get("title_lines")
-              or ["GIÁO ÁN CHUYÊN ĐỀ – " + data["title"]] + ([data["subtitle"]] if data.get("subtitle") else []))
+    doc_title(doc, data, cfg,
+              ["GIÁO ÁN CHUYÊN ĐỀ – " + data["title"]] + ([data["subtitle"]] if data.get("subtitle") else []))
+    if data.get("student_line", True):
+        cd.student_line(doc)
     if data.get("objectives"):
         cd.boxed(doc, "Mục tiêu", data["objectives"])
     part1 = data.get("part1_title", "PHẦN I. LÝ THUYẾT VÀ CÁC DẠNG TOÁN")
@@ -452,16 +465,32 @@ def render_lesson_plan(doc, data, cfg, answers_mode):
     render_notes(doc, data, title="1. Kiến thức cần nhớ")
     render_theory(doc, data)
     if not any(s.get("problems") for s in data.get("sections", [])):
+        footer_note(doc, data)
         return  # giáo án chỉ có lý thuyết (chế độ A): không in Phần II/III rỗng
     cd.heading(doc, data.get("part2_title", "PHẦN II. HỆ THỐNG BÀI TẬP"), 1)
     render_sections(doc, data, heading_level=2)
+    footer_note(doc, data)
     if answers_mode == "inline":
-        render_answers(doc, data, title=data.get("part3_title", "PHẦN III. ĐÁP ÁN – HƯỚNG DẪN GIẢI"))
+        render_answers(doc, data,
+                       title=answers_heading(data, data.get("part3_title")
+                                             or "PHẦN III. ĐÁP ÁN – HƯỚNG DẪN GIẢI"))
 
 
 # ---------- main ----------
 
 REQUIRED = {"doc_type", "title", "sections"}
+
+# Khoá của bản 2.x không còn tác dụng: tài liệu cũ vẫn dựng được, chỉ cảnh báo một lần mỗi lệnh.
+DROPPED_KEYS = {
+    "subject_line": "v3 không in dòng môn — bỏ khoá này khỏi JSON",
+    "title_lines": "v3 dùng 'GIÁO ÁN CHUYÊN ĐỀ – <title>' — chuyển nội dung sang 'subtitle' hoặc mục I",
+}
+
+
+def warn_dropped_keys(data):
+    for key, how in DROPPED_KEYS.items():
+        if data.get(key):
+            print(f"[build] Bỏ qua khoá '{key}': {how}.", file=sys.stderr)
 
 
 def validate(data):
@@ -491,6 +520,7 @@ def main(argv):
     inp = Path(args[0])
     data = json.loads(inp.read_text(encoding="utf-8"))
     validate(data)
+    warn_dropped_keys(data)
     out = Path(args[1]) if len(args) > 1 else inp.with_suffix(".docx")
     cfg_path = None
     answers_mode = None
@@ -520,8 +550,7 @@ def main(argv):
         doc.save(out); written = [out]
         if answers_mode == "separate" and any(s.get("problems") for s in data.get("sections", [])):
             adoc = cd.base_doc(cfg, header)
-            render_answers(adoc, data, with_break=False,
-                           title=f"ĐÁP ÁN – {data['title']}")
+            render_answers(adoc, data, with_break=False, title=answers_heading(data))
             p = out.with_name(f"{out.stem}_DAP_AN{out.suffix}")
             adoc.save(p); written.append(p)
     for w in written:
