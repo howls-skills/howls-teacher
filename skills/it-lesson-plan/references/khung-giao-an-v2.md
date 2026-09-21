@@ -12,18 +12,22 @@ checklist từng học sinh · mục "phương pháp – phương tiện dạy h
 
 ---
 
-## 1. Bốn dòng tiêu đề
+## 1. Tiêu đề đầu trang
 
 ```
-CHUYÊN ĐỀ 5.1 — SCRATCH · SÂN KHẤU, CHUYỂN ĐỘNG & SỰ KIỆN     ← CHUYÊN ĐỀ <mã> — <PHẦN MỀM> · <CHƯƠNG>, viết hoa; mã lấy từ 0_Design
-GIÁO ÁN BÀI 1                                                  ← GIÁO ÁN BÀI <n>
-Khám phá sân khấu Scratch — Ra lệnh cho robot · Ba vùng màn hình · Kéo–ghép–xoá khối · Lưu .sb3
-                                                               ← tên bài — 3–5 keyword cách nhau ` · `
-90 phút · ~10 học sinh · SGK: Tin học 3 KNTT Bài 14 · Tin học 4 KNTT Bài 13–14
+GIÁO ÁN CHUYÊN ĐỀ – KHÁM PHÁ SÂN KHẤU SCRATCH
+Chuyên đề 5.1 · Scratch – Bài 1
 ```
+
+Tiêu đề trong file in ra đúng chuẩn S-14: `GIÁO ÁN CHUYÊN ĐỀ – <TÊN BÀI>`, dòng phụ `subtitle` (mã chuyên đề + phần mềm + số bài, ví dụ `Chuyên đề 5.1 · Scratch – Bài 1`). Dấu phân cách dùng en-dash `–` (U+2013) hoặc chấm giữa `·`, cấm dùng em-dash `—`.
+
+**Lưu ý quan trọng cho JSON:**
+- Khoá `"title"` trong JSON **chỉ ghi tên bài viết hoa** (ví dụ `"title": "KHÁM PHÁ SÂN KHẤU SCRATCH"`), **KHÔNG** chứa tiền tố "GIÁO ÁN CHUYÊN ĐỀ" vì engine `build_docx.py` tự thêm tiền tố này khi render `doc_type: "lesson_plan"`.
+- Khoá `"subtitle"` ghi mã chuyên đề + phần mềm + số bài (ví dụ `"subtitle": "Chuyên đề 5.1 · Scratch – Bài 1"`). Các thông tin về thời lượng, quy mô, bộ SGK (`90 phút · ~10 học sinh · SGK: …`) và các keyword của bài được chuyển vào Mục I (Mục tiêu).
+- **Bỏ hẳn `title_lines`** (khoá cũ bị engine bỏ qua và cảnh báo qua stderr).
+- **Bắt buộc `"student_line": false`**: Giáo án là bản kịch bản cho giáo viên cầm dạy, không phát cho học sinh nên không in dòng `Họ và tên … Lớp …` (chuẩn S-13).
 
 **Không ghi tên giáo viên ở đây.** Tên GV in ở header mọi trang, lấy từ config signature (`../howls-core/SKILL.md` §0).
-Không có bài SGK tương ứng thì bỏ hẳn cụm `SGK: …`, không ghi "không có".
 
 ## 2. I. MỤC TIÊU
 
@@ -84,7 +88,8 @@ Mỗi `Bước n — <việc>` là một heading level 2 + **một bảng 3 cộ
 
 | Khung | JSON |
 |---|---|
-| Loại tài liệu · 4 dòng tiêu đề | `"doc_type": "lesson_plan"` · `"title_lines": [4 chuỗi]` |
+| Loại tài liệu · tiêu đề · dòng phụ | `"doc_type": "lesson_plan"`, `"title": "<TÊN BÀI VIẾT HOA>"` (chỉ ghi tên bài, engine tự thêm tiền tố `GIÁO ÁN CHUYÊN ĐỀ – `), `"subtitle": "<Chuyên đề> · <Phần mềm> – Bài <n>"` |
+| Giáo án giáo viên (không chừa dòng họ tên) | `"student_line": false` (bắt buộc, kịch bản cho thầy) |
 | Bỏ heading "PHẦN I…" · bỏ "Kiến thức cần nhớ" | `"part1_title": ""` · `"notes": []` |
 | Không có phần bài tập ⇒ không sinh file `_DAP_AN` | `"sections": []` |
 | I / II / III | entry `theory[]` `level: 1` (có gạch chân) |
@@ -104,10 +109,10 @@ Tổng `widths` của mọi bảng ≈ **7,4 inch** (khổ A4 lề Narrow). Lệ
 Bản đầy đủ: `../assets/samples/giao_an_scratch.json`. Bộ khung tối thiểu:
 
 ```json
-{ "doc_type": "lesson_plan", "title": "Khám phá sân khấu Scratch",
-  "title_lines": ["CHUYÊN ĐỀ 5.1 — SCRATCH · SÂN KHẤU, CHUYỂN ĐỘNG & SỰ KIỆN", "GIÁO ÁN BÀI 1",
-                  "Khám phá sân khấu Scratch — Ra lệnh cho robot · Ba vùng màn hình · Lưu .sb3",
-                  "90 phút · ~10 học sinh · SGK: Tin học 3 KNTT Bài 14"],
+{ "doc_type": "lesson_plan",
+  "title": "KHÁM PHÁ SÂN KHẤU SCRATCH",
+  "subtitle": "Chuyên đề 5.1 · Scratch – Bài 1",
+  "student_line": false,
   "part1_title": "", "notes": [], "sections": [],
   "theory": [
     { "heading": "I. MỤC TIÊU", "level": 1,
@@ -147,7 +152,8 @@ Thụt lề trong chuỗi giữ nguyên khi in. Code dài quá 12 dòng ⇒ cắ
 
 ## 8. Checklist trước khi xuất
 
-- [ ] `title_lines` đủ 4 dòng, **không có tên giáo viên**; dòng 3 có 3–5 keyword.
+- [ ] `title` viết hoa chỉ chứa tên bài (ví dụ `"KHÁM PHÁ SÂN KHẤU SCRATCH"`), **không** chứa tiền tố `GIÁO ÁN CHUYÊN ĐỀ`; `subtitle` dạng `<Chuyên đề> · <Phần mềm> – Bài <n>`; không dùng `title_lines`.
+- [ ] Bắt buộc `"student_line": false` (không in dòng Họ tên/Lớp cho giáo án giáo viên).
 - [ ] `part1_title: ""`, `notes: []`, `sections: []` ⇒ build **không** sinh file `_DAP_AN.docx`.
 - [ ] Bảng mục tiêu: mọi dòng "Kiểm tra nhanh" quan sát được ngay; có dòng lưu file đúng tên `B<n>_<TenBai>_<HoTen>.<ext>`.
 - [ ] Box nối cầu đủ 4 ý TRƯỚC / BÀI NÀY / SAU / XA HƠN, lấy từ `0_Design` thật.
