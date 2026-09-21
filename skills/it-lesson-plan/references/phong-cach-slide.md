@@ -22,8 +22,9 @@ Slide 5–8 có thể gộp còn 3 bước nếu bài ngắn, nhưng tổng vẫ
 
 ## Quy tắc style
 
-- Font **Calibri** duy nhất cho mọi chữ. Ngoại lệ duy nhất: khối code (`code_card`)
-  dùng `CODE_FONT = "Courier New"` — có sẵn trên macOS lẫn Windows.
+- Font slide đọc từ config signature (`slide_font`, chuẩn S-12), mặc định **Montserrat** cho mọi chữ. Ngoại lệ duy nhất: khối code (`code_card`) dùng `CODE_FONT = "Courier New"` — có sẵn trên macOS lẫn Windows.
+  > [!WARNING]
+  > **Rủi ro thiếu font trên máy chiếu:** `python-pptx` không nhúng font vào tệp `.pptx`. Nếu máy chiếu hoặc máy tính ở phòng máy không cài sẵn font (như Montserrat), PowerPoint sẽ tự thay thế bằng font mặc định của hệ thống, có thể làm lệch lề hoặc nhảy dòng. Giáo viên có thể đổi `slide_font` trong config nếu muốn font có sẵn trên máy dạy hoặc cài font lên máy trình chiếu.
 - Nền sáng cho slide 2–11; riêng cover và tổng kết nền tối `DARKBG` + `d.cover(s)`
   vẽ thanh accent dọc mép trái.
 - **1 màu accent duy nhất** cho cả bộ slide = màu nhận diện phần mềm đang học
@@ -112,6 +113,6 @@ python scripts/check_pptx.py <thư mục bài>/2_SLIDE.pptx        # mặc đị
 python scripts/check_pptx.py file.pptx --slides 12
 ```
 
-Kiểm: đúng số slide · khổ 16:9 · font chỉ Calibri/Courier New · mọi slide trừ cover
+Kiểm: đúng số slide · khổ 16:9 · font slide theo config (mặc định Montserrat) / khối code Courier New · mọi slide trừ cover
 có footer `n/12` · không slide trống. Phải ra `KẾT QUẢ: OK` trước khi giao file.
 Sau đó vẫn mở PowerPoint thật xem lại tràn lề và dấu tiếng Việt.
