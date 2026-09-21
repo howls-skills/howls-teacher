@@ -23,7 +23,7 @@ description: Soạn bài tập tự luận Toán tiếng Việt (lớp 1–12 v�
 3. **Viết đề**: đủ dữ kiện, không thừa, một cách hiểu; lời văn có ngữ cảnh cụ thể; ý nhỏ `parts` a) b) c) tăng dần và ý sau dùng kết quả ý trước; `points` nếu là đề kiểm tra; `hint` cho bài thử thách (gợi hướng, không lộ bước then chốt).
 4. **Lời giải mẫu** đúng văn phong cấp: `math-knowledge/references/loi-giai/<cap>.md`. Trong JSON, `solution` là danh sách dòng; dòng phép tính bắt đầu bằng 2 khoảng trắng; kết `Đáp số:` (tiểu học) / `Vậy …` (THCS trở lên).
 5. **`check`** cho mọi bài có tính toán: lời văn = dãy phép tính `"a == b"`; phương trình = `"pt ; x=nghiệm"`; chứng minh thuần thì ghi lý do không có `check` trong báo cáo.
-6. Bài từ nguồn: giữ nguyên văn, `source: "mau"` + `source_ref`; chỉ thêm bài mới khi thiếu.
+6. **Nguồn theo 3 bậc**: bài từ tài liệu/đề mẫu thầy đưa — giữ nguyên văn, không đổi số liệu, `source: "mau"` + `source_ref`; thiếu thì lấy bài SGK — giữ dạng, cách hỏi, ngữ cảnh, **chỉ thay số liệu**, `source: "moi"` + `source_ref … (đã thay số)`; thiếu nữa mới tự soạn. Chi tiết: `../howls-core/references/nguyen-tac-ra-de.md` §1.
 
 Chi tiết (bảng đáp số đẹp, ví dụ leo 4 mức, ví dụ JSON tiểu học / THCS / THPT): `references/tu-luan.md`.
 

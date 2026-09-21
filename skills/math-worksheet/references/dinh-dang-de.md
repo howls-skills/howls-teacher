@@ -75,7 +75,7 @@ Ví dụ (lớp 9): `Câu 14. Phương trình x² − 5x + 6 = 0 có hai nghiệ
 
 Quy tắc chung cho mọi đề kiểm tra:
 - **Không ghi tên chương, tên bài, phạm vi kiến thức** trên đề (chỉ ghi trong file đáp án qua bảng phân bố nội dung). Đầu đề chỉ có: tên đề · Môn – Lớp – ĐỀ LẺ (Mã đề 01) · thời gian · dòng Họ tên/Lớp/Điểm. `subtitle` không được in ở `exam`.
-- **Ưu tiên tài liệu tham khảo**: câu lấy từ đề mẫu / SGK / đề năm trước trước, `source_ref` từng câu; chỉ tự soạn khi thiếu, và bài tự soạn **phải có preview được thầy duyệt** trước khi dựng file.
+- **Nguồn theo 3 bậc** (chi tiết: `../../howls-core/references/nguyen-tac-ra-de.md` §1): ① tài liệu thầy đưa (đề mẫu, đề năm trước, phiếu cũ) — giữ nguyên văn, `source: "mau"` + `source_ref` từng câu; ② bài SGK — giữ dạng, cách hỏi, ngữ cảnh, **chỉ thay số liệu**, `source: "moi"` + `source_ref … (đã thay số)`; ③ tự soạn, **phải có preview được thầy duyệt** trước khi dựng file. Hết bậc trên mới xuống bậc dưới.
 - **Trắc nghiệm** mở đầu bằng dòng (script tự sinh từ `points_each`): *Chọn chữ cái đứng trước câu trả lời đúng nhất (16 câu × 0,25 điểm = 4 điểm).*
 - **Tự luận** ghi điểm ngay ở nhãn: `Bài 1 (2đ): …`, kèm **dòng chấm** để học sinh làm (script tự sinh theo điểm: ≤1đ 4 dòng, 2đ 6 dòng, ≥3đ 8 dòng; đặt `space` để chỉnh). Bài cuối là câu chặn điểm 10.
 - **Mã đề**: mặc định 2 mã `["01","02"]` = ĐỀ LẺ / ĐỀ CHẴN; nhiều hơn khi thầy yêu cầu. Cùng bộ câu, độ khó tương đương (script chỉ xáo thứ tự câu trắc nghiệm và phương án; tự luận giữ nguyên thứ tự).
@@ -158,8 +158,9 @@ B. Bài tập
    Bài 1. ... (NB)             ← có thể ẩn nhãn mức độ khi in cho học sinh
    ...
    Bài 10. (Thử thách) ...
-C. Đáp án – Hướng dẫn giải     ← ngắt trang riêng, dành cho giáo viên/phụ huynh
 ```
+
+Đáp án – hướng dẫn giải ra **file riêng** `<tên>_DAP_AN.docx` (`"answers": "separate"`), dành cho giáo viên/phụ huynh; chỉ in chung một file (sau ngắt trang) khi thầy nói rõ muốn vậy.
 
 ## Thang chấm mặc định (tự luận, thang 10)
 

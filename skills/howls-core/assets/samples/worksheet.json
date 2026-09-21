@@ -5,6 +5,7 @@
   "grade": 5,
   "topic": "Tổng – tỉ",
   "show_levels": false,
+  "answers": "separate",
   "notes": [
     "Vẽ sơ đồ đoạn thẳng: số bé gồm a phần, số lớn gồm b phần bằng nhau.",
     "Tổng số phần bằng nhau: a + b (phần).",

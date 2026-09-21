@@ -77,15 +77,15 @@ câu có `fixed_options: true` (phương án tham chiếu nhau kiểu "Cả A v�
 Vì vậy khi soạn: chỉ cần **`answer` đúng với `options` đang viết**, không cần đếm A/B/C/D.
 Muốn tự kiểm sau khi build: đọc bảng đáp án trong file `_DAP_AN.docx`.
 
-## 5. Câu lấy từ đề mẫu / SGK
+## 5. Câu lấy từ tài liệu / đề mẫu / SGK
 
 | Việc | Cách làm |
 |---|---|
-| Nội dung | **Giữ nguyên văn** stem và cả 4 phương án — không sửa số, không "làm đẹp" câu chữ |
-| Ghi nguồn | `"source": "mau"` và `"source_ref": "<tên file/sách> – Câu N"` |
-| Lời giải | **Vẫn phải tự giải lại** và viết `solution`, `check` như câu mới |
+| Câu từ tài liệu, đề mẫu | **Giữ nguyên văn** stem và cả 4 phương án — không sửa số, không "làm đẹp" câu chữ. `"source": "mau"` và `"source_ref": "<tên file/sách> – Câu N"` |
+| Câu từ SGK | Giữ **dạng, cách hỏi, ngữ cảnh**; **chỉ thay số**, rồi **dựng lại cả 4 phương án** theo số mới (3 nhiễu vẫn là 3 lỗi thật của học sinh). `"source": "moi"` và `"source_ref": "SGK <bộ> <lớp> – tr. N – Bài X (đã thay số)"`. Thầy bảo giữ nguyên câu SGK ⇒ xử như câu đề mẫu |
+| Lời giải | **Vẫn phải tự giải lại** và viết `solution`, `check` như câu mới — kể cả câu SGK đã thay số |
 | Câu mẫu lỗi | Nếu giải ra **2 đáp án đúng**, **không đáp án nào đúng**, hoặc thiếu dữ kiện ⇒ **báo cho người dùng**, nêu rõ câu nào sai ở đâu. **Không tự sửa im lặng** |
-| Câu bổ sung | Câu tự soạn thêm dùng `"source": "moi"` để thầy phân biệt được |
+| Câu bổ sung | Thiếu mức độ hoặc thiếu dạng ⇒ lấy câu SGK thay số trước, tự soạn sau; cả hai dùng `"source": "moi"` |
 
 ## 6. Ma trận mức độ mẫu
 

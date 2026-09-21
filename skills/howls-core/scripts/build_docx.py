@@ -3,14 +3,17 @@
 """Dựng tài liệu .docx từ JSON (schema: ../references/schema.md).
 
 Dùng:
-  python build_docx.py input.json [output.docx] [--answers inline|separate|none]
+  python build_docx.py input.json [output.docx] [--answers separate|inline|none]
                        [--config path.json] [--no-header]
 
+Mặc định --answers separate: đáp án ra file <tên>_DAP_AN.docx riêng (bỏ qua khi tài liệu
+không có bài nào); inline => đáp án ở cuối chính file, sau ngắt trang.
+
 doc_type:
-  worksheet    -> phiếu bài tập: tiêu đề, Kiến thức cần nhớ, Bài tập, (ngắt trang) Đáp án
+  worksheet    -> phiếu bài tập: tiêu đề, Kiến thức cần nhớ, Bài tập; đáp án file riêng
   exam         -> đề kiểm tra: khối tiêu đề + mã đề; nhiều mã đề (exam_codes) => mỗi mã 1 file
-                  đề + 1 file đáp án gộp (mặc định --answers separate)
-  lesson_plan  -> giáo án chuyên đề 3 phần: I. Lý thuyết · II. Bài tập · III. Đáp án
+                  đề + 1 file đáp án gộp (luôn separate)
+  lesson_plan  -> giáo án chuyên đề: I. Lý thuyết · II. Bài tập; đáp án file riêng (inline => III. Đáp án)
 
 Kết quả: in ra đường dẫn các file đã ghi. Thoát khác 0 nếu JSON sai schema.
 """
@@ -496,7 +499,7 @@ def main(argv):
               file=sys.stderr)
     dt = data["doc_type"]
     if answers_mode is None:
-        answers_mode = data.get("answers") or ("separate" if dt == "exam" else cfg.get("answers_default", "inline"))
+        answers_mode = data.get("answers") or ("separate" if dt == "exam" else cfg.get("answers_default", "separate"))
     out.parent.mkdir(parents=True, exist_ok=True)
 
     if data.get("balance_mcq", True):
@@ -508,7 +511,7 @@ def main(argv):
         doc = cd.base_doc(cfg, header)
         (render_worksheet if dt == "worksheet" else render_lesson_plan)(doc, data, cfg, answers_mode)
         doc.save(out); written = [out]
-        if answers_mode == "separate":
+        if answers_mode == "separate" and any(s.get("problems") for s in data.get("sections", [])):
             adoc = cd.base_doc(cfg, header)
             render_answers(adoc, data, with_break=False,
                            title=f"ĐÁP ÁN – {data['title']}")

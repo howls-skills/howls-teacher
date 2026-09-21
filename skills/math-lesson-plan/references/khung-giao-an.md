@@ -1,7 +1,7 @@
 # Khung giáo án chuyên đề Toán
 
 Khung này rút từ các giáo án thật đang dùng (Tổng – Hiệu, Tổng – Tỉ, Tỉ số phần trăm, Chuyển động,
-Phép cộng – phép trừ STN lớp 6). Giáo án là **tài liệu tự chạy**: thầy phát ra, học sinh đọc lý thuyết → làm bài → tự đối chiếu đáp án.
+Phép cộng – phép trừ STN lớp 6). Giáo án là **tài liệu tự chạy**: thầy phát ra, học sinh đọc lý thuyết → làm bài; đáp án ở file riêng, thầy chủ động phát khi chữa.
 
 **Không có trong giáo án này** (quyết định của người dùng, không tự thêm): timeline theo phút · mục tiêu kiểu
 Bloom ("Sau bài học, HS có thể…") · khởi động/trò chơi · exit ticket · mục "phương pháp – phương tiện dạy
@@ -13,8 +13,8 @@ học" · rubric đánh giá.
 
 | Chế độ | Khi dùng | Sản phẩm | Độ dài |
 |---|---|---|---|
-| **A. GA lý thuyết + Phiếu** (mặc định) | Mọi yêu cầu thông thường: "giáo án", "giáo án và bài tập", "soạn bài N", "tài liệu dạy bài X" | 2 file: `GA_<Chu_de>_L<lop>.docx` (chỉ lý thuyết) + `Phieu_BT_<Chu_de>_L<lop>.docx` | GA **2–4 trang**; phiếu 4–6 trang đề + đáp án |
-| **B. GA đầy đủ 3 phần** | Người dùng nói rõ "giáo án đầy đủ", "có bài tập trong giáo án", "gộp một file", "ôn tập hè" | 1 file `GA_<Chu_de>_L<lop>.docx` (Lý thuyết – Bài tập – Đáp án) | **6–10 trang** |
+| **A. GA lý thuyết + Phiếu** (mặc định) | Mọi yêu cầu thông thường: "giáo án", "giáo án và bài tập", "soạn bài N", "tài liệu dạy bài X" | 3 file: `GA_<Chu_de>_L<lop>.docx` (chỉ lý thuyết) + `Phieu_BT_<Chu_de>_L<lop>.docx` (chỉ đề) + `Phieu_BT_<Chu_de>_L<lop>_DAP_AN.docx` | GA **2–4 trang**; phiếu **3–4 trang đề**; đáp án ở file riêng |
+| **B. GA đầy đủ một file** | Người dùng nói rõ "giáo án đầy đủ", "có bài tập trong giáo án", "gộp một file", "ôn tập hè" | 2 file: `GA_<Chu_de>_L<lop>.docx` (Lý thuyết – Bài tập) + `GA_<Chu_de>_L<lop>_DAP_AN.docx` | GA **4–7 trang**; đáp án ở file riêng |
 
 Chọn sai chế độ là lỗi hay gặp nhất: mặc định **luôn là A**; chế độ B chỉ khi có câu chữ ở cột "Khi dùng".
 
@@ -22,8 +22,8 @@ Chọn sai chế độ là lỗi hay gặp nhất: mặc định **luôn là A**
 
 ### 1.1 Giáo án (chỉ lý thuyết)
 
-`doc_type: lesson_plan`, `answers: "inline"`, **`sections: []`** — mảng rỗng để `build_docx.py` bỏ hẳn Phần II
-và Phần III; `part1_title` giữ nguyên văn "PHẦN I. LÝ THUYẾT VÀ CÁC DẠNG TOÁN ĐIỂN HÌNH".
+`doc_type: lesson_plan`, `answers: "separate"`, **`sections: []`** — mảng rỗng để `build_docx.py` bỏ hẳn phần bài
+tập và đáp án (không bài ⇒ không sinh file `_DAP_AN`); `part1_title` giữ nguyên văn "PHẦN I. LÝ THUYẾT VÀ CÁC DẠNG TOÁN ĐIỂN HÌNH".
 
 | Mục | Nội dung | Giới hạn |
 |---|---|---|
@@ -73,11 +73,11 @@ dài quá 4 trang là đã viết thừa — cắt ví dụ thứ hai, cắt bư
       ] } ] }
 ```
 
-Dòng bắt đầu bằng 2 khoảng trắng = phép tính (script thụt thêm). Dòng **Thử lại** chỉ có ở đây, không lặp lại trong đáp án phiếu.
+Dòng bắt đầu bằng 2 khoảng trắng = phép tính (script thụt thêm). Dòng **Thử lại** chỉ có ở đây, không lặp lại trong file đáp án của phiếu.
 
 ### 1.3 Phiếu bài tập đi kèm
 
-`doc_type: worksheet`, `answers: "inline"`, `problems_title: "B. BÀI TẬP"`, `footer_note: "--- Hết ---"`, `notes`
+`doc_type: worksheet`, `answers: "separate"` (⇒ `build_docx.py` tự sinh `Phieu_BT_…_DAP_AN.docx`), `problems_title: "B. BÀI TẬP"`, `footer_note: "--- Hết ---"`, `notes`
 3–4 ý lớn tóm lý thuyết, ý con `"  - …"`, mỗi dòng một ý (làm bài không cần cầm giáo án). Soạn theo `../../math-worksheet`.
 
 | Section | `kind` | Nội dung | Ghi chú |
@@ -88,9 +88,12 @@ Dòng bắt đầu bằng 2 khoảng trắng = phép tính (script thụt thêm)
 | `Dạng n*. Nâng cao (dành cho học sinh khá, giỏi)` | `essay` | 3–5 bài VD/VDC | Xếp **cuối cùng**; nhãn có dấu `*`; mỗi bài khó có `hint` |
 
 `Bài` đánh số **liên tục** qua mọi dạng (Bài 1 → Bài 26), `Câu` trắc nghiệm đếm riêng; tổng ~20–26 bài;
-`space`: 0 (làm vào vở); bài lấy từ nguồn giữ nguyên văn + `source_ref` từng ý.
+`space`: 0 (làm vào vở). **Nguồn bài theo 3 bậc, dùng hết bậc trên mới xuống bậc dưới, xét theo từng Dạng**:
+bài trong tài liệu thầy đưa (giữ nguyên văn, `source: "mau"` + `source_ref`) → bài SGK **chỉ thay số liệu**, giữ
+dạng · cách hỏi · ngữ cảnh (`source: "moi"` + `source_ref: "SGK … – tr. N – Bài X (đã thay số)"`, có `check`,
+đáp số đẹp) → tự soạn với ngữ cảnh cụ thể. Quy tắc đầy đủ: `../../howls-core/references/nguyen-tac-ra-de.md` §1.
 
-**Độ dài đáp án** — phần đáp án của phiếu **≤ ~1,5 lần** phần đề. Cụ thể:
+**Độ dài đáp án** — file `…_DAP_AN.docx` **≤ ~1,5 lần** phần đề. Cụ thể:
 
 - Dạng thuần tính toán (thực hiện phép tính, tính hợp lí): chỉ ghi **đáp số từng ý**, không chép lại đề.
 - Dạng tìm x: đủ các bước biến đổi kèm căn cứ trong ngoặc, **bỏ dòng "Thử lại"**.
@@ -106,9 +109,9 @@ Dòng bắt đầu bằng 2 khoảng trắng = phép tính (script thụt thêm)
 
 ---
 
-## 2. Chế độ B – GA đầy đủ 3 phần
+## 2. Chế độ B – GA đầy đủ một file
 
-### 2.1 Ba phần cố định
+### 2.1 Hai phần cố định trong file GA
 
 ```
 GIÁO ÁN CHUYÊN ĐỀ – <TÊN CHUYÊN ĐỀ VIẾT HOA>
@@ -120,14 +123,15 @@ PHẦN II. HỆ THỐNG BÀI TẬP
   A. TRẮC NGHIỆM (8–10 câu, Câu 1 → Câu 10)
   B. TỰ LUẬN: CẤP 1 – KHỞI ĐỘNG (Bài 1 → …) / CẤP 2 – VẬN DỤNG / CẤP 3 – VẬN DỤNG CAO (số chạy tiếp)
   C. BÀI TẬP VỀ NHÀ (số chạy tiếp)
-PHẦN III. ĐÁP ÁN – HƯỚNG DẪN GIẢI    (đúng thứ tự trên, ngắt trang riêng)
+
+→ ĐÁP ÁN – HƯỚNG DẪN GIẢI ra file riêng `GA_<Chu_de>_L<lop>_DAP_AN.docx` (`"answers": "separate"`), đúng thứ tự trên
 ```
 
-Tiêu đề phải viết **đúng nguyên văn** như trên. Trong JSON dùng `part1_title`/`part2_title`/`part3_title`
+Tiêu đề phải viết **đúng nguyên văn** như trên. Trong JSON dùng `part1_title`/`part2_title`
 chỉ khi chuyên đề đòi tên khác (hiếm).
 
-Độ dài mục tiêu **6–10 trang A4**: phần I 1,5–3 trang, phần II 2–4 trang, phần III 2–3 trang. Chuyên đề nhỏ
-(một dạng duy nhất, VD "Chia có dư") có thể còn 4–5 trang — đừng độn cho đủ.
+Độ dài mục tiêu **4–7 trang A4** cho file GA: phần I 1,5–3 trang, phần II 2–4 trang; file đáp án 2–3 trang.
+Chuyên đề nhỏ (một dạng duy nhất, VD "Chia có dư") có thể còn 3–4 trang — đừng độn cho đủ.
 
 ### 2.2 PHẦN I – Lý thuyết và các dạng toán
 
@@ -170,13 +174,15 @@ có bài, và không có bài nào ở Phần II không thuộc dạng nào — 
 `Câu` của trắc nghiệm đếm riêng. Đây là hành vi mặc định của `build_docx.py`; không đặt
 `"numbering": "restart"` trừ khi người dùng yêu cầu.
 
-**Tỉ lệ bài mẫu / bài mới**: có đề gốc thì giữ **60–70 % bài nguyên văn** (`"source": "mau"`) + **30–40 % tự
-soạn** (`"source": "moi"`) để lấp dạng còn thiếu; không có đề gốc thì 100 % `moi` (đáp án ghi "(bài bổ sung)").
+**Nguồn bài — 3 bậc, dùng hết bậc trên mới xuống bậc dưới, xét theo từng Dạng**: (1) bài trong tài liệu thầy đưa —
+nguyên văn, `"source": "mau"` + `source_ref`; (2) bài SGK — giữ dạng · cách hỏi · ngữ cảnh, **chỉ thay số liệu**,
+`"source": "moi"` + `source_ref: "SGK … – tr. N – Bài X (đã thay số)"`; (3) tự soạn (`"source": "moi"`, đáp án ghi
+"(bài bổ sung)"). Không ép tỉ lệ; quy tắc đầy đủ: `../../howls-core/references/nguyen-tac-ra-de.md` §1.
 `space`: 0 cho mọi bài (làm vào vở), chỉ đặt khi thầy yêu cầu chừa chỗ.
 
-### 2.4 PHẦN III – Đáp án – Hướng dẫn giải
+### 2.4 File đáp án – Hướng dẫn giải
 
-- Ngắt trang trước phần III (`"answers": "inline"` làm sẵn).
+- `"answers": "separate"` ⇒ `build_docx.py` tự sinh `GA_<Chu_de>_L<lop>_DAP_AN.docx`; file GA không chứa đáp án.
 - Trắc nghiệm: bảng ngang `Câu | 1 | 2 | …` + dòng `Đáp án | A | D | C | …`, rồi 1 dòng giải thích cho câu có bẫy.
 - Tự luận: giữ nguyên tiêu đề CẤP 1 / CẤP 2 / CẤP 3 / BÀI TẬP VỀ NHÀ, mỗi bài mở đầu
   `Bài N. Hướng dẫn giải:` rồi lời giải đầy đủ, kết bằng `Đáp số: …`.
@@ -231,12 +237,13 @@ soạn** (`"source": "moi"`) để lấp dạng còn thiếu; không có đề g
 - [ ] Section Dạng **trùng số, trùng tên** với giáo án; mỗi dạng ≥ 2 bài; tổng ~20–26 bài.
 - [ ] Dạng mở rộng có `page_break_before: true`; dạng nâng cao `Dạng n*.` xếp cuối, bài khó có `hint`.
 - [ ] `problems_title: "B. BÀI TẬP"`; `Bài` chạy liên tục, không nhảy cóc, không lặp.
-- [ ] Bài từ nguồn có `source_ref`; mọi bài tính toán có `check`; `math_verify.py check-json` sạch.
-- [ ] Đáp án: dạng tính toán chỉ ghi đáp số, tìm x không có "Thử lại"; đáp án ≤ ~1,5 lần đề.
+- [ ] Nguồn đúng thứ tự 3 bậc: tài liệu (nguyên văn) → SGK **thay số** (`source_ref` có "(đã thay số)") → tự soạn; mọi bài tính toán có `check`; `math_verify.py check-json` sạch.
+- [ ] `answers: "separate"`; file `Phieu_BT_…_DAP_AN.docx` có sinh ra, đủ đáp án cho **mọi** câu/bài, cùng thứ tự và cùng số với đề.
+- [ ] Đáp án: dạng tính toán chỉ ghi đáp số, tìm x không có "Thử lại"; file đáp án ≤ ~1,5 lần phần đề.
 
 **Chế độ B**
 
-- [ ] Đủ 3 phần, tiêu đề đúng nguyên văn; tổng 6–10 trang A4; mỗi Dạng đủ 4 mục (mục Lỗi theo bộ ba).
+- [ ] File GA đủ PHẦN I + PHẦN II, tiêu đề đúng nguyên văn; 4–7 trang A4; mỗi Dạng đủ 4 mục (mục Lỗi theo bộ ba).
 - [ ] Mỗi Dạng có dòng "Luyện tập tương ứng", số bài trỏ tới có thật; mỗi dạng ở ≥ 2 trong 3 cấp.
 - [ ] Trắc nghiệm 8–10 câu; ba cấp mỗi cấp 4–6 bài; bài về nhà 5–10 bài, không có dạng chưa dạy.
-- [ ] Phần III đủ đáp án cho **mọi** câu/bài, cùng thứ tự; mọi bài tính toán có `check`.
+- [ ] `answers: "separate"`; file `GA_…_DAP_AN.docx` đủ đáp án cho **mọi** câu/bài, cùng thứ tự; mọi bài tính toán có `check`.

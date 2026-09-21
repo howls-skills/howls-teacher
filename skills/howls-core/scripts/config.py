@@ -31,7 +31,7 @@ DEFAULTS = {
     "font": "Times New Roman",
     "font_size": 12,
     "margin_cm": 1.27,
-    "answers_default": "inline",   # inline | separate  (đề kiểm tra luôn separate)
+    "answers_default": "separate",  # separate = đáp án ra file _DAP_AN.docx riêng (mặc định) | inline
 }
 
 USER_CONFIG = Path.home() / ".config" / "howls" / "config.json"

@@ -2,6 +2,16 @@
 
 Format theo [Keep a Changelog](https://keepachangelog.com), version theo [Semantic Versioning](https://semver.org).
 
+## [1.3.0] - 2026-09-21
+
+### Changed
+- **Thứ tự ưu tiên nguồn bài tập** (giáo án, phiếu, trắc nghiệm, tự luận): bài trong tài liệu thầy đưa (giữ nguyên văn) → bài SGK nhưng **thay số liệu**, giữ dạng + cách hỏi + ngữ cảnh (`source: "moi"`, `source_ref` có hậu tố `(đã thay số)`) → tự soạn. Trước đây bài SGK được chép nguyên văn cùng bậc với tài liệu tham khảo. Thầy nói rõ "giữ nguyên bài SGK" thì vẫn giữ nguyên.
+- **Đáp án mặc định ở file riêng** `<tên>_DAP_AN.docx` cho phiếu bài tập và giáo án (cả chế độ A lẫn chế độ B — giáo án đầy đủ chỉ còn Phần I + II); trước đây chỉ đề kiểm tra tách file. `answers_default` mặc định đổi từ `inline` sang `separate`. Muốn như cũ: nói "đáp án chung file", đặt `"answers": "inline"` trong JSON hoặc `answers_default: "inline"` trong `howls.config.json`.
+- `build_docx.py`: tài liệu không có bài nào (giáo án chỉ lý thuyết) không sinh file đáp án rỗng.
+
+### Fixed
+- `check_docx.py` đọc `answers_default` trong config giống `build_docx.py`; trước đây config `separate` vẫn bị đòi phần ĐÁP ÁN ở cuối file.
+
 ## [1.2.1] - 2026-09-09
 
 ### Added

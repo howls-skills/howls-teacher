@@ -20,7 +20,7 @@ Một file JSON = một tài liệu. Viết nội dung vào JSON rồi chạy
 | `theory` | | Chỉ `lesson_plan`: các khối lý thuyết/dạng toán (xem dưới) |
 | `objectives` | | Chỉ `lesson_plan`: 2–4 dòng mục tiêu, in trong khung |
 | `sections` | ✔ | Danh sách phần bài tập (xem dưới) |
-| `answers` | | `inline` (đáp án cuối tài liệu, sau ngắt trang – mặc định phiếu/giáo án) · `separate` (file `_DAP_AN.docx` riêng – mặc định đề kiểm tra) · `none` |
+| `answers` | | `separate` (đáp án ra file `_DAP_AN.docx` riêng – **mặc định mọi loại tài liệu**) · `inline` (đáp án cuối tài liệu, sau ngắt trang – chỉ khi thầy muốn đáp án chung file) · `none` |
 | `footer_note` | | Dòng cuối, VD `--- Hết ---` |
 | `time_minutes` | | Đề kiểm tra: thời gian làm bài |
 | `subject_line` | | Đề kiểm tra: `Môn: Toán – Lớp 6` |
@@ -52,7 +52,7 @@ Số thứ tự: `Bài` cho essay/fill, `Câu` cho mcq/truefalse; mỗi loại �
 | `text` ✔ | Đề bài. Hỗ trợ `**đậm**`, `*nghiêng*`. Ký hiệu: `×`, `:`, `−`, `3,5`, `12.000 đồng`, `cm²`, `∈`, `≤` |
 | `level` | `NB` · `TH` · `VD` · `VDC` (hoặc viết đầy đủ) |
 | `source` | `mau` = lấy nguyên văn từ đề mẫu / SGK · `moi` = tự soạn |
-| `source_ref` | Vị trí ở tài liệu gốc, in trong đáp án "(nguồn: …)": `"BT Tổng tỉ.docx – Bài 3"`, `"SGK Toán 5 KNTT tập 2, tr. 12, Bài 2"`. Quy ước `<Tên nguồn> – <mục> – <bài/ý>`: `"Bai 4 (Toan_6/Tai_lieu) – Dạng 2 – Bài 1 ý 3"`, `"Phân dạng Toán 6 T1 (CĐOT) – Bài 4 – Mục C – Câu 16"`; bài ghép nhiều nguồn nối bằng "; ". Bắt buộc với mọi bài `source: "mau"` — thầy cần tra lại tài liệu gốc khi chữa |
+| `source_ref` | Vị trí ở tài liệu gốc, in trong đáp án "(nguồn: …)": `"BT Tổng tỉ.docx – Bài 3"`, `"SGK Toán 5 KNTT tập 2, tr. 12, Bài 2"`. Quy ước `<Tên nguồn> – <mục> – <bài/ý>`: `"Bai 4 (Toan_6/Tai_lieu) – Dạng 2 – Bài 1 ý 3"`, `"Phân dạng Toán 6 T1 (CĐOT) – Bài 4 – Mục C – Câu 16"`; bài ghép nhiều nguồn nối bằng "; ". Bài SGK thay số thêm hậu tố `(đã thay số)`: `"SGK Toán 6 KNTT tập 1 – tr. 17 – Bài 1.21 (đã thay số)"`. Bắt buộc với mọi bài `source: "mau"` — thầy cần tra lại tài liệu gốc khi chữa |
 | `unit` | Bài/chủ đề gốc (đề kiểm tra: dùng cho bảng "Phân bố nội dung") |
 | `parts` | `["a) …", "b) …"]` các ý nhỏ, in thụt vào |
 | `hint` | Gợi ý in nghiêng dưới đề (bài thử thách) |

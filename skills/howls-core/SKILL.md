@@ -25,13 +25,14 @@ explore → draft → check answers → approval → artifact → verify
 ```
 
 1. **Explore — hiểu yêu cầu và nguồn.** Chốt: loại tài liệu (`worksheet` / `exam` / `lesson_plan`), cấp/lớp, chủ đề, số bài, dạng câu (trắc nghiệm / tự luận / cả hai), có đề mẫu hay tài liệu tham khảo không (file, ảnh, thư mục, SGK PDF). Đọc reference môn để biết học sinh đã học gì. Có nguồn ⇒ trích bằng `scripts/extract_text.py` (tự khôi phục công thức MathType/WMF trong .docx cũ; stderr báo số công thức giải mã được), phân loại nguồn theo `references/nguyen-tac-ra-de.md` mục 1 (**SGK = chuẩn tuyệt đối**, tài liệu tham khảo phải kiểm lại). Nguồn lớn hoặc nhiều file ⇒ ghi bản trích đã sạch vào `_build/nguon_<chu_de>.md` cạnh JSON (công thức đã khôi phục, lỗi phát hiện trong nguồn, quy ước `source_ref`) để mọi agent soạn dùng chung. Chỉ hỏi khi thiếu thứ không đoán được; gộp thành một câu hỏi.
-2. **Draft — soạn JSON** theo `references/schema.md`. Bài từ nguồn giữ nguyên văn + `source_ref`; bài tự soạn có ngữ cảnh cụ thể; mọi bài có tính toán có `check`.
+2. **Draft — soạn JSON** theo `references/schema.md`. Nguồn bài tập theo 3 bậc (`references/nguyen-tac-ra-de.md` §1): tài liệu thầy đưa giữ nguyên văn + `source_ref` → bài SGK giữ dạng, chỉ thay số liệu → tự soạn có ngữ cảnh cụ thể. Mọi bài có tính toán có `check`.
 3. **Check answers** — chạy script kiểm chứng của môn (Toán: `../math-solver-grader/scripts/math_verify.py check-json`). FAIL ⇒ sửa đề/lời giải, không sửa `check`. Rồi tự chấm `references/rubric-tu-cham.csv`.
 4. **Approval — trình bản nháp, chờ duyệt.** Trước khi dựng file, đưa trong chat một bản tóm tắt: cấu trúc tài liệu, danh sách bài (số thứ tự · nguồn · mức độ · đáp số ngắn), điểm cần thầy quyết (bài mẫu có lỗi, giả định đã chọn). Chờ người dùng "OK" hoặc sửa. Bỏ qua bước này chỉ khi người dùng đã nói "làm luôn / không cần hỏi" hoặc đang chạy tự động không có người trả lời — khi đó ghi rõ trong báo cáo là chưa duyệt. Lý do: sửa JSON sau khi duyệt rẻ hơn nhiều lần dựng lại file; thầy muốn nhìn danh sách bài trước khi có file.
 5. **Artifact — dựng file.**
    ```bash
-   python scripts/build_docx.py out.json out.docx        # [--answers inline|separate|none] [--config path]
+   python scripts/build_docx.py out.json out.docx        # [--answers separate|inline|none] [--config path]
    ```
+   Mặc định `separate`: đáp án ra file `<tên>_DAP_AN.docx` riêng; `inline` chỉ khi thầy muốn đáp án chung file.
 6. **Verify — kiểm file và báo cáo.** `python scripts/check_docx.py out.docx --json out.json`; rồi `scripts/export_pdf.sh out.docx` (macOS có Word) và đọc PDF để soát bố cục: số trang từng phần, ngắt trang đúng chỗ, không trang trống nửa chừng. Báo: đường dẫn docx + pdf, số trang, số bài (nguồn / mới), kết quả check-json, những gì chưa duyệt. Không xuất được PDF ⇒ nhắc mở bằng Word thật. Để JSON cạnh docx để sửa lại được; sửa lại vòng sau ⇒ copy JSON cũ vào `_build/v1/` trước.
 
 Ít bài (≤ 5) hoặc người dùng chỉ hỏi nhanh ⇒ trả lời trong chat, không cần file.

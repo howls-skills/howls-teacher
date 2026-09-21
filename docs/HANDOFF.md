@@ -39,6 +39,7 @@ Grader (subagent opus) tự giải lại mọi bài: toán đúng 100% ở mọi
 5. Feedback vòng 2 về **đề kiểm tra** (đã làm): 3 loại đề — 15' (chỉ TN, NB–TH, bài vừa học), 45' (TN 16×0,25 = 4đ + TL 6đ, 1–2 chương gần, **câu chặn điểm 10**), định kỳ (format hiện hành, cả kì/nửa kì); **ưu tiên tài liệu tham khảo**, bài tự soạn phải có preview được duyệt; mặc định **2 mã 01 (lẻ) / 02 (chẵn)**, độ khó tương đương; tự luận có **dòng chấm `……`** để làm bài và ghi điểm `Bài 1 (2đ):`; **không ghi tên chương/bài/phạm vi** trên đề; TN có dòng "Chọn chữ cái đứng trước câu trả lời đúng nhất (16 câu × 0,25 điểm = 4 điểm)".
 
 6. Phiên 2 (2026-09-08): đổi tên toàn bộ `calcifer` → `howls`; **cài skill mặc định scope project** (`./.claude/skills`, agent claude-code), `-g` mới user-level; **config mặc định scope project** (`./howls.config.json`), `~/.config/howls/config.json` chỉ là fallback; tên GV/brand luôn lấy từ config, không hard-code.
+7. Phiên 2026-09-21 (1.3.0): **thứ tự nguồn bài tập** = tài liệu thầy đưa (giữ nguyên văn) → bài SGK **thay số** → tự soạn (thay cho "ưu tiên tài liệu tham khảo" gộp chung ở mục 5); **đáp án luôn file riêng** `_DAP_AN.docx` cho cả phiếu và giáo án (mục 2: giáo án đầy đủ chỉ còn Phần I + II trong file, đáp án tách ra; mặc định vẫn là giáo án lý thuyết + phiếu riêng từ 1.2.0).
 
 ## 4. Việc đang dở / bước tiếp theo
 

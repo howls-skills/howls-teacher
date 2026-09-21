@@ -5,7 +5,7 @@
   "grade": 6,
   "subject": "Toán",
   "part1_title": "PHẦN I. LÝ THUYẾT VÀ CÁC DẠNG TOÁN ĐIỂN HÌNH",
-  "answers": "inline",
+  "answers": "separate",
   "notes": [
     "**Phép cộng:** a + b = c, trong đó a và b là **số hạng**, c là **tổng**; **phép trừ:** a − b = c, trong đó a là **số bị trừ**, b là **số trừ**, c là **hiệu**.",
     "**Tính chất:** giao hoán a + b = b + a; kết hợp (a + b) + c = a + (b + c); cộng với số 0: a + 0 = a.",

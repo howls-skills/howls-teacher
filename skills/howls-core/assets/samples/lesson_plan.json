@@ -3,6 +3,7 @@
   "title": "TÌM HAI SỐ KHI BIẾT HIỆU VÀ TỈ SỐ",
   "subtitle": "Toán lớp 5 – Ôn tập hè",
   "grade": 5,
+  "answers": "separate",
   "notes": [
     "Vẽ sơ đồ đoạn thẳng: số bé a phần, số lớn b phần (b > a).",
     "Hiệu số phần bằng nhau: b − a (phần).",

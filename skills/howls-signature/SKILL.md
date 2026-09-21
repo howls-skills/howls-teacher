@@ -29,7 +29,7 @@ Script: `../howls-core/scripts/config.py` — đường dẫn tương đối t�
 | font, phông chữ | `font` | mặc định Times New Roman |
 | cỡ chữ | `font_size` | số, mặc định 12 |
 | lề, canh lề | `margin_cm` | số cm, mặc định 1.27 |
-| đáp án chung file / tách file | `answers_default` | `inline` hoặc `separate` |
+| đáp án chung file / tách file | `answers_default` | `separate` (mặc định, đáp án ra file `_DAP_AN.docx` riêng) hoặc `inline` |
 
 ## Quy tắc
 

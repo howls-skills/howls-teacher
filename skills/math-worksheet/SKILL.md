@@ -15,10 +15,10 @@ description: 'Dùng khi soạn hoặc chỉnh sửa phiếu bài tập, BTVN, đ
 | Loại | "phiếu / bài tập / BTVN / đề cương" → `worksheet`; "đề kiểm tra / khảo sát / thi" → `exam` |
 | Dạng câu | Phiếu: tự luận (thêm trắc nghiệm nếu người dùng nói). Đề kiểm tra theo `references/dinh-dang-de.md` mục "Ba loại đề": **15'** chỉ TN NB–TH bài vừa học; **45'** TN 16×0,25 + TL 6đ, 1–2 chương gần, có câu chặn điểm 10; **định kỳ** theo format hiện hành cả kì/nửa kì; THPT theo đề tốt nghiệp 2025 |
 | Số bài | Phiếu 10 bài, 4 NB – 3 TH – 2 VD – 1 VDC, tăng dần, bài cuối có `hint` |
-| Đáp án | Phiếu: inline sau ngắt trang; đề: file riêng `_DAP_AN.docx` |
+| Đáp án | File riêng `_DAP_AN.docx` cho cả phiếu lẫn đề (`"answers": "separate"`); chỉ để `inline` khi thầy nói rõ muốn đáp án chung file |
 | Mã đề | Đề kiểm tra: mặc định 2 mã 01 (lẻ) / 02 (chẵn), nhiều hơn nếu được yêu cầu — cùng bộ câu, độ khó tương đương, chỉ xáo TN |
 | Đầu trang | Phiếu: một tiêu đề căn giữa (`title`), không brand, không họ tên, không chừa dòng. Đề kiểm tra: tên đề · Môn – Lớp – ĐỀ LẺ (Mã đề 01) · thời gian · Họ tên/Điểm; **không ghi tên chương/bài/phạm vi**; tự luận `Bài 1 (2đ):` + dòng chấm; TN có dòng "Chọn chữ cái … (N câu × p điểm = X điểm)" — script tự lo khi có `points`/`points_each` |
-| Nguồn | **Ưu tiên tài liệu tham khảo** thầy đưa (đề mẫu, SGK, đề năm trước): trích, giữ nguyên văn, `source_ref` từng bài; chỉ tự soạn khi thiếu — bài tự soạn **bắt buộc trình preview để thầy duyệt** (bỏ qua chỉ khi thầy nói rõ làm luôn) |
+| Nguồn | **3 bậc, hết bậc trên mới xuống bậc dưới** (chi tiết: `../howls-core/references/nguyen-tac-ra-de.md` §1): ① tài liệu thầy đưa (đề mẫu, phiếu cũ, tài liệu tham khảo) — giữ nguyên văn, `source: "mau"` + `source_ref`; ② bài SGK — giữ dạng, cách hỏi, ngữ cảnh, **chỉ thay số liệu**, `source: "moi"` + `source_ref: "SGK … – tr. N – Bài X (đã thay số)"`; ③ tự soạn — ngữ cảnh cụ thể, **bắt buộc trình preview để thầy duyệt** (bỏ qua chỉ khi thầy nói rõ làm luôn). Thầy bảo giữ nguyên bài SGK ⇒ coi là bậc ① |
 
 Chỉ hỏi khi thiếu thứ không đoán được; gộp thành một câu.
 
@@ -35,16 +35,17 @@ Chỉ hỏi khi thiếu thứ không đoán được; gộp thành một câu.
 python ../math-solver-grader/scripts/math_verify.py check-json phieu.json
 ```
 
-FAIL ⇒ giải lại bài đó, sửa đề hoặc lời giải, không sửa `check`. Rà `../howls-core/references/rubric-tu-cham.csv`. Rồi trình bản nháp trong chat: cấu trúc + bảng bài (số · nguồn · mức · đáp số) + điểm cần thầy quyết; chờ OK trừ khi được bảo làm luôn.
+FAIL ⇒ giải lại bài đó, sửa đề hoặc lời giải, không sửa `check`. Rà `../howls-core/references/rubric-tu-cham.csv`. Rồi trình bản nháp trong chat: cấu trúc + bảng bài (số · nguồn `TL`/`SGK-đổi số`/`mới` · mức · đáp số) + điểm cần thầy quyết; chờ OK trừ khi được bảo làm luôn.
 
 ## Dựng file (artifact → verify)
 
 ```bash
 python ../howls-core/scripts/build_docx.py phieu.json Phieu_BT_<chu_de>_L<lop>.docx
 python ../howls-core/scripts/check_docx.py Phieu_BT_<chu_de>_L<lop>.docx --json phieu.json
+python ../howls-core/scripts/check_docx.py Phieu_BT_<chu_de>_L<lop>_DAP_AN.docx --json phieu.json
 ```
 
-Đề nhiều mã: `exam_codes` ⇒ `_DE_01`, `_DE_02`, `_DAP_AN` (bảng đáp án từng mã, `scoring`, phân bố nội dung từ `unit`). Báo cáo: file, số bài nguồn/mới, kết quả verify, đã duyệt hay chưa; nhắc mở Word thật.
+Đề nhiều mã: `exam_codes` ⇒ `_DE_01`, `_DE_02`, `_DAP_AN` (bảng đáp án từng mã, `scoring`, phân bố nội dung từ `unit`). Báo cáo: các file (kể cả `_DAP_AN.docx`), số bài theo bậc nguồn (tài liệu / SGK đổi số / tự soạn), kết quả verify, đã duyệt hay chưa; nhắc mở Word thật.
 
 ## Việc liên quan
 

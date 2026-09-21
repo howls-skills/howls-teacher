@@ -11,8 +11,8 @@ D6,Đáp án,Có câu kết luận,"Dòng cuối mỗi lời giải đúng mẫu
 N1,Ngữ cảnh,Bài tự soạn có ngữ cảnh thật,"Mỗi bài source moi có tên nhân vật Việt + địa điểm cụ thể (trường, chợ, quãng đường, tỉnh) + số liệu đời thường",all
 N2,Ngữ cảnh,Không dùng nhân vật trừu tượng,"Không xuất hiện ""một người"", ""một số"", ""một cửa hàng"", ""bạn A"" trong bài tự soạn; bài source mau giữ nguyên văn thì không tính",all
 N3,Ngữ cảnh,Số liệu hợp lý,"Giá cả, vận tốc, tuổi, khối lượng nằm trong khoảng đời thực (xe máy 40–60 km/giờ, quyển vở 8.000–15.000 đồng); không có tuổi âm hay tỉ số phần trăm vô lý",all
-M1,Đề mẫu,Giữ nguyên văn bài mẫu,"Bài source mau trùng từng chữ với đề người dùng đưa: không đổi số liệu, không đổi tên nhân vật, không viết lại cho hay hơn",all
-M2,Đề mẫu,Chỉ thêm bài khi thiếu,"Chỉ sinh bài source moi khi đề mẫu không đủ số bài hoặc thiếu một mức độ; đã đủ thì không thêm",all
+M1,Đề mẫu,Giữ nguyên văn bài mẫu,"Bài source mau trùng từng chữ với đề người dùng đưa: không đổi số liệu, không đổi tên nhân vật, không viết lại cho hay hơn; bài SGK thay số không thuộc diện này (source moi)",all
+M2,Đề mẫu,Chỉ thêm bài khi thiếu,"Chỉ sinh bài source moi khi đề mẫu không đủ số bài hoặc thiếu một mức độ; khi thiếu thì lấy bài SGK thay số trước, hết mới tự soạn",all
 M3,Đề mẫu,Vị trí bài mới,"Bài mới đặt sau bài mẫu cùng mức độ, không chen vào giữa dãy bài mẫu và không làm đổi số thứ tự bài mẫu",all
 M4,Đề mẫu,Ghi rõ nguồn,"Phần đáp án ghi ""(bài bổ sung)"" cho mỗi bài source moi; giữ show_source = true trừ khi người dùng yêu cầu tắt",all
 T1,Trắc nghiệm,Đúng một đáp án đúng,"Đủ 4 phương án A B C D, đúng một phương án đúng; ba phương án còn lại sai rõ ràng, không có hai phương án cùng đúng",mcq
@@ -21,7 +21,7 @@ T3,Trắc nghiệm,Phân bố đáp án gần đều,"Trong cả đề, số câ
 T4,Trắc nghiệm,Không dùng phương án gộp,"Không xuất hiện ""Tất cả các đáp án trên"", ""Không có đáp án nào"", ""Cả A và B"" trừ khi đề mẫu vốn có",mcq
 K1,Kết cấu,Đủ số bài,"Số bài bằng đúng số người dùng yêu cầu; không yêu cầu thì phiếu 8–12 bài, đề kiểm tra theo cấu trúc trong dinh-dang-de.md",all
 K2,Kết cấu,Độ khó tăng dần,"Thứ tự bài theo NB rồi TH, VD, VDC; tỉ lệ xấp xỉ 4–3–2–1 trên 10 bài; không có bài VDC đứng trước bài NB",all
-K3,Kết cấu,Đáp án tách khỏi đề,"answers = inline thì đáp án nằm sau ngắt trang; đề kiểm tra dùng separate (file _DAP_AN.docx riêng)",all
+K3,Kết cấu,Đáp án tách khỏi đề,"Mặc định answers = separate cho mọi loại tài liệu (đáp án ra file _DAP_AN.docx riêng); chỉ dùng inline khi người dùng muốn đáp án chung file, khi đó đáp án nằm sau ngắt trang",all
 K4,Kết cấu,Không lộ đáp án trong đề,"Phần đề không chứa kết quả hay hướng dẫn giải chi tiết; trường hint chỉ định hướng cách nghĩ, không nêu phép tính",all
 K5,Kết cấu,Thời gian làm bài đủ,"time_minutes phù hợp: lớp 1–3 là 40 phút, lớp 4–5 là 40–60, lớp 6–9 là 60–90; ước 1,5–2 phút mỗi câu trắc nghiệm và 5–8 phút mỗi bài tự luận",exam
 K6,Kết cấu,Chừa đủ chỗ làm bài,"Trường space đủ dòng cho học sinh viết: tiểu học 4–7 dòng tùy số bước; THCS để 0 nếu học sinh làm vào vở",worksheet
@@ -29,11 +29,12 @@ S1,Signature,Header đúng config,"Tên giáo viên và brand lấy từ config.
 S2,Signature,Tiêu đề và mã đề đúng,"title, subtitle, subject_line khớp lớp và chủ đề; đề nhiều mã thì mỗi file mang đúng mã của nó và đáp án gộp đủ các mã",all
 G1,Giáo án,Mỗi dạng đủ 4 phần,"Mỗi khối theory level 3 có đủ: Nhận dạng, Các bước, Ví dụ mẫu có lời giải, Lỗi thường gặp",lesson_plan
 G2,Giáo án,Bài tập map với lý thuyết,"Mỗi dạng ở phần I có ít nhất 2 bài tương ứng ở phần II; không có bài thuộc dạng chưa dạy trong phần I",lesson_plan
-G3,Giáo án,Đáp án đúng thứ tự,"Phần III đánh số đáp án trùng khớp và liên tục với số bài ở phần II, không nhảy số và không thiếu bài",lesson_plan
+G3,Giáo án,Đáp án đúng thứ tự,"File đáp án riêng (hoặc phần III khi answers = inline) đánh số đáp án trùng khớp và liên tục với số bài ở phần II, không nhảy số và không thiếu bài",lesson_plan
 M5,Đề mẫu,Có source_ref,"Mọi bài source=mau có source_ref ghi tên tài liệu + số bài/trang để thầy tra lại; đáp án in ""(nguồn: …)""",all
 K7,Kết cấu,Tối giản phần đầu,"Phiếu/giáo án: một tiêu đề căn giữa, không brand, không dòng họ tên (trừ đề kiểm tra); không chừa dòng trống trừ khi được yêu cầu",worksheet
 W1,Quy trình,Đã duyệt bản nháp,"Trước khi dựng docx đã trình bản nháp (danh sách bài + đáp số) và được người dùng đồng ý, hoặc người dùng đã nói làm luôn / không thể hỏi (chạy tự động) và điều đó được ghi trong báo cáo",all
 W2,Nguồn,Tin SGK - kiểm tài liệu khác,"Kiến thức/định nghĩa lấy theo SGK; bài lấy từ tài liệu tham khảo đã được giải lại + check; mâu thuẫn với SGK được báo cho người dùng, không chép theo",all
+W3,Nguồn,Thứ tự nguồn 3 bậc,"Xét theo từng dạng/mức: dùng hết bài trong tài liệu thầy đưa (giữ nguyên văn) rồi mới đến bài SGK thay số (source moi + source_ref có ""(đã thay số)""), hết mới tự soạn",all
 T5,Trắc nghiệm,Giải thích nhiễu theo nội dung,"Lời giải MCQ không dùng chữ cái A/B/C/D để chỉ phương án (script hoán vị phương án theo mã đề); viết ""Phương án 0,45 giờ sai: …""; build_docx không in cảnh báo [build] về chữ cái",mcq
 E1,Đề kiểm tra,Đúng loại đề,"15 phút: chỉ TN, NB–TH, bài vừa học; 45 phút: TN 16×0,25 + TL 6đ, 1–2 chương gần; định kỳ: theo format hiện hành, cả kì/nửa kì — xem dinh-dang-de.md",exam
 E2,Đề kiểm tra,Không lộ phạm vi,"Trên đề không có tên chương/bài/phạm vi kiến thức (không subtitle); chỉ file đáp án có bảng phân bố nội dung",exam

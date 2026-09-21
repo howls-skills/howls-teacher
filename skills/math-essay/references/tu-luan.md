@@ -78,14 +78,14 @@ Trong một phiếu 10 bài, không xếp 4 bài leo thang cạnh nhau (học si
 - Trong JSON: `parts` là danh sách chuỗi `["a) …", "b) …"]`; `points` ghi ở **cấp bài** (tổng), còn điểm từng ý nêu trong `solution` hoặc trong `scoring` của đề.
 - Nếu ý b) không cần kết quả ý a) ⇒ tách thành hai bài riêng.
 
-## 5. Bài lấy từ đề mẫu / SGK
+## 5. Bài lấy từ tài liệu / đề mẫu / SGK
 
 | Việc | Cách làm |
 |---|---|
-| Nội dung | Giữ **nguyên văn** đề, kể cả cách diễn đạt cũ; không đổi số liệu |
-| Ghi nguồn | `"source": "mau"` + `"source_ref": "<tên file/sách> – Bài N"` |
-| Bổ sung | Chỉ soạn thêm khi đề mẫu **thiếu** mức độ hoặc thiếu dạng so với yêu cầu; bài tự soạn để `"source": "moi"` |
-| Lời giải | Luôn tự giải lại và viết `solution` + `check`, kể cả bài mẫu |
+| Bài từ tài liệu, đề mẫu | Giữ **nguyên văn** đề, kể cả cách diễn đạt cũ; **không đổi số liệu**. `"source": "mau"` + `"source_ref": "<tên file/sách> – Bài N"` |
+| Bài từ SGK | Giữ **dạng, cách hỏi, ngữ cảnh**; **chỉ thay số liệu**, tính trước để đáp số đẹp. `"source": "moi"` + `"source_ref": "SGK <bộ> <lớp> – tr. N – Bài X (đã thay số)"`. Thầy bảo giữ nguyên bài SGK ⇒ xử như bài đề mẫu |
+| Bổ sung khi thiếu | Thiếu mức độ hoặc thiếu dạng ⇒ lấy bài SGK thay số trước, tự soạn sau; bài tự soạn để `"source": "moi"` |
+| Lời giải | Luôn tự giải lại và viết `solution` + `check`, kể cả bài mẫu và bài SGK đã thay số |
 | Đề mẫu sai | Thiếu dữ kiện, số liệu vô lý, kết quả không đẹp ⇒ **báo lại**, không tự sửa im lặng |
 
 ## 6. Lời giải mẫu (`solution`)

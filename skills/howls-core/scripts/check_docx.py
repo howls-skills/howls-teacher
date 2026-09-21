@@ -9,7 +9,7 @@ Kiểm tra:
   - header chứa tên giáo viên trong config (nếu đã cấu hình)
   - font Times New Roman (hoặc font trong config) ở style Normal
   - nếu có --json: số "Bài N." / "Câu N." trong phần đề khớp số bài trong JSON,
-    và có phần đáp án (trừ khi answers = none/separate)
+    và có phần đáp án khi answers = inline (mặc định separate => đáp án ở file _DAP_AN.docx riêng)
 Thoát 0 nếu OK, 1 nếu có lỗi. In từng dòng OK/FAIL.
 """
 import json
@@ -64,7 +64,8 @@ def main(argv):
         data = json.loads(Path(opt["--json"]).read_text(encoding="utf-8"))
         n_bai = sum(len(s.get("problems", [])) for s in data["sections"] if s.get("kind", "essay") in ("essay", "fill"))
         n_cau = sum(len(s.get("problems", [])) for s in data["sections"] if s.get("kind") in ("mcq", "truefalse"))
-        answers = data.get("answers") or ("separate" if data["doc_type"] == "exam" else "inline")
+        answers = data.get("answers") or ("separate" if data["doc_type"] == "exam"
+                                          else cfg.get("answers_default", "separate"))
         has_key = bool(re.search(r"ĐÁP ÁN", text))
         # phần đề = trước tiêu đề đáp án (nếu đáp án inline)
         de = text.split("ĐÁP ÁN")[0] if has_key else text

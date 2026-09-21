@@ -12,17 +12,18 @@ Bộ skill cho Claude Code (và mọi agent hỗ trợ [Agent Skills](https://ag
 | `math-mcq` | Kỹ thuật soạn câu trắc nghiệm (4 phương án, đúng/sai, trả lời ngắn; nhiễu = lỗi thật; cân bằng A/B/C/D) |
 | `math-essay` | Kỹ thuật soạn bài tự luận (tính trước ra đề sau, ngữ cảnh, leo thang độ khó, lời giải mẫu) |
 | `math-worksheet` | Lắp ráp phiếu bài tập, BTVN, đề kiểm tra (nhiều mã đề), đề cương |
-| `math-lesson-plan` | Giáo án chuyên đề 3 phần (Lý thuyết & dạng toán · Bài tập 3 cấp · Đáp án), phân hóa 3 mức |
+| `math-lesson-plan` | Giáo án lý thuyết xúc tích + phiếu bài tập riêng theo từng Dạng (hoặc giáo án đầy đủ Lý thuyết · Bài tập 3 cấp khi yêu cầu), đáp án file riêng, phân hóa 3 mức |
 | `math-solver-grader` | Giải bài đúng cấp, `math_verify.py` kiểm chứng đáp án (kể cả đáp án in sẵn của tài liệu tham khảo), chấm bài từ ảnh, chẩn đoán bước sai đầu tiên, nhận xét phụ huynh |
 
 Điểm khác các skill soạn bài chung chung:
-- **Giữ nguyên đề mẫu** khi bạn đưa file/ảnh: chỉ soạn thêm khi thiếu, bài thêm được đánh dấu "(bài bổ sung)" trong đáp án.
+- **Thứ tự nguồn bài tập**: bài trong tài liệu bạn đưa (giữ nguyên văn) → bài SGK nhưng **thay số** → tự soạn; bài thêm được đánh dấu "(bài bổ sung)" trong đáp án.
+- **Đáp án luôn ở file riêng** `_DAP_AN.docx` (phiếu, giáo án, đề kiểm tra) — in đề cho học sinh không phải cắt tay; muốn chung file thì nói rõ hoặc đặt `answers_default: "inline"`.
 - **Bài tự soạn có ngữ cảnh cụ thể** (tên, địa danh, giá cả, vận tốc thật) — không "một người đi từ A đến B".
 - **Không vượt lớp**: bản đồ chương trình từng lớp ghi rõ "đã học / chưa học".
 - **Đáp án kiểm chứng bằng máy** trước khi dựng file; sai thì sửa đề chứ không sửa đáp án.
 - **Signature của bạn** (tên GV trên header) cấu hình một lần; tài liệu chỉ có một tiêu đề căn giữa, không rườm rà.
 - **Có bước duyệt**: Claude trình danh sách bài + đáp số trong chat, bạn OK rồi mới dựng file.
-- **Tin SGK, kiểm tài liệu khác**: bài lấy từ nguồn ghi rõ `(nguồn: … – Bài N)` trong đáp án; tài liệu tham khảo được giải lại trước khi dùng.
+- **Tin SGK, kiểm tài liệu khác**: bài lấy từ nguồn ghi rõ `(nguồn: … – Bài N)` trong đáp án, bài SGK thay số ghi thêm `(đã thay số)`; tài liệu tham khảo được giải lại trước khi dùng.
 
 ## Cài đặt
 

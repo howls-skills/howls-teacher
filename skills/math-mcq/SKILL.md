@@ -1,6 +1,6 @@
 ---
 name: math-mcq
-description: Soạn câu hỏi trắc nghiệm Toán tiếng Việt đúng chuẩn đề Việt Nam (lớp 1–12 và đại học đại cương) — trắc nghiệm 4 phương án một đáp án, đúng/sai 4 ý, trả lời ngắn; phương án nhiễu là lỗi thật của học sinh; cân bằng đáp án A/B/C/D; lấy câu từ đề mẫu/SGK giữ nguyên nội dung; lời giải ghi vì sao nhiễu sai. Dùng skill này khi người dùng nhắc "trắc nghiệm", "câu hỏi 4 đáp án", "đúng sai", "trả lời ngắn", "ma trận đề", "phương án nhiễu", "ngân hàng câu hỏi", "câu hỏi kiểm tra nhanh", hoặc khi math-worksheet / math-lesson-plan cần phần trắc nghiệm. Không dùng cho bài tự luận (math-essay) hay để lắp cả tài liệu (math-worksheet).
+description: Soạn câu hỏi trắc nghiệm Toán tiếng Việt đúng chuẩn đề Việt Nam (lớp 1–12 và đại học đại cương) — trắc nghiệm 4 phương án một đáp án, đúng/sai 4 ý, trả lời ngắn; phương án nhiễu là lỗi thật của học sinh; cân bằng đáp án A/B/C/D; lấy câu từ tài liệu/đề mẫu giữ nguyên nội dung, câu SGK thì giữ dạng và chỉ thay số; lời giải ghi vì sao nhiễu sai. Dùng skill này khi người dùng nhắc "trắc nghiệm", "câu hỏi 4 đáp án", "đúng sai", "trả lời ngắn", "ma trận đề", "phương án nhiễu", "ngân hàng câu hỏi", "câu hỏi kiểm tra nhanh", hoặc khi math-worksheet / math-lesson-plan cần phần trắc nghiệm. Không dùng cho bài tự luận (math-essay) hay để lắp cả tài liệu (math-worksheet).
 ---
 
 # math-mcq — soạn câu trắc nghiệm Toán
@@ -13,7 +13,7 @@ description: Soạn câu hỏi trắc nghiệm Toán tiếng Việt đúng chu�
 - **Đáp án đúng** đã tính trước, đẹp theo cấp, có `check`.
 - **Ba phương án nhiễu = ba lỗi có tên** (quên đổi đơn vị, cộng thay trừ số phần, sai dấu chuyển vế, quên điều kiện, dùng công thức dạng khác…). Trong `solution` ghi vì sao từng nhiễu sai — thầy dùng để chữa bài. Nhiễu cùng loại, cùng đơn vị, độ dài tương đương; số thì xếp tăng dần; không "tất cả/không có đáp án trên".
 - **Phân bố A/B/C/D**: không phải lo khi viết — `build_docx.py` tự hoán vị phương án để rải đều (kể cả câu mẫu), trừ câu `fixed_options: true` (ví dụ phương án "Cả A và B").
-- **Câu từ đề mẫu / SGK**: giữ nguyên stem và nội dung phương án, `source: "mau"` + `source_ref`; vẫn giải lại và `check`; câu mẫu có 2 đáp án đúng hoặc không có đáp án ⇒ báo ở bước approval, không tự sửa.
+- **Nguồn theo 3 bậc** (chi tiết: `../howls-core/references/nguyen-tac-ra-de.md` §1): ① câu từ tài liệu/đề mẫu thầy đưa — giữ nguyên stem và 4 phương án, `source: "mau"` + `source_ref`; ② câu SGK — giữ dạng, cách hỏi, ngữ cảnh, **chỉ thay số**, rồi **dựng lại 4 phương án** (nhiễu = lỗi thật theo số mới), `source: "moi"` + `source_ref … (đã thay số)`; ③ tự soạn. Bậc nào cũng tự giải lại và `check`; câu mẫu có 2 đáp án đúng hoặc không có đáp án ⇒ báo ở bước approval, không tự sửa.
 
 Chi tiết kỹ thuật (bảng lỗi → nhiễu theo dạng, ba định dạng theo cấp, ma trận mức độ, ví dụ JSON): `references/trac-nghiem.md`.
 

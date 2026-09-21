@@ -6,12 +6,27 @@ Người dùng thường chỉ vào nguồn: SGK (PDF), phiếu năm trước, �
 
 | Nguồn | Độ tin | Cách dùng |
 |---|---|---|
-| **SGK hiện hành** (Kết nối tri thức, Chân trời, Cánh diều) và SGV | **Chuẩn tuyệt đối** về định nghĩa, thuật ngữ, ký hiệu, phạm vi kiến thức của lớp, cách trình bày | Khi tài liệu khác mâu thuẫn với SGK ⇒ theo SGK. Bài lấy từ SGK: `source: "mau"`, `source_ref: "SGK Toán 5 KNTT tập 2, tr. 12, Bài 2"` |
+| **SGK hiện hành** (Kết nối tri thức, Chân trời, Cánh diều) và SGV | **Chuẩn tuyệt đối** về định nghĩa, thuật ngữ, ký hiệu, phạm vi kiến thức của lớp, cách trình bày | Khi tài liệu khác mâu thuẫn với SGK ⇒ theo SGK. Bài lấy từ SGK: giữ dạng và ngữ cảnh, **thay số liệu**; `source: "moi"`, `source_ref: "SGK Toán 5 KNTT tập 2, tr. 12, Bài 2 (đã thay số)"` |
 | Đề/phiếu của chính thầy (năm trước, lớp khác) | Cao — nhưng vẫn giải lại | Giữ nguyên văn; `source_ref: "<tên file> – Bài N"`; đáp án cũ nếu có thì đối chiếu |
 | Tài liệu tham khảo ngoài (sách bài tập, đề sưu tầm, tài liệu mua, web) | **Phải kiểm** | Trước khi đưa vào: giải lại + `check`; đối chiếu kiến thức có vượt lớp / lệch thuật ngữ SGK không; câu có 2 đáp án đúng, số liệu vô lý, đáp án in sẵn sai ⇒ **báo người dùng**, không chép theo và không sửa im lặng |
 | Ảnh chụp đề / vở | Trung bình (OCR bằng mắt) | Chép lại đề bằng chữ, đưa người dùng xác nhận đọc đúng trước khi làm tiếp |
 
-Quy trình explore nguồn: (1) `python scripts/extract_text.py <file>` cho docx/pdf/txt, ảnh đọc bằng Read; thư mục nhiều file ⇒ liệt kê và chọn theo yêu cầu; (2) tóm tắt nguồn có gì (số bài, dạng, mức, phần nào đọc không được); (3) đối chiếu với chương trình môn (reference `<mon>-knowledge`); (4) ghi lại mọi điểm nghi ngờ để nêu ở bước approval. Việc "phân tích – tổng hợp – xây dựng" từ nguồn nghĩa là: dạng toán, thuật ngữ, thứ tự và mức độ lấy theo nguồn; số liệu và ngữ cảnh mới chỉ khi được phép.
+Quy trình explore nguồn: (1) `python scripts/extract_text.py <file>` cho docx/pdf/txt, ảnh đọc bằng Read; thư mục nhiều file ⇒ liệt kê và chọn theo yêu cầu; (2) tóm tắt nguồn có gì (số bài, dạng, mức, phần nào đọc không được); (3) đối chiếu với chương trình môn (reference `<mon>-knowledge`); (4) ghi lại mọi điểm nghi ngờ để nêu ở bước approval. Việc "phân tích – tổng hợp – xây dựng" từ nguồn nghĩa là: dạng toán, thuật ngữ, thứ tự và mức độ lấy theo nguồn; số liệu và ngữ cảnh mới chỉ khi được phép — trừ bài lấy từ SGK, luôn thay số (xem dưới).
+
+### Thứ tự ưu tiên nguồn bài tập
+
+Dùng hết bậc trên mới xuống bậc dưới, xét theo **từng Dạng / từng mức độ** (không phải cả tài liệu).
+
+| Bậc | Nguồn | Cách dùng | JSON |
+|---|---|---|---|
+| 1 | Tài liệu thầy đưa (đề mẫu, phiếu cũ, sách tham khảo) | Giữ **nguyên văn** (tài liệu ngoài vẫn giải lại + `check`) | `source: "mau"` + `source_ref` |
+| 2 | Bài trong SGK | Giữ dạng, cách hỏi, ngữ cảnh; **chỉ thay số liệu**, tính trước để đáp số đẹp, có `check` | `source: "moi"` + `source_ref: "SGK … – tr. N – Bài X (đã thay số)"` |
+| 3 | Tự soạn | Ngữ cảnh cụ thể (mục 3); preview cho thầy duyệt trước khi dựng file | `source: "moi"` |
+
+- Ngoại lệ: thầy nói rõ "giữ nguyên bài SGK" hoặc đưa chính trang SGK làm đề mẫu ⇒ coi như bậc 1 (lời thầy thắng).
+- SGK vẫn là **chuẩn tuyệt đối về lý thuyết** (định nghĩa, ký hiệu, phạm vi) — thay số chỉ áp cho bài tập.
+- Câu trắc nghiệm SGK thay số ⇒ dựng lại phương án nhiễu theo số mới (nhiễu = lỗi thật).
+- Bảng approval ghi bậc nguồn của từng bài: `TL` / `SGK-đổi số` / `mới`.
 
 ## 2. Bám đề mẫu khi người dùng đưa mẫu
 
@@ -23,7 +38,7 @@ Ba chế độ, chọn theo lời người dùng, mặc định là **giữ nguy
 | "bám sát", "tương tự", "cùng dạng" | **bám sát** | Giữ dạng, cấu trúc, mức độ; đổi số liệu và ngữ cảnh. `source: "moi"` (có thể ghi `source_ref` là bài gốc để thầy đối chiếu) |
 | "tự ra", "soạn mới", không có mẫu | **tự do** | Soạn theo reference môn |
 
-- Chỉ khi **mẫu ít hơn số cần** mới soạn thêm; bài thêm đặt **sau** các bài mẫu cùng mức, `source: "moi"` ⇒ đáp án in "(bài bổ sung)".
+- Chỉ khi **mẫu ít hơn số cần** mới bổ sung: lấy bài SGK thay số (bậc 2) trước, hết mới tự soạn (bậc 3); bài thêm đặt **sau** các bài mẫu cùng mức, `source: "moi"` ⇒ đáp án in "(bài bổ sung)".
 - Câu trắc nghiệm mẫu: giữ stem và nội dung phương án; script tự hoán vị vị trí phương án để đáp án rải đều A/B/C/D (thầy yêu cầu), trừ câu đặt `fixed_options`.
 - Trong báo cáo ghi rõ: "Giữ nguyên N bài từ <nguồn>, bổ sung M bài mới (Bài x–y)".
 
