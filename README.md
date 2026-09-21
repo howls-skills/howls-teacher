@@ -1,28 +1,28 @@
 # howls-teacher-skills
 
-Bộ skill cho Claude Code (và mọi agent hỗ trợ [Agent Skills](https://agentskills.io)) để **soạn giáo án, phiếu bài tập, đề kiểm tra môn Toán tiếng Việt lớp 1–12 (và đại cương)** cho lớp học thêm: đúng chương trình GDPT 2018, đúng văn phong "Bài giải / Đáp số", đáp án được kiểm chứng bằng SymPy, xuất `.docx` in được ngay với signature của giáo viên. Từ 1.4.0 có thêm skill **Tin học** `it-lesson-plan`: soạn trọn bộ 5 tài liệu cho một buổi dạy 90 phút (giáo án, slide `.pptx`, gói sản phẩm mẫu `.zip`, đề luyện, phiếu bài tập).
+Bộ skill cho Claude Code (và mọi agent hỗ trợ [Agent Skills](https://agentskills.io)) để **soạn giáo án, phiếu bài tập, đề kiểm tra môn Toán tiếng Việt lớp 1–12 (và đại cương)** cho lớp học thêm: đúng chương trình GDPT 2018, đúng văn phong "Bài giải / Đáp số", đáp án được kiểm chứng bằng SymPy, xuất `.docx` in được ngay với signature của giáo viên. Từ 1.4.0 có thêm skill **Tin học** `it-lesson-plan`: soạn trọn bộ 7 file tài liệu cho một buổi dạy 90 phút (giáo án, slide `.pptx`, gói sản phẩm mẫu `.zip`, đề luyện + đáp án riêng, phiếu bài tập + đáp án riêng).
 
 ## Các skill
 
 | Skill | Việc |
 |---|---|
-| `howls-core` | Lõi mọi môn: quy trình explore → draft → check → approval → artifact → verify, config signature, quy cách `.docx`, schema JSON, script dựng/kiểm tra, nguyên tắc nguồn (tin SGK, kiểm tài liệu tham khảo), bám đề mẫu, ngữ cảnh cụ thể, rubric |
-| `howls-signature` | Đặt/đổi chữ ký giáo viên bằng chat (tên trên header, tên lớp, Zalo, chân trang, font, lề; project hoặc global) — không cần chạy lệnh |
+| `howls-core` | Lõi mọi môn: quy trình explore → draft → check → approval → artifact → verify, config signature, bảng form chuẩn S-1…S-18 (`skills/howls-core/references/quy-cach-tai-lieu.md`), quy cách `.docx`, schema JSON, script dựng/kiểm tra, nguyên tắc nguồn (tin SGK, kiểm tài liệu tham khảo), bám đề mẫu, ngữ cảnh cụ thể, rubric |
+| `howls-signature` | Đặt/đổi chữ ký giáo viên bằng chat (tên trên header docx, cover slide pptx, README zip, tên lớp, Zalo, chân trang, font docx, font slide `slide_font` mặc định Montserrat, lề; project hoặc global) — không cần chạy lệnh |
 | `math-knowledge` | Kho kiến thức Toán: chương trình theo cấp (tiểu học · THCS · THPT · đại học), dạng toán theo mạch (số học–đại số · hình học · giải tích · thống kê–xác suất), cách trình bày lời giải từng cấp, ngân hàng ngữ cảnh |
 | `math-mcq` | Kỹ thuật soạn câu trắc nghiệm (4 phương án, đúng/sai, trả lời ngắn; nhiễu = lỗi thật; cân bằng A/B/C/D) |
 | `math-essay` | Kỹ thuật soạn bài tự luận (tính trước ra đề sau, ngữ cảnh, leo thang độ khó, lời giải mẫu) |
 | `math-worksheet` | Lắp ráp phiếu bài tập, BTVN, đề kiểm tra (nhiều mã đề), đề cương |
 | `math-lesson-plan` | Giáo án lý thuyết xúc tích + phiếu bài tập riêng theo từng Dạng (hoặc giáo án đầy đủ Lý thuyết · Bài tập 3 cấp khi yêu cầu), đáp án file riêng, phân hóa 3 mức |
 | `math-solver-grader` | Giải bài đúng cấp, `math_verify.py` kiểm chứng đáp án (kể cả đáp án in sẵn của tài liệu tham khảo), chấm bài từ ảnh, chẩn đoán bước sai đầu tiên, nhận xét phụ huynh |
-| `it-lesson-plan` | Tin học (Scratch, Python, Excel, PowerPoint, Word…): bộ 5 tài liệu mỗi buổi 90 phút — giáo án 3–4 trang (Mục tiêu + Nối cầu · Tiến trình · Demo từng bước), slide 12 trang, gói sản phẩm `.zip` (đáp án mẫu + template trống + README), đề luyện 16 trắc nghiệm + 3 bài thực hành, phiếu 10 bài dễ → khó; đọc khung chương trình từ `0_Design/` của dự án |
+| `it-lesson-plan` | Tin học (Scratch, Python, Excel, PowerPoint, Word…): bộ 7 file tài liệu mỗi buổi 90 phút — giáo án 3–4 trang (1 dòng tiêu đề; Mục tiêu + Nối cầu · Tiến trình · Demo từng bước), slide 12 trang (font `slide_font`, mặc định Montserrat), gói sản phẩm `.zip` (đáp án mẫu + template trống + README có tên GV), đề luyện 16 trắc nghiệm + 3 bài thực hành + đáp án riêng (`4_DE_LUYEN.docx`, `4_DE_LUYEN_DAP_AN.docx`), phiếu 10 bài dễ → khó + đáp án riêng (`5_PHIEU_BT.docx`, `5_PHIEU_BT_DAP_AN.docx`); đọc khung chương trình từ `0_Design/` của dự án |
 
 Điểm khác các skill soạn bài chung chung:
 - **Thứ tự nguồn bài tập**: bài trong tài liệu bạn đưa (giữ nguyên văn) → bài SGK nhưng **thay số** → tự soạn; bài thêm được đánh dấu "(bài bổ sung)" trong đáp án.
-- **Đáp án luôn ở file riêng** `_DAP_AN.docx` (phiếu, giáo án, đề kiểm tra) — in đề cho học sinh không phải cắt tay; muốn chung file thì nói rõ hoặc đặt `answers_default: "inline"`.
+- **Đáp án luôn ở file riêng** `_DAP_AN.docx` (phiếu bài tập, đề kiểm tra / đề luyện theo chuẩn S-15 trong `skills/howls-core/references/quy-cach-tai-lieu.md`) — in đề cho học sinh không phải cắt tay. Cả Toán và Tin đều mặc định tách file (bộ Tin chuẩn 7 file gồm 2 file đáp án riêng `4_DE_LUYEN_DAP_AN.docx` và `5_PHIEU_BT_DAP_AN.docx`); muốn chung file thì nói rõ hoặc đặt `answers_default: "inline"`.
 - **Bài tự soạn có ngữ cảnh cụ thể** (tên, địa danh, giá cả, vận tốc thật) — không "một người đi từ A đến B".
 - **Không vượt lớp**: bản đồ chương trình từng lớp ghi rõ "đã học / chưa học".
 - **Đáp án kiểm chứng bằng máy** trước khi dựng file; sai thì sửa đề chứ không sửa đáp án.
-- **Signature của bạn** (tên GV trên header) cấu hình một lần; tài liệu chỉ có một tiêu đề căn giữa, không rườm rà.
+- **Signature của bạn** (tên GV trên header docx, cover slide pptx, README trong zip) cấu hình một lần; tài liệu tuân thủ bảng form chuẩn thống nhất S-1…S-18 (`skills/howls-core/references/quy-cach-tai-lieu.md`), chỉ có một tiêu đề căn giữa, không rườm rà.
 - **Có bước duyệt**: Claude trình danh sách bài + đáp số trong chat, bạn OK rồi mới dựng file.
 - **Tin SGK, kiểm tài liệu khác**: bài lấy từ nguồn ghi rõ `(nguồn: … – Bài N)` trong đáp án, bài SGK thay số ghi thêm `(đã thay số)`; tài liệu tham khảo được giải lại trước khi dùng.
 
