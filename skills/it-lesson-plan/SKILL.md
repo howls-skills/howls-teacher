@@ -92,7 +92,7 @@ Artifact sinh bằng script/JSON — sửa nguồn trong `_build/` rồi build l
 
 | File | Đọc khi |
 |---|---|
-| `references/khung-bo-5.md` | Bắt đầu một bài mới — chuẩn 5 file, cây thư mục, quy ước tên, mẫu đầu script |
+| `references/khung-bo-5.md` | Bắt đầu một bài mới — chuẩn 7 file, cây thư mục, quy ước tên, mẫu đầu script |
 | `references/khung-giao-an-v2.md` | Soạn `b<n>_giaoan.json` — khung I/II/III, ánh xạ JSON, checklist |
 | `references/khung-de-phieu.md` | Soạn `b<n>_deluyen.json` và `b<n>_phieubt.json` |
 | `references/phong-cach-slide.md` | Viết `b<n>_slide.py` — 12 slide, màu accent theo phần mềm |
