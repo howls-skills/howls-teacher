@@ -156,4 +156,4 @@ Thụt lề trong chuỗi giữ nguyên khi in. Code dài quá 12 dòng ⇒ cắ
 - [ ] Mỗi bước demo là một bảng 3 cột, cột Kết quả không trống; có mục Lỗi thường gặp và Đề bài thực hành.
 - [ ] Tổng `widths` mỗi bảng ≈ 7,4.
 - [ ] Mọi khối/hàm/thao tác xuất hiện ở `4_DE_LUYEN.docx` và `5_PHIEU_BT.docx` đều đã dạy ở phần III.
-- [ ] Xuất PDF soát: **3–4 trang**, không bảng nào tràn lề, không trang trống nửa chừng.
+- [ ] Thầy mở Word soát: **3–4 trang**, không bảng nào tràn lề, không trang trống nửa chừng.

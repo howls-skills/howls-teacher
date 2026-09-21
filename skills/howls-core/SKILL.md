@@ -33,7 +33,7 @@ explore → draft → check answers → approval → artifact → verify
    python scripts/build_docx.py out.json out.docx        # [--answers separate|inline|none] [--config path]
    ```
    Mặc định `separate`: đáp án ra file `<tên>_DAP_AN.docx` riêng; `inline` chỉ khi thầy muốn đáp án chung file.
-6. **Verify — kiểm file và báo cáo.** `python scripts/check_docx.py out.docx --json out.json`; rồi `scripts/export_pdf.sh out.docx` (macOS có Word) và đọc PDF để soát bố cục: số trang từng phần, ngắt trang đúng chỗ, không trang trống nửa chừng. Báo: đường dẫn docx + pdf, số trang, số bài (nguồn / mới), kết quả check-json, những gì chưa duyệt. Không xuất được PDF ⇒ nhắc mở bằng Word thật. Để JSON cạnh docx để sửa lại được; sửa lại vòng sau ⇒ copy JSON cũ vào `_build/v1/` trước.
+6. **Verify — kiểm file và báo cáo.** `python scripts/check_docx.py out.docx --json out.json`. **Không xuất PDF để verify.** Báo: đường dẫn docx, số bài (nguồn / mới), kết quả check-json, những gì chưa duyệt; luôn nhắc thầy mở bằng Word thật để soát bố cục: số trang từng phần, ngắt trang đúng chỗ, không trang trống nửa chừng. Để JSON cạnh docx để sửa lại được; sửa lại vòng sau ⇒ copy JSON cũ vào `_build/v1/` trước.
 
 Ít bài (≤ 5) hoặc người dùng chỉ hỏi nhanh ⇒ trả lời trong chat, không cần file.
 
@@ -56,7 +56,7 @@ explore → draft → check answers → approval → artifact → verify
 | `scripts/check_docx.py out.docx --json in.json` | Không highlight/nền màu, header đúng, số trang, số bài khớp, có đáp án |
 | `scripts/extract_text.py file` | Trích text đề mẫu / SGK docx, pdf, txt (ảnh: dùng Read); .docx có công thức MathType (OLE + ảnh WMF) được giải mã thành text qua `wmf_text.py` |
 | `scripts/wmf_text.py a.wmf` | Giải mã riêng một ảnh WMF MathType (debug) |
-| `scripts/export_pdf.sh out.docx [out.pdf]` | Xuất PDF bằng Microsoft Word qua AppleScript (macOS), không quit Word; exit 2 nếu không có Word |
+| `scripts/export_pdf.sh out.docx [out.pdf]` | Chỉ chạy khi thầy yêu cầu bản PDF — không thuộc bước verify. Xuất PDF bằng Microsoft Word qua AppleScript (macOS), không quit Word; exit 2 nếu không có Word |
 | `scripts/howls_docx.py` | Thư viện python-docx khi cần bố cục đặc biệt — import và dùng `base_doc(cfg)` để giữ signature và quy cách |
 
 Phụ thuộc: `python-docx`, `sympy`, `pypdf`; cài bằng `install.sh` ở gốc repo.

@@ -50,10 +50,10 @@ cho HS. Đừng "sửa cho đồng bộ" với `math-*`.
    python $B/b1_sanpham.py        # → $BAI/3_SAN_PHAM.zip
    ```
 6. **Verify.** `check_docx.py` cho **cả ba** .docx · `scripts/check_pptx.py $BAI/2_SLIDE.pptx` (đúng 12 slide,
-   16:9, font Calibri, footer n/12) · mở `3_SAN_PHAM.zip` đếm file (đáp án mẫu + template + README.txt) ·
-   `../howls-core/scripts/export_pdf.sh $BAI/1_GIAO_AN.docx` rồi soát PDF: **3–4 trang**, bảng không tràn lề,
-   không trang trống nửa chừng. Báo cáo xong luôn nhắc thầy **mở Word / PowerPoint / Scratch / Excel thật** để
-   soát thẩm mỹ và font tiếng Việt — script không thay được mắt người.
+   16:9, font Calibri, footer n/12) · mở `3_SAN_PHAM.zip` đếm file (đáp án mẫu + template + README.txt).
+   Không xuất PDF để verify. Báo cáo xong luôn nhắc thầy **mở Word / PowerPoint / Scratch / Excel thật** để
+   soát `1_GIAO_AN.docx` **3–4 trang**, bảng không tràn lề, không trang trống nửa chừng, thẩm mỹ và font
+   tiếng Việt — script không thay được mắt người.
 
 ## Thư mục đầu ra
 

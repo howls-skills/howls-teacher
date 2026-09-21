@@ -225,7 +225,7 @@ nguyên văn, `"source": "mau"` + `source_ref`; (2) bài SGK — giữ dạng ·
 
 **Chế độ A — giáo án**
 
-- [ ] `sections: []`; file chỉ có PHẦN I; **2–4 trang** (soát trên PDF).
+- [ ] `sections: []`; file chỉ có PHẦN I; **2–4 trang** (thầy soát trên Word).
 - [ ] `notes` ≤ 5 ý lớn, ý con `"  - …"`; **không dòng nào gộp ≥ 2 ý bằng `;` `,`** (cả `notes` lẫn `lines`).
 - [ ] 3–6 Dạng; mỗi Dạng đủ 5 mục (bước giải mỗi bước một dòng, Lỗi 1 dòng + Mẹo 1 dòng) + **đúng 1** ví dụ, lời giải tối thiểu; dòng cuối là
       `*Luyện tập: Phiếu bài tập – Dạng n.*` với n có thật bên phiếu.

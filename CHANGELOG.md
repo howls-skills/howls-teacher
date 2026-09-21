@@ -2,6 +2,11 @@
 
 Format theo [Keep a Changelog](https://keepachangelog.com), version theo [Semantic Versioning](https://semver.org).
 
+## [1.4.1] - 2026-09-21
+
+### Changed
+- Bước verify của `howls-core`, `math-lesson-plan`, `tin-lesson-plan` không còn xuất PDF: chỉ chạy `check_docx.py` / `check_pptx.py` rồi nhắc thầy mở Word thật soát số trang, ngắt trang, trang trống. `scripts/export_pdf.sh` vẫn còn, chỉ dùng khi thầy yêu cầu bản PDF để in.
+
 ## [1.4.0] - 2026-09-21
 
 ### Added
