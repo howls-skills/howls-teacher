@@ -31,7 +31,7 @@ G1,Giáo án,Mỗi dạng đủ 4 phần,"Mỗi khối theory level 3 có đủ:
 G2,Giáo án,Bài tập map với lý thuyết,"Mỗi dạng ở phần I có ít nhất 2 bài tương ứng ở phần II; không có bài thuộc dạng chưa dạy trong phần I",lesson_plan
 G3,Giáo án,Đáp án đúng thứ tự,"File đáp án riêng (hoặc phần III khi answers = inline) đánh số đáp án trùng khớp và liên tục với số bài ở phần II, không nhảy số và không thiếu bài",lesson_plan
 M5,Đề mẫu,Có source_ref,"Mọi bài source=mau có source_ref ghi tên tài liệu + số bài/trang để thầy tra lại; đáp án in ""(nguồn: …)""",all
-K7,Kết cấu,Tối giản phần đầu,"Phiếu/giáo án: một tiêu đề căn giữa, không brand, không dòng họ tên (trừ đề kiểm tra); không chừa dòng trống trừ khi được yêu cầu",worksheet
+K7,Kết cấu,Tối giản phần đầu,"Một tiêu đề căn giữa, không brand (trừ khi show_brand: true); dòng họ tên mặc định có trên tài liệu phát cho HS (phiếu, đề, giáo án lý thuyết) theo S-13, không có ở giáo án kịch bản GV",worksheet
 W1,Quy trình,Đã duyệt bản nháp,"Trước khi dựng docx đã trình bản nháp (danh sách bài + đáp số) và được người dùng đồng ý, hoặc người dùng đã nói làm luôn / không thể hỏi (chạy tự động) và điều đó được ghi trong báo cáo",all
 W2,Nguồn,Tin SGK - kiểm tài liệu khác,"Kiến thức/định nghĩa lấy theo SGK; bài lấy từ tài liệu tham khảo đã được giải lại + check; mâu thuẫn với SGK được báo cho người dùng, không chép theo",all
 W3,Nguồn,Thứ tự nguồn 3 bậc,"Xét theo từng dạng/mức: dùng hết bài trong tài liệu thầy đưa (giữ nguyên văn) rồi mới đến bài SGK thay số (source moi + source_ref có ""(đã thay số)""), hết mới tự soạn",all
