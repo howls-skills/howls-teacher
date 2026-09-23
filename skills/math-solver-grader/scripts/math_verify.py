@@ -207,22 +207,26 @@ def run_check(expr: str):
 def cmd_check_json(path):
     data = json.loads(Path(path).read_text(encoding="utf-8"))
     rows = []
-    n = {"Bài": 0, "Câu": 0}
-    for sec in data.get("sections", []):
-        prefix = "Câu" if sec.get("kind") in ("mcq", "truefalse") else "Bài"
-        for p in sec.get("problems", []):
-            n[prefix] += 1
-            label = p.get("label") or f"{prefix} {n[prefix]}"
-            checks = p.get("check")
-            if not checks:
-                rows.append((label, "NONE", "không có trường check"))
-                continue
-            for c in (checks if isinstance(checks, list) else [checks]):
-                try:
-                    ok, msg = run_check(c)
-                    rows.append((label, "PASS" if ok else "FAIL", f"{c}  →  {msg}"))
-                except Exception as e:
-                    rows.append((label, "INCONCLUSIVE", f"{c}  →  lỗi: {e}"))
+    # đề nhiều mã: kiểm cả nội dung riêng từng mã (variants[code].sections)
+    groups = [("", data.get("sections", []))] + [
+        (f"Mã {code} · ", v.get("sections", [])) for code, v in (data.get("variants") or {}).items()]
+    for tag, sections in groups:
+        n = {"Bài": 0, "Câu": 0}
+        for sec in sections:
+            prefix = "Câu" if sec.get("kind") in ("mcq", "truefalse") else "Bài"
+            for p in sec.get("problems", []):
+                n[prefix] += 1
+                label = tag + (p.get("label") or f"{prefix} {n[prefix]}")
+                checks = p.get("check")
+                if not checks:
+                    rows.append((label, "NONE", "không có trường check"))
+                    continue
+                for c in (checks if isinstance(checks, list) else [checks]):
+                    try:
+                        ok, msg = run_check(c)
+                        rows.append((label, "PASS" if ok else "FAIL", f"{c}  →  {msg}"))
+                    except Exception as e:
+                        rows.append((label, "INCONCLUSIVE", f"{c}  →  lỗi: {e}"))
     return rows
 
 

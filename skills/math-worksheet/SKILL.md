@@ -45,7 +45,7 @@ python ../howls-core/scripts/check_docx.py Phieu_BT_<chu_de>_L<lop>.docx --json 
 python ../howls-core/scripts/check_docx.py Phieu_BT_<chu_de>_L<lop>_DAP_AN.docx --json phieu.json
 ```
 
-Đề nhiều mã: `exam_codes` ⇒ `_DE_01`, `_DE_02`, `_DAP_AN` (bảng đáp án từng mã, `scoring`, phân bố nội dung từ `unit`). Báo cáo: các file (kể cả `_DAP_AN.docx`), số bài theo bậc nguồn (tài liệu / SGK đổi số / tự soạn), kết quả verify, đã duyệt hay chưa; nhắc mở Word thật.
+Đề nhiều mã: `exam_codes` ⇒ `_DE_01`, `_DE_02`, `_DAP_AN` (bảng đáp án, phân bố nội dung, hướng dẫn giải từng mã, `scoring`). **Mã 02 phải khác mã 01 thật sự** — viết `variants["02"].sections` cùng ma trận (số câu, `unit`, `level`, `points`, dạng; tự luận giữ thứ tự độ khó) nhưng đổi số liệu và câu chữ/ngữ cảnh từng câu (VD hỏi "đúng" ↔ "sai", đổi tình huống); không câu nào trùng `text` với mã 01; mỗi câu có `check` riêng. Báo cáo: các file (kể cả `_DAP_AN.docx`), số bài theo bậc nguồn (tài liệu / SGK đổi số / tự soạn), kết quả verify, đã duyệt hay chưa; nhắc mở Word thật.
 
 ## Việc liên quan
 

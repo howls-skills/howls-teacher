@@ -52,7 +52,7 @@ explore → draft → check answers → approval → artifact → verify
 | Script | Việc |
 |---|---|
 | `scripts/config.py` | Đọc / ghi config signature (`--set k=v`, `--global`); cách dùng trong chat: `../howls-signature` |
-| `scripts/build_docx.py in.json out.docx` | JSON → .docx. Tự cân bằng đáp án A/B/C/D; `exam` có `exam_codes` ⇒ mỗi mã một file + `_DAP_AN.docx` gộp |
+| `scripts/build_docx.py in.json out.docx` | JSON → .docx. Tự cân bằng đáp án A/B/C/D; `exam` có `exam_codes` ⇒ mỗi mã một file + `_DAP_AN.docx` gộp; nội dung riêng mỗi mã qua `variants` |
 | `scripts/check_docx.py out.docx --json in.json` | Không highlight/nền màu, header đúng, số trang, số bài khớp, có đáp án |
 | `scripts/extract_text.py file` | Trích text đề mẫu / SGK docx, pdf, txt (ảnh: dùng Read); .docx có công thức MathType (OLE + ảnh WMF) được giải mã thành text qua `wmf_text.py` |
 | `scripts/wmf_text.py a.wmf` | Giải mã riêng một ảnh WMF MathType (debug) |

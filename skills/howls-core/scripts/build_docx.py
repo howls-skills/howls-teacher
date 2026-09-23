@@ -162,22 +162,27 @@ def exam_space(p):
     return 4 if pts <= 1 else (6 if pts <= 2 else 8)
 
 
-def render_problem(doc, sec, p, show_levels, is_exam=False):
+def render_problem(doc, sec, p, show_levels, is_exam=False, base_dir=None):
     kind = sec.get("kind", "essay")
     tag = level_tag(p) if show_levels else None
     pts = p.get("points")
     if kind == "mcq":
-        cd.mcq(doc, p["_label"], p["text"], p.get("options", []), tag, pts if not is_exam else None)
+        cd.mcq(doc, p["_label"], p["text"], p.get("options", []), tag, pts if not is_exam else None,
+               figure_path=p.get("figure"), figure_width=p.get("figure_width", 6), base_dir=base_dir)
     elif kind == "truefalse":
         cd.problem(doc, p["_label"], p["text"], level_tag=tag, points=pts if not is_exam else None)
         for i, st in enumerate(p.get("statements", [])):
             cd.para(doc, f"{chr(97 + i)}) {st['text']}", space_after=1, indent=0.3)
     elif is_exam:
         cd.problem(doc, p["_label"], p["text"], p.get("parts"), exam_space(p), p.get("hint"), tag, pts,
-                   points_style="đ", lines="dots")
+                   points_style="đ", lines="dots",
+                   figure_path=p.get("figure"), figure_width=p.get("figure_width", 6), base_dir=base_dir)
     else:
         cd.problem(doc, p["_label"], p["text"], p.get("parts"), p.get("space", 0),
-                   p.get("hint"), tag, pts)
+                   p.get("hint"), tag, pts,
+                   figure_path=p.get("figure"), figure_width=p.get("figure_width", 6), base_dir=base_dir)
+    if kind == "truefalse" and p.get("figure"):
+        cd.figure(doc, p["figure"], p.get("figure_width", 6), base_dir)
 
 
 def section_intro(sec, is_exam):
@@ -209,7 +214,7 @@ def section_intro(sec, is_exam):
     return ""
 
 
-def render_sections(doc, data, heading_level=2, is_exam=False):
+def render_sections(doc, data, heading_level=2, is_exam=False, base_dir=None):
     show_levels = bool(data.get("show_levels", False))
     secs = data.get("sections", [])
     for sec in secs:
@@ -221,10 +226,10 @@ def render_sections(doc, data, heading_level=2, is_exam=False):
         if intro:
             cd.para(doc, intro, italic=True, space_after=4, keep_next=True)
         for p in sec.get("problems", []):
-            render_problem(doc, sec, p, show_levels, is_exam)
+            render_problem(doc, sec, p, show_levels, is_exam, base_dir)
 
 
-def _problem_answer(doc, kind, p, show_source):
+def _problem_answer(doc, kind, p, show_source, base_dir=None):
     """Một mục đáp án: nhãn + đáp số/đáp án + lời giải. Trả về False nếu không có gì để in."""
     if kind == "truefalse":
         ans = "; ".join(f"{chr(97 + i)}) {'Đ' if st.get('answer') else 'S'}"
@@ -251,6 +256,8 @@ def _problem_answer(doc, kind, p, show_source):
             cd.rich(para, sol)
         else:
             cd.solution_lines(doc, sol)
+    if p.get("answer_figure"):
+        cd.figure(doc, p["answer_figure"], p.get("figure_width", 6), base_dir)
     return True
 
 
@@ -265,7 +272,7 @@ def answers_heading(data, default=None):
     return data.get("answers_title") or default or f"ĐÁP ÁN – {data['title']}"
 
 
-def render_answers(doc, data, title="ĐÁP ÁN – HƯỚNG DẪN GIẢI", with_break=True, key_tables=True):
+def render_answers(doc, data, title="ĐÁP ÁN – HƯỚNG DẪN GIẢI", with_break=True, key_tables=True, base_dir=None):
     if with_break:
         cd.page_break(doc)
     if title:
@@ -281,7 +288,7 @@ def render_answers(doc, data, title="ĐÁP ÁN – HƯỚNG DẪN GIẢI", with_
             nums = [p["_label"].rstrip(".").replace("Câu ", "") for p in probs]
             cd.table(doc, ["Câu"] + nums, [["Đáp án"] + [str(p.get("answer", "")) for p in probs]])
         for p in probs:
-            _problem_answer(doc, kind, p, show_source)
+            _problem_answer(doc, kind, p, show_source, base_dir)
 
 
 # ---------- worksheet ----------
@@ -304,24 +311,28 @@ def footer_note(doc, data, default="--- Hết ---"):
         cd.para(doc, note, align=WD_ALIGN_PARAGRAPH.CENTER, space_before=8, italic=True)
 
 
-def render_worksheet(doc, data, cfg, answers_mode):
+def render_worksheet(doc, data, cfg, answers_mode, base_dir=None):
     doc_title(doc, data, cfg, [data["title"]] + ([data["subtitle"]] if data.get("subtitle") else []))
     if data.get("student_line", True):
         cd.student_line(doc)
     render_notes(doc, data)
     if data.get("notes"):
         cd.heading(doc, data.get("problems_title", "B. BÀI TẬP"), 2)
-    render_sections(doc, data, heading_level=3 if data.get("notes") else 2)
+    render_sections(doc, data, heading_level=3 if data.get("notes") else 2, base_dir=base_dir)
     footer_note(doc, data)
     if answers_mode == "inline":
-        render_answers(doc, data, title=answers_heading(data, "ĐÁP ÁN – HƯỚNG DẪN GIẢI"))
+        render_answers(doc, data, title=answers_heading(data, "ĐÁP ÁN – HƯỚNG DẪN GIẢI"), base_dir=base_dir)
 
 
 # ---------- exam ----------
 
 def shuffle_variant(data, code):
-    """Bản sao đề: xáo thứ tự câu theo seed = mã đề, rồi cân bằng lại A/B/C/D cho mã đó."""
+    """Bản sao đề: nội dung riêng của mã (`variants[code].sections`, nếu có), xáo thứ tự câu theo
+    seed = mã đề, rồi cân bằng lại A/B/C/D cho mã đó."""
     v = copy.deepcopy(data)
+    own = (data.get("variants") or {}).get(code)
+    if own:
+        v["sections"] = copy.deepcopy(own["sections"])
     rng = random.Random(f"{data.get('title','')}|{code}")
     for sec in v.get("sections", []):
         probs = sec.get("problems", [])
@@ -350,18 +361,18 @@ def exam_header(doc, data, cfg, code=None):
     doc_title(doc, data, cfg, lines)
 
 
-def render_exam_variant(doc, v, data, cfg, code):
+def render_exam_variant(doc, v, data, cfg, code, base_dir=None):
     exam_header(doc, data, cfg, code)
     if data.get("student_line", True):
         cd.student_line(doc, with_score=True)
     if data.get("instructions"):
         cd.para(doc, f"*{data['instructions']}*", space_after=4)
-    render_sections(doc, v, heading_level=2, is_exam=True)
+    render_sections(doc, v, heading_level=2, is_exam=True, base_dir=base_dir)
     cd.para(doc, data.get("footer_note", "--------- HẾT ---------"),
             align=WD_ALIGN_PARAGRAPH.CENTER, space_before=10, bold=True)
 
 
-def render_exam_answers(doc, data, cfg, variants):
+def render_exam_answers(doc, data, cfg, variants, base_dir=None):
     cd.heading(doc, answers_heading(data), 1)
     for code, v in variants:
         for sec in v.get("sections", []):
@@ -378,33 +389,39 @@ def render_exam_answers(doc, data, cfg, variants):
                 cd.table(doc, ["Câu"] + nums, [["Đáp án"] + ans])
     if data.get("scoring"):
         cd.para(doc, f"**Thang điểm:** {data['scoring']}")
-    units = {}
     order = [p.get("unit") for sec in data.get("sections", []) for p in sec["problems"] if p.get("unit")]
-    base = variants[0][1]
-    for sec in base.get("sections", []):
-        for p in sec["problems"]:
-            if p.get("unit"):
-                u = units.setdefault(p["unit"], {"labels": [], "NB": 0, "TH": 0, "VD": 0, "VDC": 0})
-                u["labels"].append(p["_label"].rstrip(".:").split(" (")[0])   # "Câu 3" / "Bài 1" — không trộn số
-                lv = level_tag(p)
-                if lv in u:
-                    u[lv] += 1
-    if units:
-        cd.para(doc, "**Phân bố nội dung** (số câu theo mã đề %s)" % variants[0][0], space_before=6)
-        rows = []
-        for u in dict.fromkeys(order):
-            if u in units:
-                d = units[u]
-                rows.append([u, str(d["NB"]), str(d["TH"]), str(d["VD"]), str(d["VDC"]),
-                             str(len(d["labels"])), ", ".join(d["labels"])])
-        cd.table(doc, ["Nội dung", "NB", "TH", "VD", "VDC", "Tổng", "Câu"], rows,
-                 widths=[2.4, 0.5, 0.5, 0.5, 0.5, 0.6, 2.2])
-    cd.heading(doc, f"HƯỚNG DẪN GIẢI (theo mã đề {variants[0][0]})", 2)
-    render_answers(doc, base, title="", with_break=False, key_tables=False)
+    # mã có nội dung riêng (variants) ⇒ phân bố + hướng dẫn giải cho từng mã; chỉ xáo ⇒ theo mã đầu
+    for code, base in (variants if data.get("variants") else variants[:1]):
+        units = {}
+        for sec in base.get("sections", []):
+            for p in sec["problems"]:
+                if p.get("unit"):
+                    u = units.setdefault(p["unit"], {"labels": [], "NB": 0, "TH": 0, "VD": 0, "VDC": 0})
+                    u["labels"].append(p["_label"].rstrip(".:").split(" (")[0])   # "Câu 3" / "Bài 1" — không trộn số
+                    lv = level_tag(p)
+                    if lv in u:
+                        u[lv] += 1
+        if units:
+            cd.para(doc, "**Phân bố nội dung** (số câu theo mã đề %s)" % code, space_before=6)
+            rows = []
+            for u in dict.fromkeys(order + list(units)):
+                if u in units:
+                    d = units[u]
+                    rows.append([u, str(d["NB"]), str(d["TH"]), str(d["VD"]), str(d["VDC"]),
+                                 str(len(d["labels"])), ", ".join(d["labels"])])
+            cd.table(doc, ["Nội dung", "NB", "TH", "VD", "VDC", "Tổng", "Câu"], rows,
+                     widths=[2.4, 0.5, 0.5, 0.5, 0.5, 0.6, 2.2])
+        cd.heading(doc, f"HƯỚNG DẪN GIẢI (theo mã đề {code})", 2)
+        render_answers(doc, base, title="", with_break=False, key_tables=False, base_dir=base_dir)
 
 
-def build_exam(data, cfg, out, answers_mode, header):
+def build_exam(data, cfg, out, answers_mode, header, base_dir=None):
     codes = data.get("exam_codes") or (["01", "02"] if data.get("exam_code") is None else [data["exam_code"]])
+    if len(codes) > 1:
+        for code in codes:
+            if code != codes[0] and code not in (data.get("variants") or {}):
+                print(f"[build] Mã đề {code} chưa có nội dung riêng (variants) — chỉ xáo thứ tự; "
+                      "nên đổi số và câu chữ.", file=sys.stderr)
     variants = []
     for code in codes:
         v = shuffle_variant(data, code) if len(codes) > 1 else copy.deepcopy(data)
@@ -414,15 +431,15 @@ def build_exam(data, cfg, out, answers_mode, header):
     written = []
     for code, v in variants:
         doc = cd.base_doc(cfg, header)
-        render_exam_variant(doc, v, data, cfg, code if len(codes) > 1 else data.get("exam_code"))
+        render_exam_variant(doc, v, data, cfg, code if len(codes) > 1 else data.get("exam_code"), base_dir)
         if answers_mode == "inline":
             cd.page_break(doc)
-            render_exam_answers(doc, data, cfg, [(code, v)])
+            render_exam_answers(doc, data, cfg, [(code, v)], base_dir)
         path = out if len(codes) == 1 else out.with_name(f"{out.stem}_DE_{code}{out.suffix}")
         doc.save(path); written.append(path)
     if answers_mode == "separate":
         doc = cd.base_doc(cfg, header)
-        render_exam_answers(doc, data, cfg, variants)
+        render_exam_answers(doc, data, cfg, variants, base_dir)
         path = out.with_name(f"{out.stem}_DAP_AN{out.suffix}")
         doc.save(path); written.append(path)
     return written
@@ -430,7 +447,7 @@ def build_exam(data, cfg, out, answers_mode, header):
 
 # ---------- lesson plan ----------
 
-def render_theory(doc, data):
+def render_theory(doc, data, base_dir=None):
     for ent in data.get("theory", []):
         lvl = int(ent.get("level", 2))
         if ent.get("heading"):
@@ -443,6 +460,8 @@ def render_theory(doc, data):
             cd.table(doc, ent["table"]["headers"], ent["table"]["rows"], ent["table"].get("widths"))
         if ent.get("box"):
             cd.boxed(doc, ent["box"].get("title", ""), ent["box"].get("lines", []))
+        if ent.get("figure"):
+            cd.figure(doc, ent["figure"], ent.get("figure_width", 6), base_dir)
         for i, ex in enumerate(ent.get("examples", []), 1):
             p = cd.para(doc, space_after=2, space_before=4, keep_next=True)
             cd.run(p, ex.get("label") or f"Ví dụ {i}. ", bold=True, italic=True)
@@ -450,9 +469,11 @@ def render_theory(doc, data):
             if ex.get("solution"):
                 cd.para(doc, "**Lời giải**", space_after=1, indent=0.3)
                 cd.solution_lines(doc, ex["solution"])
+            if ex.get("figure"):
+                cd.figure(doc, ex["figure"], ex.get("figure_width", 6), base_dir)
 
 
-def render_lesson_plan(doc, data, cfg, answers_mode):
+def render_lesson_plan(doc, data, cfg, answers_mode, base_dir=None):
     doc_title(doc, data, cfg,
               ["GIÁO ÁN CHUYÊN ĐỀ – " + data["title"]] + ([data["subtitle"]] if data.get("subtitle") else []))
     if data.get("student_line", True):
@@ -463,17 +484,17 @@ def render_lesson_plan(doc, data, cfg, answers_mode):
     if part1:
         cd.heading(doc, part1, 1)
     render_notes(doc, data, title="1. Kiến thức cần nhớ")
-    render_theory(doc, data)
+    render_theory(doc, data, base_dir)
     if not any(s.get("problems") for s in data.get("sections", [])):
         footer_note(doc, data)
         return  # giáo án chỉ có lý thuyết (chế độ A): không in Phần II/III rỗng
     cd.heading(doc, data.get("part2_title", "PHẦN II. HỆ THỐNG BÀI TẬP"), 1)
-    render_sections(doc, data, heading_level=2)
+    render_sections(doc, data, heading_level=2, base_dir=base_dir)
     footer_note(doc, data)
     if answers_mode == "inline":
         render_answers(doc, data,
                        title=answers_heading(data, data.get("part3_title")
-                                             or "PHẦN III. ĐÁP ÁN – HƯỚNG DẪN GIẢI"))
+                                             or "PHẦN III. ĐÁP ÁN – HƯỚNG DẪN GIẢI"), base_dir=base_dir)
 
 
 # ---------- main ----------
@@ -539,18 +560,19 @@ def main(argv):
         answers_mode = data.get("answers") or ("separate" if dt == "exam" else cfg.get("answers_default", "separate"))
     out.parent.mkdir(parents=True, exist_ok=True)
 
+    base_dir = inp.parent
     if data.get("balance_mcq", True):
         balance_mcq(data)
     if dt == "exam":
-        written = build_exam(data, cfg, out, answers_mode, header)
+        written = build_exam(data, cfg, out, answers_mode, header, base_dir)
     else:
         assign_labels(data)
         doc = cd.base_doc(cfg, header)
-        (render_worksheet if dt == "worksheet" else render_lesson_plan)(doc, data, cfg, answers_mode)
+        (render_worksheet if dt == "worksheet" else render_lesson_plan)(doc, data, cfg, answers_mode, base_dir)
         doc.save(out); written = [out]
         if answers_mode == "separate" and any(s.get("problems") for s in data.get("sections", [])):
             adoc = cd.base_doc(cfg, header)
-            render_answers(adoc, data, with_break=False, title=answers_heading(data))
+            render_answers(adoc, data, with_break=False, title=answers_heading(data), base_dir=base_dir)
             p = out.with_name(f"{out.stem}_DAP_AN{out.suffix}")
             adoc.save(p); written.append(p)
     for w in written:

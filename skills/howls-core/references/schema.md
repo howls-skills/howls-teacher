@@ -24,7 +24,8 @@ Một file JSON = một tài liệu. Viết nội dung vào JSON rồi chạy
 | `footer_note` | | Dòng kết thúc tài liệu. Mặc định `--- Hết ---` cho `worksheet` và `lesson_plan`, `--------- HẾT ---------` cho `exam`. Đặt chuỗi khác để ghi đè; đặt `"footer_note": ""` ⇒ không in dòng kết (xem `quy-cach-tai-lieu.md §S-6`) |
 | `time_minutes` | | Đề kiểm tra: thời gian làm bài |
 | `subject_line` | | Khoá cũ: bị bỏ qua và cảnh báo qua stderr (v3 không in dòng môn; xem `quy-cach-tai-lieu.md §S-5`) |
-| `exam_codes` | | Đề kiểm tra: mặc định `["01","02"]` (01 = ĐỀ LẺ, 02 = ĐỀ CHẴN, đổi tên qua `exam_code_names`) ⇒ mỗi mã một file `_DE_01.docx`, `_DE_02.docx`; xáo thứ tự câu trắc nghiệm và phương án theo mã, tự luận giữ thứ tự; đáp án gộp trong `_DAP_AN.docx` |
+| `exam_codes` | | Đề kiểm tra: mặc định `["01","02"]` (01 = ĐỀ LẺ, 02 = ĐỀ CHẴN, đổi tên qua `exam_code_names`) ⇒ mỗi mã một file `_DE_01.docx`, `_DE_02.docx`; xáo thứ tự câu trắc nghiệm và phương án theo mã, tự luận giữ thứ tự; đáp án gộp trong `_DAP_AN.docx`. **Mã thứ 2 trở đi phải có nội dung riêng qua `variants`** (thiếu ⇒ cảnh báo) |
+| `variants` | | Đề nhiều mã: `{"02": {"sections": [...]}}` — nội dung riêng của mã (cùng shape `sections`), mã không có dùng `sections` gốc. Cùng ma trận với mã gốc (số câu, `unit`, `level`, `points`, dạng) nhưng **đổi số liệu và câu chữ/ngữ cảnh**, không chỉ đổi thứ tự. `_DAP_AN.docx` in phân bố + hướng dẫn giải cho từng mã; `math_verify.py check-json` kiểm cả `variants` |
 | `exam_code` | | Một mã đề duy nhất (không xáo) |
 | `instructions` | | Đề kiểm tra: dòng hướng dẫn in nghiêng |
 | `scoring` | | Đề kiểm tra: mô tả thang điểm in trong file đáp án |
@@ -66,6 +67,9 @@ Số thứ tự: `Bài` cho essay/fill, `Câu` cho mcq/truefalse; mỗi loại �
 | `answer` | Đáp số ngắn (essay) · chữ cái `"B"` (mcq) |
 | `solution` | Lời giải: danh sách dòng (essay) hoặc một chuỗi (mcq: giải thích + vì sao phương án nhiễu sai). Dòng bắt đầu `Đáp số:` tự căn phải; dòng bắt đầu 2 khoảng trắng = phép tính, thụt thêm |
 | `check` | Chuỗi hoặc danh sách biểu thức kiểm chứng máy chạy: `"48/(1+3)*1 == 12"`, `"x^2-5x+6 = 0 ; x=2"` (quan hệ ; gán biến), `"a+b==48 and a==3b ; a=36 b=12"`. Chạy bằng `math_verify.py check-json`. Mọi bài có tính toán **phải** có `check` |
+| `figure` | Đường dẫn ảnh (PNG/JPG) chèn căn giữa ngay sau đề bài — tương đối thư mục chứa file JSON, ví dụ `"hinh/bai1_hcn.png"`. Không tìm thấy file ⇒ chỉ cảnh báo, không chặn build |
+| `figure_width` | Bề rộng ảnh (cm), mặc định `6` |
+| `answer_figure` | Ảnh chèn trong phần đáp án (hình lời giải), cùng quy tắc với `figure` |
 
 ## Phân số xếp tầng `{tử/mẫu}`
 
@@ -92,10 +96,11 @@ Trường `check` là biểu thức cho máy chạy, **không** dùng cú pháp 
   "code": ["for i in range(3):", "    print(i)"],
   "table": {"headers": ["Đại lượng", "Công thức"], "rows": [["Vận tốc", "v = s : t"]]},
   "box": {"title": "Mẹo", "lines": ["…"]},
-  "examples": [{"text": "…", "solution": ["…", "Đáp số: …"]}] }
+  "figure": "hinh/dang2_minh_hoa.png", "figure_width": 6,
+  "examples": [{"text": "…", "solution": ["…", "Đáp số: …"], "figure": "hinh/vd1.png"}] }
 ```
 
-Thứ tự in trong một khối: `heading` → `lines` → `code` → `table` → `box` → `examples`; mọi khoá đều tuỳ chọn. `code` = danh sách dòng in font đơn cách (Courier New), giữ nguyên khoảng trắng thụt lề, không tô nền; cần code nằm **sau** bảng ⇒ tách thành khối kế tiếp chỉ có `code`.
+Thứ tự in trong một khối: `heading` → `lines` → `code` → `table` → `box` → `figure` → `examples`; mọi khoá đều tuỳ chọn. `code` = danh sách dòng in font đơn cách (Courier New), giữ nguyên khoảng trắng thụt lề, không tô nền; cần code nằm **sau** bảng ⇒ tách thành khối kế tiếp chỉ có `code`. `figure`/`figure_width` như ở `problems[]` (tương đối thư mục JSON); trong `examples[]`, ảnh in sau lời giải.
 
 `level` 1 = mục lớn có gạch chân (I. MỤC TIÊU), 2 = mục lớn (2. Các dạng toán), 3 = từng dạng. Dòng trong `lines` bắt đầu `- ` thành gạch đầu dòng; bắt đầu `  - ` (2 khoảng trắng) thành gạch đầu dòng **cấp 2** thụt vào. `notes` cũng nhận `  - ` cho ý con dưới một ý lớn. Quy tắc viết tuân theo quy tắc **mỗi dòng một ý** (chi tiết xem `quy-cach-tai-lieu.md §Quy tắc "mỗi dòng một ý"`).
 

@@ -218,6 +218,21 @@ def page_break(doc):
     return p
 
 
+def figure(doc, path, width_cm=6, base_dir=None):
+    """Chèn ảnh (PNG/JPG/SVG-raster) căn giữa. `path` tương đối `base_dir` (thư mục file JSON)
+    nếu không tồn tại tương đối cwd. Bỏ qua âm thầm (chỉ cảnh báo stderr) nếu không tìm thấy file,
+    để lỗi hình không chặn build cả tài liệu."""
+    p = Path(path)
+    if not p.is_absolute() and not p.exists() and base_dir:
+        p = Path(base_dir) / path
+    if not p.exists():
+        print(f"[build] CẢNH BÁO: không tìm thấy hình '{path}' — bỏ qua.", file=sys.stderr)
+        return
+    para_ = doc.add_paragraph()
+    para_.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    para_.add_run().add_picture(str(p), width=Cm(width_cm))
+
+
 # ---------- table helpers ----------
 
 def set_cell_border(cell, color=LINE, sz=4):
@@ -374,9 +389,11 @@ def dotted_lines(doc, n):
 
 
 def problem(doc, label, text, parts=None, space=0, hint=None, level_tag=None, points=None,
-            points_style="điểm", lines="blank"):
+            points_style="điểm", lines="blank", figure_path=None, figure_width=6, base_dir=None):
     """Nhãn + đề bài. points_style: 'điểm' -> 'Bài 1. (2 điểm) ...' (phiếu);
-    'đ' -> 'Bài 1 (2đ): ...' (đề kiểm tra). lines: 'blank' = dòng trống, 'dots' = dòng chấm."""
+    'đ' -> 'Bài 1 (2đ): ...' (đề kiểm tra). lines: 'blank' = dòng trống, 'dots' = dòng chấm.
+    figure_path (nếu có) in NGAY SAU đề/gợi ý, TRƯỚC dòng trống/dòng chấm làm bài — hình minh hoạ
+    phải nằm trên chỗ học sinh viết, không phía dưới."""
     # keep_next chỉ khi còn ý/gợi ý/dòng làm bài theo sau; bài một đoạn liên tiếp mà đều keep_next
     # sẽ tạo chuỗi 'giữ cùng trang' đẩy cả phần sang trang mới, để trống nửa trang.
     p = para(doc, space_after=3, space_before=5, keep_next=bool(parts or hint or space))
@@ -394,6 +411,8 @@ def problem(doc, label, text, parts=None, space=0, hint=None, level_tag=None, po
         para(doc, part, space_after=2, indent=0.3)
     if hint:
         para(doc, f"*Gợi ý: {hint}*", space_after=2, indent=0.3, color=GREY)
+    if figure_path:
+        figure(doc, figure_path, figure_width, base_dir)
     if lines == "dots":
         dotted_lines(doc, space)
     else:
@@ -412,8 +431,9 @@ def _opt_par(cell, first, letter, text):
 MCQ_INLINE_MAX = 14   # phương án dài nhất <= ngần này ký tự (độ rộng hiển thị) => xếp 4 phương án một dòng
 
 
-def mcq(doc, label, q, opts, level_tag=None, points=None):
-    """Câu trắc nghiệm 4 phương án: ngắn => 1 dòng (bảng 1x4); dài => A C trái, B D phải (bảng 2x2)."""
+def mcq(doc, label, q, opts, level_tag=None, points=None, figure_path=None, figure_width=6, base_dir=None):
+    """Câu trắc nghiệm 4 phương án: ngắn => 1 dòng (bảng 1x4); dài => A C trái, B D phải (bảng 2x2).
+    figure_path in NGAY SAU đề, TRƯỚC bảng phương án."""
     p = para(doc, space_after=2, space_before=4, keep_next=True)
     run(p, f"{label} ", bold=True, color=NAVY)
     if points is not None:
@@ -421,6 +441,8 @@ def mcq(doc, label, q, opts, level_tag=None, points=None):
     if level_tag:
         run(p, f"[{level_tag}] ", italic=True, color=GREY2, size=BODY() - 1)
     rich(p, q)
+    if figure_path:
+        figure(doc, figure_path, figure_width, base_dir)
     if len(opts) != 4:
         for i, o in enumerate(opts):
             para(doc, f"**{chr(65 + i)}.** {o}", space_after=1, indent=0.3)
