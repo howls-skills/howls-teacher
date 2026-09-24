@@ -11,7 +11,6 @@ set -uo pipefail
 
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]:-$0}")" && pwd)"
 PKG="$(dirname "$HERE")"
-REPO="$(dirname "$PKG")"
 S="$PKG/skills"
 
 find_py() {
@@ -55,12 +54,12 @@ check "py_compile mọi .py trong skills/" bash -c '
 ' _ "$PY" "$S"
 
 echo; echo "== 2. JSON đọc được =="
-check "sample JSON + config.example.json + 3 manifest" "$PY" - "$S" "$PKG" "$REPO" <<'PYEOF'
+check "sample JSON + config.example.json + 2 manifest" "$PY" - "$S" "$PKG" <<'PYEOF'
 import glob, json, sys
 
-S, PKG, REPO = sys.argv[1], sys.argv[2], sys.argv[3]
+S, PKG = sys.argv[1], sys.argv[2]
 paths = sorted(glob.glob(f"{S}/*/assets/samples/*.json")) + sorted(glob.glob(f"{S}/*/assets/*.json")) + [
-    f"{PKG}/package.json", f"{PKG}/.claude-plugin/plugin.json", f"{REPO}/.claude-plugin/marketplace.json"]
+    f"{PKG}/package.json", f"{PKG}/.claude-plugin/plugin.json"]
 bad = []
 for p in paths:
     try:
@@ -132,20 +131,15 @@ for b in bad:
 sys.exit(1 if bad else 0)
 PYEOF
 
-echo; echo "== 4. Version đồng bộ 3 nơi =="
-check "package.json = plugin.json = entry howls-teacher của marketplace" "$PY" - "$PKG" "$REPO" <<'PYEOF'
+echo; echo "== 4. Version đồng bộ 2 nơi =="
+check "package.json = plugin.json" "$PY" - "$PKG" <<'PYEOF'
 import json, sys
 
-PKG, REPO = sys.argv[1], sys.argv[2]
+PKG = sys.argv[1]
 pkg = json.load(open(f"{PKG}/package.json", encoding="utf-8"))["version"]
 plg = json.load(open(f"{PKG}/.claude-plugin/plugin.json", encoding="utf-8"))["version"]
-mkt = json.load(open(f"{REPO}/.claude-plugin/marketplace.json", encoding="utf-8"))
-ent = next((p for p in mkt["plugins"] if p.get("name") == "howls-teacher"), None)
-if ent is None:
-    print("  - marketplace.json không có entry 'howls-teacher'")
-    sys.exit(1)
-print(f"  package.json={pkg} plugin.json={plg} marketplace={ent['version']}")
-sys.exit(0 if pkg == plg == ent["version"] else 1)
+print(f"  package.json={pkg} plugin.json={plg}")
+sys.exit(0 if pkg == plg else 1)
 PYEOF
 
 echo

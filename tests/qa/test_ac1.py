@@ -217,9 +217,9 @@ def run_ac1_tests(ctx):
 
     # --- AC-1.10 ---
     ac_id = "AC-1.10"
-    desc = "Old v2.0.0 JSON (git af635a8) with title_lines builds exit 0, no traceback, stderr warns title_lines"
+    desc = "Old v2.0.0 JSON (git bbd29c4) with title_lines builds exit 0, no traceback, stderr warns title_lines"
     old_json_path = ctx.temp_dir / "old_giao_an_scratch.json"
-    g_code, g_stdout, _ = run_cmd(["git", "show", "af635a8:howls-teacher-skills/skills/it-lesson-plan/assets/samples/giao_an_scratch.json"])
+    g_code, g_stdout, _ = run_cmd(["git", "show", "bbd29c4:skills/it-lesson-plan/assets/samples/giao_an_scratch.json"])
     if g_code == 0 and g_stdout:
         old_json_path.write_text(g_stdout, encoding="utf-8")
         tgt_old = out_dir / "old_giao_an_scratch.docx"
@@ -227,4 +227,4 @@ def run_ac1_tests(ctx):
         has_warn = "title_lines" in b_err
         ctx.record(ac_id, (b_code == 0) and has_warn, desc, f"code={b_code}, has_warn={has_warn}, stderr={b_err.strip()}")
     else:
-        ctx.record(ac_id, False, desc, "Could not retrieve old JSON from git af635a8")
+        ctx.record(ac_id, False, desc, "Could not retrieve old JSON from git bbd29c4")

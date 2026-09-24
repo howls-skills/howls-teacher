@@ -37,7 +37,7 @@ def run_ac6_7_tests(ctx):
 
     # --- AC-6.2 ---
     ac_id = "AC-6.2"
-    desc = "All 8 v2.0.0 JSON files from git commit af635a8 build exit 0 without traceback"
+    desc = "All 8 v2.0.0 JSON files from git commit bbd29c4 build exit 0 without traceback"
     git_samples = [
         "skills/howls-core/assets/samples/worksheet.json",
         "skills/howls-core/assets/samples/exam.json",
@@ -51,15 +51,15 @@ def run_ac6_7_tests(ctx):
     ac_6_2_ok = True
     ac_6_2_errs = []
     for rel_path in git_samples:
-        git_spec = f"af635a8:howls-teacher-skills/{rel_path}"
+        git_spec = f"bbd29c4:{rel_path}"
         code, stdout, stderr = run_cmd(["git", "show", git_spec])
         if code != 0 or not stdout:
             ac_6_2_ok = False
             ac_6_2_errs.append(f"Cannot git show {git_spec}: {stderr}")
             continue
-        tmp_json = ctx.temp_dir / f"af635a8_{Path(rel_path).name}"
+        tmp_json = ctx.temp_dir / f"bbd29c4_{Path(rel_path).name}"
         tmp_json.write_text(stdout, encoding="utf-8")
-        tmp_out = out_dir / f"af635a8_{Path(rel_path).stem}.docx"
+        tmp_out = out_dir / f"bbd29c4_{Path(rel_path).stem}.docx"
         b_code, b_out, b_err = run_py_script(build_docx, [str(tmp_json), str(tmp_out)], env_vars=ctx.env())
         if b_code != 0:
             ac_6_2_ok = False
@@ -69,7 +69,7 @@ def run_ac6_7_tests(ctx):
     # --- AC-6.3 ---
     ac_id = "AC-6.3"
     desc = "Old JSON with answers: inline builds 1 docx with answers at end; subject_line warned on stderr"
-    de_luyen_git = "af635a8:howls-teacher-skills/skills/it-lesson-plan/assets/samples/de_luyen_scratch.json"
+    de_luyen_git = "bbd29c4:skills/it-lesson-plan/assets/samples/de_luyen_scratch.json"
     g_code, g_stdout, _ = run_cmd(["git", "show", de_luyen_git])
     ac_6_3_ok = False
     details_6_3 = []

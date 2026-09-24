@@ -13,7 +13,7 @@ set -uo pipefail
 
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]:-$0}")" && pwd)"
 PKG="$(dirname "$HERE")"
-REPO="$(dirname "$PKG")"
+REPO="$PKG"
 S="$PKG/skills"
 CORE="$S/howls-core/scripts"
 IT="$S/it-lesson-plan/scripts"
@@ -352,14 +352,14 @@ check_fails "test âm: header thiếu tên giáo viên" bash -c '
 
 # ===========================================================================
 echo; echo "== 7. JSON bản 2.0.0 vẫn dựng được (AC-6.2) =="
-check "JSON af635a8 dựng exit 0, không traceback" bash -c '
+check "JSON bbd29c4 dựng exit 0, không traceback" bash -c '
   PY="$1"; CORE="$2"; REPO="$3"; W="$4"
   cd "$REPO" || exit 1
-  git rev-parse --verify af635a8 >/dev/null 2>&1 || { echo "không có commit af635a8 (repo shallow?)"; exit 1; }
+  git rev-parse --verify bbd29c4 >/dev/null 2>&1 || { echo "không có commit bbd29c4 (repo shallow?)"; exit 1; }
   rc=0
-  for p in $(git ls-tree -r --name-only af635a8 | grep "assets/samples/.*\.json$"); do
+  for p in $(git ls-tree -r --name-only bbd29c4 | grep "assets/samples/.*\.json$"); do
     n=$(basename "$p" .json)
-    git show "af635a8:$p" > "$W/legacy/$n.json" || rc=1
+    git show "bbd29c4:$p" > "$W/legacy/$n.json" || rc=1
     if ! "$PY" "$CORE/build_docx.py" "$W/legacy/$n.json" "$W/legacy/$n.docx" >/dev/null 2>"$W/legacy/$n.err"; then
       echo "$n: exit khác 0"; rc=1
     fi

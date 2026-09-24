@@ -7,15 +7,15 @@
 #   agent hợp lệ: claude-code (alias claude), codex, hermes-agent (alias hermes), openclaw, antigravity
 #   bash install.sh --teacher "GV Nguyễn Văn A" --brand "LỚP TOÁN THẦY A" --contact "Zalo 09xx"
 #   bash install.sh --reconfigure        # nhập lại signature
-#   bash install.sh --plugin             # cài thêm dạng Claude Code plugin (marketplace local)
+#   bash install.sh --plugin             # cài thêm dạng Claude Code plugin (marketplace howls-skills)
 #   bash install.sh --copy               # copy thay vì symlink/npx (khi không dùng npx skills)
 #   bash install.sh --no-deps            # bỏ qua pip install
 #   HOWLS_PY=/đường/dẫn/python3 bash install.sh   # dùng bản Python khác (mặc định python3 trên PATH)
 #
 # Cũng chạy được qua npx skills (chỉ chép SKILL.md; vẫn cần install.sh --no-npx để cài deps + signature):
-#   npx skills add https://scm.howlpendragon.io.vn/howlpendragon/howls-skills.git -a claude-code   # tương tác: chọn header nhóm "Howls Teacher" để lấy cả bộ
+#   npx skills add https://scm.howlpendragon.io.vn/howls-skills/howls-teacher.git -a claude-code   # tương tác: chọn header nhóm "Howls Teacher" để lấy cả bộ
 #   ... -s howls-core howls-signature math-knowledge math-mcq math-essay math-worksheet math-lesson-plan math-solver-grader it-lesson-plan   # không tương tác
-#   -s '*' cài cả howls-claude-init; thêm -g nếu muốn user-level.
+#   thêm -g nếu muốn user-level.
 # Chạy từ thư mục dự án của bạn (nơi đặt tài liệu). Chạy ngay trong thư mục repo => symlink (dev).
 set -euo pipefail
 
@@ -163,8 +163,8 @@ if [ "$COPY" -eq 1 ]; then
 fi
 
 if [ "$PLUGIN" -eq 1 ] && command -v claude >/dev/null 2>&1; then
-  say "Đăng ký marketplace howls-skills (root repo) và cài plugin howls-teacher"
-  claude plugin marketplace add "$HERE/.." || true
+  say "Đăng ký marketplace howls-skills và cài plugin howls-teacher"
+  claude plugin marketplace add https://scm.howlpendragon.io.vn/howls-skills/howls-skills.git || true
   claude plugin install howls-teacher@howls-skills || true
 fi
 

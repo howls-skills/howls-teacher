@@ -2,6 +2,13 @@
 
 Format theo [Keep a Changelog](https://keepachangelog.com), version theo [Semantic Versioning](https://semver.org).
 
+## [3.0.1] - 2026-09-24
+
+### Changed
+
+- Chuyển sang repo riêng `howls-skills/howls-teacher` (giữ lịch sử, tag đổi thành `vX.Y.Z`). README cập nhật lệnh clone/cài; `install.sh --plugin` đăng ký marketplace remote `howls-skills/howls-skills` thay vì thư mục cha.
+- `tests/lint.sh` chỉ còn kiểm version `package.json` = `plugin.json` (entry marketplace nằm ở repo khác); test AC-6.2 trỏ commit đã viết lại lịch sử.
+
 ## [3.0.0] - 2026-09-21
 
 Đồng nhất form tài liệu giữa **Toán và Tin** và đưa chữ ký giáo viên lên mọi định dạng (docx, slide, zip).
