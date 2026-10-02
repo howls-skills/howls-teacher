@@ -27,6 +27,7 @@ Dùng hết bậc trên mới xuống bậc dưới, xét theo **từng Dạng /
 - SGK vẫn là **chuẩn tuyệt đối về lý thuyết** (định nghĩa, ký hiệu, phạm vi) — thay số chỉ áp cho bài tập.
 - Câu trắc nghiệm SGK thay số ⇒ dựng lại phương án nhiễu theo số mới (nhiễu = lỗi thật).
 - Bảng approval ghi bậc nguồn của từng bài: `TL` / `SGK-đổi số` / `mới`.
+- Bài bổ sung **không được trùng** bài đã có trong phiếu, cũng **không trùng ví dụ mẫu trong giáo án** đi kèm (học sinh đã được chữa) — đối chiếu cả hai trước khi chọn.
 
 ## 2. Bám đề mẫu khi người dùng đưa mẫu
 
@@ -64,7 +65,25 @@ Chọn đáp số đẹp phù hợp cấp học rồi dựng ngược đề. Ti�
 
 ## 5. Độ khó và số lượng
 
-- Phiếu luyện tập mặc định 10 bài: 4 NB – 3 TH – 2 VD – 1 VDC, tăng dần; bài cuối có `hint`.
+### 5.1 Phiếu bài tập: 70–80% bài cơ bản
+
+Mọi phiếu bài tập (phiếu lẻ, BTVN, phiếu kèm giáo án, phiếu luyện tập chương) có **70–80% bài cơ bản** trên tổng số câu/bài; phần còn lại là bài nâng cao. Đếm mỗi câu trắc nghiệm là 1, mỗi bài tự luận (kể cả có ý a, b, c) là 1.
+
+| Loại | Khi nào | Ghi chú |
+|---|---|---|
+| **Cơ bản (CB)** | Có bài tập SGK **cùng dạng** của bài đó (hoặc của chương, với phiếu luyện tập chương) **và** số bước suy luận ≤ bài SGK đó **và** số liệu / biến đổi không phức tạp hơn rõ rệt. Câu TN nhận biết / thông hiểu trực tiếp định nghĩa, quy tắc; bài thực tế giống ngữ cảnh SGK chỉ đổi số | Ghi được bài SGK tương ứng cụ thể (vd "2.14 tr.37", "Vận dụng tr.36") |
+| **Nâng cao (NC)** | Dạng không có trong bài tập SGK; thêm ≥ 1 bước suy luận so với bài SGK gần nhất; ghép kiến thức nhiều bài; tìm x / chứng minh / biện luận vượt SGK; số liệu lớn hoặc biến đổi dài bất thường; Dạng `n*.` (trừ khi giống hệt một bài SGK) | Nói được cụ thể vượt SGK ở đâu |
+
+- Phân loại bằng cách **đọc từng bài và đối chiếu với bài tập SGK cụ thể** (`_build/nguon_*.md` hoặc trang SGK). **Không suy từ nhãn `level`**: bài TH vẫn có thể vượt SGK, bài VD vẫn có thể đúng mức SGK. Bài có nhiều ý xếp theo ý khó nhất.
+- Thiếu CB ⇒ **thêm** bài CB theo thứ tự nguồn §1 (tài liệu thầy → SGK đổi số → tự soạn); thừa CB ⇒ thêm / nâng vài bài NC. Chỉnh phiếu đã có ⇒ quy trình bản v2 trong `math-worksheet/SKILL.md`.
+- Mức NB/TH/VD/VDC vẫn ghi ở `level` cho từng bài, nhưng tỉ lệ cần đạt là tỉ lệ CB/NC ở trên.
+
+### 5.2 Thứ tự trong mỗi phần
+
+Trong **mỗi Dạng** (và phần trắc nghiệm) xếp **dễ → khó**: bài CB trước bài NC, trong mỗi nhóm NB → TH → VD → VDC; cùng mức giữ thứ tự gốc. Bài bổ sung **chèn đúng vị trí theo mức**, không nối vào cuối dạng. Bài cuối phiếu có `hint` nếu là bài khó.
+
+### 5.3 Đề kiểm tra và quy tắc chung
+
 - Đề kiểm tra: theo ma trận trong reference môn; tổng thời gian làm ≈ thời gian đề (NB 1–2 phút, TH 3, VD 5–7, VDC 8–10).
 - Mỗi bài đủ dữ kiện, không thừa, một cách hiểu.
 - Không chừa dòng trống làm bài (`space` = 0) trừ khi thầy yêu cầu — học sinh làm vào vở.

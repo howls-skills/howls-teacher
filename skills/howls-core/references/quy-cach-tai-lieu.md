@@ -47,7 +47,7 @@ Mặc định **một tiêu đề in đậm căn giữa** (`title`, ví dụ `B�
 
 | Loại | Thứ tự các khối |
 |---|---|
-| Phiếu bài tập (`worksheet`) | Tiêu đề căn giữa → Họ tên/Lớp → **A. KIẾN THỨC CẦN NHỚ** (3–6 ý lớn, ý con thụt lề `  - `, theo quy tắc mỗi dòng một ý) → **B. BÀI TẬP** (các phần) → `--- Hết ---`. Đáp án ở **file riêng** `<tên>_DAP_AN.docx` (mặc định); `answers: "inline"` ⇒ *ngắt trang* → **ĐÁP ÁN – HƯỚNG DẪN GIẢI** ở cuối phiếu (hoặc theo `answers_title`) |
+| Phiếu bài tập (`worksheet`) | Tiêu đề căn giữa (không dòng phụ đề, không mục tóm tắt lý thuyết) → Họ tên/Lớp → **A. Trắc nghiệm** → **B. Tự luận** (các Dạng là mục con; khoá section `part`) — phiếu chỉ tự luận thì các Dạng là mục chính → `--- Hết ---`. Đáp án ở **file riêng** `<tên>_DAP_AN.docx` (mặc định); `answers: "inline"` ⇒ *ngắt trang* → **ĐÁP ÁN – HƯỚNG DẪN GIẢI** ở cuối phiếu (hoặc theo `answers_title`) |
 | Đề kiểm tra (`exam`) | Tiêu đề (+ mã đề nếu nhiều mã) + thời gian → Họ tên/Điểm → dòng hướng dẫn → Phần I trắc nghiệm, Phần II tự luận → `--------- HẾT ---------`. Đáp án ở **file riêng** `_DAP_AN.docx`: bảng đáp án từng mã, thang điểm, phân bố nội dung, hướng dẫn giải |
 | Giáo án chuyên đề (`lesson_plan`) | Tiêu đề `GIÁO ÁN CHUYÊN ĐỀ – <tên>` (+ `subtitle` tuỳ chọn) → (Dòng Họ tên/Lớp nếu là bài phát HS; kịch bản GV tắt) → (Mục tiêu trong khung, tuỳ chọn) → **PHẦN I. LÝ THUYẾT VÀ CÁC DẠNG TOÁN** → **PHẦN II. HỆ THỐNG BÀI TẬP** → `--- Hết ---`. Đáp án ở **file riêng** `<tên>_DAP_AN.docx` (mặc định khi có bài tập); `answers: "inline"` ⇒ *ngắt trang* → **PHẦN III. ĐÁP ÁN – HƯỚNG DẪN GIẢI** |
 

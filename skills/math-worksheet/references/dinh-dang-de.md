@@ -9,7 +9,7 @@
 | 3 | Vận dụng (VD) | 2–3 bước, kết hợp dạng | Giá vốn 80.000 đồng, bán lãi 15% giá vốn, sau đó giảm 10% giá bán. Giá cuối là bao nhiêu? |
 | 4 | Vận dụng cao (VDC) | Suy luận ngược, nhiều bước, dữ kiện gián tiếp | Sau khi giảm 20% rồi tăng 20%, giá một món hàng là 96.000 đồng. Giá ban đầu là bao nhiêu? |
 
-Phân bố mặc định cho phiếu luyện tập: 4 – 3 – 2 – 1 (trên 10 bài). Đề kiểm tra định kỳ: theo tỉ lệ điểm 4 – 3 – 2 – 1 (trên thang 10).
+Phiếu bài tập: tỉ lệ cần đạt là **70–80% bài cơ bản** (cùng độ khó bài tập SGK), xếp dễ → khó trong mỗi Dạng — xem `../../howls-core/references/nguyen-tac-ra-de.md` §5. Đề kiểm tra định kỳ: theo tỉ lệ điểm 4 – 3 – 2 – 1 (trên thang 10).
 
 ## Các dạng câu hỏi
 
@@ -149,16 +149,18 @@ Kiểm tra trước khi xuất: tổng số câu bằng số câu thật của �
 ## Cấu trúc phiếu bài tập (dạy thêm)
 
 ```
-PHIẾU BÀI TẬP – [CHỦ ĐỀ]
-Toán [lớp X] – [Ngày / Buổi số]
-Họ và tên: .................
-
-A. Kiến thức cần nhớ           ← 3–6 dòng công thức, ví dụ ngắn
-B. Bài tập
-   Bài 1. ... (NB)             ← có thể ẩn nhãn mức độ khi in cho học sinh
+PHIẾU BÀI TẬP – [CHỦ ĐỀ]        ← chỉ một dòng tiêu đề, không dòng phụ đề "Toán 6 – … – Bài N"
+Họ và tên: .................     ← không có mục tóm tắt lý thuyết
+A. Trắc nghiệm                  ← khi phiếu có trắc nghiệm (section `part`)
+   Câu 1. ... → Câu n.          ← dễ → khó
+B. Tự luận
+   Dạng 1. ...                  ← mục con; trong dạng: cơ bản trước, nâng cao sau
+      Bài 1. ...
    ...
-   Bài 10. (Thử thách) ...
+   Dạng n*. Nâng cao ...        ← cuối phiếu
 ```
+
+Phiếu chỉ có tự luận ⇒ không cần mục A/B, các Dạng là mục chính. Cơ bản chiếm 70–80% tổng số câu/bài.
 
 Đáp án – hướng dẫn giải ra **file riêng** `<tên>_DAP_AN.docx` (`"answers": "separate"`), dành cho giáo viên/phụ huynh; chỉ in chung một file (sau ngắt trang) khi thầy nói rõ muốn vậy.
 

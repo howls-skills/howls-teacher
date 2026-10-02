@@ -26,7 +26,9 @@
         "**Nhận dạng:** đề ghi \"Tính\", \"Thực hiện phép tính\", không kèm chữ \"hợp lí\" hay \"tính nhanh\".",
         "**Các bước giải:** (1) Đặt tính dọc, các chữ số thẳng cột. (2) Tính từ phải sang trái, nhớ và mượn. (3) Nhiều dấu thì làm từ trái sang phải.",
         "**Lỗi thường gặp:** học sinh đặt tính lệch hàng khi hai số khác số chữ số — mẹo: \"đơn vị dưới đơn vị, chục dưới chục\".",
-        "*Luyện tập: Phiếu bài tập – Dạng 1.*"
+        "**Gợi ý phiếu bài tập:**",
+        "  - Trên lớp: 2 bài đầu của Dạng 1.",
+        "  - Bài tập về nhà: các bài còn lại của Dạng 1."
       ],
       "examples": [
         {
@@ -45,7 +47,9 @@
         "**Nhận dạng:** đề ghi \"tính nhanh\", \"tính hợp lí\", \"tính nhẩm\"; có các số ghép lại được số tròn.",
         "**Các bước giải:** (1) Tìm các số có tổng tròn chục, tròn trăm. (2) Đổi chỗ và nhóm lại bằng dấu ngoặc. (3) Tính trong ngoặc rồi cộng các kết quả.",
         "**Lỗi thường gặp:** học sinh thêm mà quên bớt, viết 97 + 19 = 119 — mẹo: thêm bên này thì bớt bên kia.",
-        "*Luyện tập: Phiếu bài tập – Dạng 2.*"
+        "**Gợi ý phiếu bài tập:**",
+        "  - Trên lớp: 2 bài đầu của Dạng 2.",
+        "  - Bài tập về nhà: các bài còn lại của Dạng 2."
       ],
       "examples": [
         {
@@ -67,7 +71,9 @@
         "**Nhận dạng:** đề ghi \"Tìm số tự nhiên x, biết…\"; đẳng thức chỉ có phép cộng và phép trừ.",
         "**Các bước giải:** (1) Gọi tên vai trò của x trong phép tính. (2) Dùng đúng một quan hệ đã học. (3) Lặp lại tới khi còn x, thử lại.",
         "**Lỗi thường gặp:** học sinh dừng ở x + 14 = 309 rồi trả lời x = 309 — mẹo: luôn thử lại vào đề.",
-        "*Luyện tập: Phiếu bài tập – Dạng 3.*"
+        "**Gợi ý phiếu bài tập:**",
+        "  - Trên lớp: 2 bài đầu của Dạng 3.",
+        "  - Bài tập về nhà: các bài còn lại của Dạng 3."
       ],
       "examples": [
         {
@@ -90,7 +96,9 @@
         "**Nhận dạng:** đề kể một tình huống đời sống và hỏi tất cả, còn lại hay năm trước bao nhiêu.",
         "**Các bước giải:** (1) Tóm tắt: đề cho gì, hỏi gì. (2) Xác định đại lượng nào lớn hơn để chọn dấu. (3) Viết câu lời giải, phép tính có đơn vị, đáp số.",
         "**Lỗi thường gặp:** học sinh thấy chữ \"giảm\", \"ít hơn\" là trừ ngay — mẹo: hỏi số phải tìm nhiều hơn hay ít hơn.",
-        "*Luyện tập: Phiếu bài tập – Dạng 4.*"
+        "**Gợi ý phiếu bài tập:**",
+        "  - Trên lớp: 2 bài đầu của Dạng 4.",
+        "  - Bài tập về nhà: các bài còn lại của Dạng 4."
       ],
       "examples": [
         {
@@ -111,7 +119,9 @@
         "**Nhận dạng:** dãy tính có dấu \"…\", các số hạng liền nhau cách nhau cùng một khoảng.",
         "**Các bước giải:** (1) Tìm khoảng cách giữa hai số hạng liền nhau. (2) Số số hạng = (số lớn nhất − số nhỏ nhất) : khoảng cách + 1. (3) Tổng = (số lớn nhất + số nhỏ nhất) × số số hạng : 2.",
         "**Lỗi thường gặp:** học sinh quên cộng 1 khi đếm số số hạng — mẹo: \"đếm khoảng thì thiếu một\".",
-        "*Luyện tập: Phiếu bài tập – Dạng 5.*"
+        "**Gợi ý phiếu bài tập:**",
+        "  - Trên lớp: 2 bài đầu của Dạng 5.",
+        "  - Bài tập về nhà: các bài còn lại của Dạng 5."
       ],
       "examples": [
         {

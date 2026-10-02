@@ -2,6 +2,22 @@
 
 Format theo [Keep a Changelog](https://keepachangelog.com), version theo [Semantic Versioning](https://semver.org).
 
+## [4.0.0] - 2026-10-02
+
+### Added
+- `build_docx.py`: khoá section `part` — phiếu có cả trắc nghiệm và tự luận in mục **A. Trắc nghiệm** / **B. Tự luận**, các Dạng thành mục con (cả đề lẫn file đáp án); JSON không có `part` dựng y như cũ.
+- Giáo án chế độ A: khối **Gợi ý phiếu bài tập** (Trên lớp / Bài tập về nhà / khá, giỏi) cuối mỗi Dạng và mục tổng hợp "Gợi ý sử dụng phiếu bài tập", mỗi Câu/Bài đúng một lần (`khung-giao-an.md` §1.5).
+- `math-worksheet`: quy trình **chỉnh sửa phiếu đã có** — tạo bản `_v2`, giữ nguyên file cũ, giữ mọi bài cũ, soát lại phân loại rồi chỉ thêm bài.
+
+### Changed
+- Phiếu bài tập: **70–80% bài cơ bản** (cùng độ khó bài tập SGK, phân loại bằng đối chiếu bài SGK cụ thể, không suy từ nhãn mức độ) thay cho mặc định 4 NB – 3 TH – 2 VD – 1 VDC (`nguyen-tac-ra-de.md` §5.1, rubric K2).
+- Trong mỗi Dạng và phần trắc nghiệm xếp dễ → khó: bài cơ bản trước bài nâng cao, NB → TH → VD → VDC; bài bổ sung chèn đúng vị trí (§5.2).
+- Phiếu bài tập Toán không còn mục tóm tắt lý thuyết (`notes`), dòng phụ đề (`subtitle`) và `problems_title`; sample `worksheet.json` theo bố cục mới.
+- Bài bổ sung không được trùng bài đã có trong phiếu và ví dụ mẫu trong giáo án (§1).
+
+### Fixed
+- Tiêu đề section/part in `\*` thành `*` (trước đây lộ dấu gạch chéo, vd "Điền chữ số vào dấu \*").
+
 ## [3.0.1] - 2026-09-24
 
 ### Changed

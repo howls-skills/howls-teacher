@@ -9,14 +9,14 @@ Một file JSON = một tài liệu. Viết nội dung vào JSON rồi chạy
 |---|---|---|
 | `doc_type` | ✔ | `worksheet` (phiếu bài tập) · `exam` (đề kiểm tra) · `lesson_plan` (giáo án chuyên đề 3 phần) |
 | `title` | ✔ | Tiêu đề in đậm: `PHIẾU BÀI TẬP – CHUYỂN ĐỘNG ĐỀU`, `ĐỀ KIỂM TRA 15 PHÚT`, tên chuyên đề |
-| `subtitle` | | Dòng phụ (phiếu/giáo án): `Toán lớp 5 – Vận tốc, quãng đường, thời gian`. **Không in ở `exam`** — đề kiểm tra không ghi tên chương/bài/phạm vi |
+| `subtitle` | | Dòng phụ (giáo án): `Toán 6 – Kết nối tri thức – Bài 4`. **Phiếu bài tập Toán không đặt** (không in dòng phụ đề). **Không in ở `exam`** — đề kiểm tra không ghi tên chương/bài/phạm vi |
 | `grade`, `subject`, `topic` | | Siêu dữ liệu (không in), dùng để kiểm tra chương trình |
 | `student_line` | | Dòng "Họ và tên … Lớp …". Mặc định **true** cho mọi tài liệu phát cho học sinh (`worksheet`, `exam`, đề cương, giáo án lý thuyết; `exam` kèm "Điểm"). Chỉ không in ở file đáp án và giáo án kịch bản giáo viên (đặt `"student_line": false`). Chi tiết: xem `quy-cach-tai-lieu.md §S-13` |
 | `show_brand` | | `true` ⇒ khối tiêu đề 2 cột brand \| tên đề. Mặc định **false**: một tiêu đề in đậm căn giữa (+ `subtitle` nếu có). Signature giáo viên vẫn ở header mọi trang |
 | `balance_mcq` | | Mặc định `true`: script hoán vị phương án để đáp án đúng rải đều A/B/C/D (giữ nguyên nội dung câu, kể cả câu mẫu; bỏ qua câu `fixed_options`). Đặt `false` khi muốn giữ đúng thứ tự phương án của đề gốc |
 | `show_levels` | | `true` in nhãn `[NB]/[TH]/[VD]/[VDC]` cạnh số bài (bản giáo viên) |
 | `show_source` | | Ghi "(bài bổ sung)" trong đáp án cho bài `source: "moi"`. Mặc định: tự bật khi tài liệu có ít nhất một bài `source: "mau"` (trộn mẫu + mới), tắt khi toàn bộ là bài mới. Bài có `source_ref` luôn được ghi "(nguồn: …)" |
-| `notes` | | Danh sách dòng "Kiến thức cần nhớ" (phiếu: mục A; giáo án: mục 1 phần I) |
+| `notes` | | Danh sách dòng "Kiến thức cần nhớ" (giáo án: mục 1 phần I). **Phiếu bài tập Toán không đặt** (lý thuyết nằm ở giáo án); có `notes` thì phiếu in mục A. KIẾN THỨC CẦN NHỚ + `problems_title` |
 | `theory` | | Chỉ `lesson_plan`: các khối lý thuyết/dạng toán (xem dưới) |
 | `objectives` | | Chỉ `lesson_plan`: 2–4 dòng mục tiêu, in trong khung |
 | `sections` | ✔ | Danh sách phần bài tập (xem dưới) |
@@ -37,6 +37,7 @@ Một file JSON = một tài liệu. Viết nội dung vào JSON rồi chạy
 
 ```json
 { "title": "B. TỰ LUẬN – CẤP 1. KHỞI ĐỘNG",
+  "part": "B. Tự luận",       // tuỳ chọn: mục cha của section (xem dưới)
   "kind": "essay",            // essay (Bài N.) · mcq (Câu N., 4 phương án) · truefalse (Câu N., 4 ý Đ/S) · fill (Bài N., điền chỗ chấm)
   "intro": "…",               // tuỳ chọn, in nghiêng dưới tiêu đề phần
   "numbering": "restart",     // tuỳ chọn: đánh số lại từ 1 (mặc định: tiếp tục xuyên suốt tài liệu)
@@ -44,6 +45,17 @@ Một file JSON = một tài liệu. Viết nội dung vào JSON rồi chạy
   "shuffle": true,            // đề nhiều mã: xáo thứ tự bài trong phần (mặc định: mcq/truefalse true, essay false)
   "points_each": 0.25,        // đề kiểm tra: điểm mỗi câu ⇒ tự sinh dòng "Chọn chữ cái … (16 câu × 0,25 điểm = 4 điểm)"; phân số ghi "2/3" (chuỗi) hoặc 2/3
   "problems": [ … ] }
+```
+
+**Mục cha `part`** (phiếu bài tập có cả trắc nghiệm và tự luận): đặt `"part": "A. Trắc nghiệm"` cho section trắc
+nghiệm (title trùng part ⇒ chỉ in một lần) và `"part": "B. Tự luận"` cho mọi section Dạng. `build_docx.py` in `part`
+khi đổi phần, tiêu đề section lùi xuống một cấp (cả đề lẫn file đáp án). Không section nào có `part` ⇒ như cũ.
+
+```json
+"sections": [
+  { "part": "A. Trắc nghiệm", "title": "A. Trắc nghiệm", "kind": "mcq", "problems": [ … ] },
+  { "part": "B. Tự luận", "title": "Dạng 1. Nhận biết …", "kind": "essay", "problems": [ … ] },
+  { "part": "B. Tự luận", "title": "Dạng 2. …", "kind": "essay", "problems": [ … ] } ]
 ```
 
 Số thứ tự: `Bài` cho essay/fill, `Câu` cho mcq/truefalse; mỗi loại đếm riêng và **tiếp tục qua các phần** (giáo án: Bài 1–20 chạy liên tục qua CẤP 1/2/3). Muốn đặt nhãn tay: `"label": "Bài 3*."`.
@@ -107,8 +119,7 @@ Thứ tự in trong một khối: `heading` → `lines` → `code` → `table` �
 ## Ví dụ tối thiểu
 
 ```json
-{ "doc_type": "worksheet", "title": "PHIẾU BÀI TẬP – PHÉP NHÂN", "subtitle": "Toán lớp 3",
-  "notes": ["Muốn gấp một số lên nhiều lần, ta lấy số đó nhân với số lần."],
+{ "doc_type": "worksheet", "title": "PHIẾU BÀI TẬP – PHÉP NHÂN",
   "sections": [{ "kind": "essay", "problems": [
     { "level": "NB", "source": "moi",
       "text": "Bạn Lan có 6 viên bi, bạn Hùng có số bi gấp 4 lần bạn Lan. Hỏi bạn Hùng có bao nhiêu viên bi?",

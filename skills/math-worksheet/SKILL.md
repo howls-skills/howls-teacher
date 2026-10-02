@@ -14,10 +14,10 @@ description: 'Dùng khi soạn hoặc chỉnh sửa phiếu bài tập, BTVN, đ
 | Cấp / lớp | Suy từ chủ đề; tra `../math-knowledge/references/chuong-trinh/<cap>.md` |
 | Loại | "phiếu / bài tập / BTVN / đề cương" → `worksheet`; "đề kiểm tra / khảo sát / thi" → `exam` |
 | Dạng câu | Phiếu: tự luận (thêm trắc nghiệm nếu người dùng nói). Đề kiểm tra theo `references/dinh-dang-de.md` mục "Ba loại đề": **15'** chỉ TN NB–TH bài vừa học; **45'** TN 16×0,25 + TL 6đ, 1–2 chương gần, có câu chặn điểm 10; **định kỳ** theo format hiện hành cả kì/nửa kì; THPT theo đề tốt nghiệp 2025 |
-| Số bài | Phiếu 10 bài, 4 NB – 3 TH – 2 VD – 1 VDC, tăng dần, bài cuối có `hint` |
+| Số bài | Phiếu: **70–80% bài cơ bản** (cùng độ khó bài tập SGK của bài đó), còn lại nâng cao; mỗi Dạng xếp dễ → khó (CB trước NC, NB → TH → VD → VDC) — `../howls-core/references/nguyen-tac-ra-de.md` §5. Phiếu lẻ không nói số bài ⇒ ~10 bài; bài cuối có `hint` |
 | Đáp án | File riêng `_DAP_AN.docx` cho cả phiếu lẫn đề (`"answers": "separate"`); chỉ để `inline` khi thầy nói rõ muốn đáp án chung file |
 | Mã đề | Đề kiểm tra: mặc định 2 mã 01 (lẻ) / 02 (chẵn), nhiều hơn nếu được yêu cầu — cùng bộ câu, độ khó tương đương, chỉ xáo TN |
-| Đầu trang | Theo form chuẩn S-1…S-18 (`../howls-core/references/quy-cach-tai-lieu.md`). Phiếu: một tiêu đề căn giữa (`title`), dòng họ tên (`student_line` mặc định có). Đề kiểm tra: tiêu đề · mã đề (nếu nhiều mã: `ĐỀ LẺ (Mã đề 01)`) · thời gian · Họ tên/Điểm (không có dòng môn); **không ghi tên chương/bài/phạm vi**; tự luận `Bài 1 (2đ):` + dòng chấm; TN có dòng "Chọn chữ cái … (N câu × p điểm = X điểm)" — script tự lo khi có `points`/`points_each` |
+| Đầu trang | Theo form chuẩn S-1…S-18 (`../howls-core/references/quy-cach-tai-lieu.md`). Phiếu: một tiêu đề căn giữa (`title`), dòng họ tên (`student_line` mặc định có); **không** dòng phụ đề kiểu "Toán 6 – Kết nối tri thức – Bài 9" (không đặt `subtitle`), **không** tóm tắt lý thuyết (không đặt `notes`, `problems_title`). Phiếu có cả trắc nghiệm và tự luận ⇒ hai mục `A. Trắc nghiệm` / `B. Tự luận` bằng khoá section `part`, các Dạng là mục con (`../howls-core/references/schema.md` § `part`). Đề kiểm tra: tiêu đề · mã đề (nếu nhiều mã: `ĐỀ LẺ (Mã đề 01)`) · thời gian · Họ tên/Điểm (không có dòng môn); **không ghi tên chương/bài/phạm vi**; tự luận `Bài 1 (2đ):` + dòng chấm; TN có dòng "Chọn chữ cái … (N câu × p điểm = X điểm)" — script tự lo khi có `points`/`points_each` |
 | Nguồn | **3 bậc, hết bậc trên mới xuống bậc dưới** (chi tiết: `../howls-core/references/nguyen-tac-ra-de.md` §1): ① tài liệu thầy đưa (đề mẫu, phiếu cũ, tài liệu tham khảo) — giữ nguyên văn, `source: "mau"` + `source_ref`; ② bài SGK — giữ dạng, cách hỏi, ngữ cảnh, **chỉ thay số liệu**, `source: "moi"` + `source_ref: "SGK … – tr. N – Bài X (đã thay số)"`; ③ tự soạn — ngữ cảnh cụ thể, **bắt buộc trình preview để thầy duyệt** (bỏ qua chỉ khi thầy nói rõ làm luôn). Thầy bảo giữ nguyên bài SGK ⇒ coi là bậc ① |
 
 Chỉ hỏi khi thiếu thứ không đoán được; gộp thành một câu.
@@ -46,6 +46,18 @@ python ../howls-core/scripts/check_docx.py Phieu_BT_<chu_de>_L<lop>_DAP_AN.docx 
 ```
 
 Đề nhiều mã: `exam_codes` ⇒ `_DE_01`, `_DE_02`, `_DAP_AN` (bảng đáp án, phân bố nội dung, hướng dẫn giải từng mã, `scoring`). **Mã 02 phải khác mã 01 thật sự** — viết `variants["02"].sections` cùng ma trận (số câu, `unit`, `level`, `points`, dạng; tự luận giữ thứ tự độ khó) nhưng đổi số liệu và câu chữ/ngữ cảnh từng câu (VD hỏi "đúng" ↔ "sai", đổi tình huống); không câu nào trùng `text` với mã 01; mỗi câu có `check` riêng. Báo cáo: các file (kể cả `_DAP_AN.docx`), số bài theo bậc nguồn (tài liệu / SGK đổi số / tự soạn), kết quả verify, đã duyệt hay chưa; nhắc mở Word thật.
+
+## Chỉnh sửa phiếu đã có (bản v2)
+
+Thầy muốn chỉnh một phiếu đã soạn xong (đã phát / đã in) — vd chưa đạt 70–80% bài cơ bản:
+
+1. **Giữ nguyên file cũ** (JSON, .docx, .pdf). Tạo bản mới cùng thư mục, thêm hậu tố `_v2` (`Phieu_BT_<chu_de>_L<lop>_v2.json` → `.docx`, `_DAP_AN.docx`, `.pdf`); giáo án đi kèm cần đổi theo ⇒ `GA_<chu_de>_L<lop>_v2.json`.
+2. **Soát lại phân loại** CB/NC từng bài của phiếu cũ theo `../howls-core/references/nguyen-tac-ra-de.md` §5.1 (đối chiếu bài SGK cụ thể) trước khi thêm — phân loại sai làm thêm thừa bài.
+3. **Giữ mọi bài cũ**, nội dung không đổi; chỉ **thêm** bài (không bớt) cho đến khi CB đạt 70–80%. Nguồn bài thêm theo `nguyen-tac-ra-de.md` §1 (tài liệu thầy → SGK đổi số → tự soạn), không trùng bài đã có và không trùng ví dụ mẫu trong giáo án.
+4. Chèn bài mới đúng vị trí dễ → khó trong Dạng (`nguyen-tac-ra-de.md` §5.2); thứ tự tương đối của bài cũ chỉ đổi khi cần để bài CB đứng trước bài NC.
+5. Áp bố cục phiếu hiện hành (không `notes`, không `subtitle`, `part` A/B), build + `check_docx` + `math_verify.py check-json`; báo cáo %CB cũ → sau soát → v2 và danh sách bài thêm (nguồn, bậc, bài SGK tương ứng).
+
+Vòng sửa ngay trong lần soạn (thầy góp ý trước khi chốt) vẫn ghi đè và copy JSON cũ vào `_build/v1/`.
 
 ## Việc liên quan
 

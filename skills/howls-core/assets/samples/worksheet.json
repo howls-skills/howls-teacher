@@ -1,19 +1,34 @@
 {
   "doc_type": "worksheet",
   "title": "PHIẾU BÀI TẬP – TỔNG VÀ TỈ SỐ",
-  "subtitle": "Toán lớp 5 – Tìm hai số khi biết tổng và tỉ số của hai số đó",
   "grade": 5,
   "topic": "Tổng – tỉ",
   "show_levels": false,
   "answers": "separate",
-  "notes": [
-    "Vẽ sơ đồ đoạn thẳng: số bé gồm a phần, số lớn gồm b phần bằng nhau.",
-    "Tổng số phần bằng nhau: a + b (phần).",
-    "Giá trị một phần: Tổng : (a + b). Số bé = một phần × a; Số lớn = Tổng − Số bé."
-  ],
   "sections": [
     {
-      "title": "",
+      "title": "A. Trắc nghiệm",
+      "kind": "mcq",
+      "problems": [
+        {
+          "level": "NB",
+          "source": "moi",
+          "text": "Hai số có tổng là 60, số bé bằng 1/5 số lớn. Số bé là:",
+          "options": [
+            "12",
+            "10",
+            "50",
+            "15"
+          ],
+          "answer": "B",
+          "solution": "Tổng số phần: 1 + 5 = 6; số bé: 60 : 6 = 10. Phương án A là lỗi chia cho 5 (quên cộng phần của số bé).",
+          "check": "60/(1+5) == 10"
+        }
+      ],
+      "part": "A. Trắc nghiệm"
+    },
+    {
+      "title": "Dạng 1. Tìm hai số khi biết tổng và tỉ số",
       "kind": "essay",
       "problems": [
         {
@@ -75,27 +90,8 @@
             "64000/8000 == 8"
           ]
         }
-      ]
-    },
-    {
-      "title": "Trắc nghiệm",
-      "kind": "mcq",
-      "problems": [
-        {
-          "level": "NB",
-          "source": "moi",
-          "text": "Hai số có tổng là 60, số bé bằng 1/5 số lớn. Số bé là:",
-          "options": [
-            "12",
-            "10",
-            "50",
-            "15"
-          ],
-          "answer": "B",
-          "solution": "Tổng số phần: 1 + 5 = 6; số bé: 60 : 6 = 10. Phương án A là lỗi chia cho 5 (quên cộng phần của số bé).",
-          "check": "60/(1+5) == 10"
-        }
-      ]
+      ],
+      "part": "B. Tự luận"
     }
   ],
   "footer_note": "--- Hết ---"

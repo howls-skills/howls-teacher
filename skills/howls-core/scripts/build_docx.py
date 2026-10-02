@@ -214,14 +214,28 @@ def section_intro(sec, is_exam):
     return ""
 
 
+def section_heading(doc, secs, sec, level, state):
+    """In tiêu đề section. Khi có section mang `part` (vd "A. Trắc nghiệm", "B. Tự luận"), in `part` ở `level`
+    lúc đổi phần và lùi tiêu đề section xuống `level + 1`; section có `title` trùng `part` không in lại.
+    Không section nào có `part` ⇒ như cũ."""
+    has_parts = any(s.get("part") for s in secs)
+    part = sec.get("part")
+    if part and part != state.get("part"):
+        cd.heading(doc, part.replace("\\*", "*"), level)
+        state["part"] = part
+    title = sec.get("title")
+    if title and title != part:
+        cd.heading(doc, title.replace("\\*", "*"), level + 1 if has_parts else level)
+
+
 def render_sections(doc, data, heading_level=2, is_exam=False, base_dir=None):
     show_levels = bool(data.get("show_levels", False))
     secs = data.get("sections", [])
+    state = {}
     for sec in secs:
         if sec.get("page_break_before"):
             cd.page_break(doc)
-        if sec.get("title"):
-            cd.heading(doc, sec["title"], heading_level)
+        section_heading(doc, secs, sec, heading_level, state)
         intro = section_intro(sec, is_exam)
         if intro:
             cd.para(doc, intro, italic=True, space_after=4, keep_next=True)
@@ -279,9 +293,10 @@ def render_answers(doc, data, title="ĐÁP ÁN – HƯỚNG DẪN GIẢI", with_
         cd.heading(doc, title, 1)
     show_source = data.get("show_source", has_sample(data))
     secs = data.get("sections", [])
+    state = {}
     for sec in secs:
-        if sec.get("title") and len(secs) > 1:
-            cd.heading(doc, sec["title"], 2)
+        if len(secs) > 1:
+            section_heading(doc, secs, sec, 2, state)
         kind = sec.get("kind", "essay")
         probs = sec.get("problems", [])
         if kind == "mcq" and key_tables:

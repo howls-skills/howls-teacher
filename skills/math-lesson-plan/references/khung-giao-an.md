@@ -43,7 +43,7 @@ Năm mục bắt buộc của mỗi Dạng, đúng thứ tự:
 2. `**Các bước giải:**` — dòng lead, rồi **mỗi bước một dòng** `"  - (1) …"`, `"  - (2) …"`, `"  - (3) …"`; 2–3 bước, mỗi bước một hành động.
 3. `**Lỗi thường gặp:**` — *học sinh làm gì (sai ở đâu)*, **1 dòng**.
 4. `**Mẹo:**` — cách nhớ / cách tránh lỗi trên, **1 dòng**.
-5. `*Luyện tập: Phiếu bài tập – Dạng n.*` — n trùng số dạng bên phiếu.
+5. **Gợi ý phiếu bài tập** — dòng lead `"**Gợi ý phiếu bài tập:**"` rồi các dòng `"  - Trên lớp: Bài …."`, `"  - Bài tập về nhà: Bài …."`, (nếu có) `"  - Học sinh khá, giỏi (về nhà): Bài …."` — số bài **có thật** bên phiếu, thuộc đúng Dạng n của phiếu (quy tắc chia: §1.5).
 
 `examples`: **đúng 1 ví dụ** mỗi dạng, lời giải **tối thiểu**, đúng văn phong cấp học
 (`../../math-knowledge/references/loi-giai/<cap>.md`). Dạng mở rộng / nâng cao thêm một dòng in nghiêng ở đầu
@@ -62,7 +62,9 @@ dài quá 4 trang là đã viết thừa — cắt ví dụ thứ hai, cắt bư
     "  - (3) Lặp lại tới khi còn x, thử lại.",
     "**Lỗi thường gặp:** học sinh dừng ở x + 14 = 309 rồi trả lời x = 309.",
     "**Mẹo:** luôn thử lại vào đề.",
-    "*Luyện tập: Phiếu bài tập – Dạng 3.*"
+    "**Gợi ý phiếu bài tập:**",
+    "  - Trên lớp: Bài 9, 11.",
+    "  - Bài tập về nhà: Bài 10, 12."
   ],
   "examples": [
     { "text": "Tìm số tự nhiên x, biết: 987 − (x + 14) = 678.",
@@ -77,13 +79,16 @@ Dòng bắt đầu bằng 2 khoảng trắng = phép tính (script thụt thêm)
 
 ### 1.3 Phiếu bài tập đi kèm
 
-`doc_type: worksheet`, `answers: "separate"` (⇒ `build_docx.py` tự sinh `Phieu_BT_…_DAP_AN.docx`), `problems_title: "B. BÀI TẬP"`, `footer_note: "--- Hết ---"`, `notes`
-3–4 ý lớn tóm lý thuyết, ý con `"  - …"`, mỗi dòng một ý (làm bài không cần cầm giáo án). Soạn theo `../../math-worksheet`.
+`doc_type: worksheet`, `answers: "separate"` (⇒ `build_docx.py` tự sinh `Phieu_BT_…_DAP_AN.docx`), `footer_note: "--- Hết ---"`.
+**Không** `notes` (lý thuyết đã ở giáo án), **không** `subtitle` (không in dòng "Toán 6 – Kết nối tri thức – Bài N"),
+không `problems_title`. Phần trắc nghiệm đặt `"part": "A. Trắc nghiệm"`, mọi section Dạng đặt `"part": "B. Tự luận"`
+(Dạng thành mục con). **70–80% bài cơ bản**, trong mỗi phần xếp dễ → khó — `../../howls-core/references/nguyen-tac-ra-de.md` §5.
+Soạn theo `../../math-worksheet`.
 
 | Section | `kind` | Nội dung | Ghi chú |
 |---|---|---|---|
-| `Trắc nghiệm` | `mcq` | 8–10 câu NB–TH, 1–2 câu VD | Luôn đứng **đầu** phiếu; `intro`: "Chọn một phương án đúng cho mỗi câu." |
-| `Dạng 1. …` → `Dạng n. …` | `essay` | 2–6 bài mỗi dạng | **Trùng số và trùng tên với Dạng trong giáo án**; `intro` một câu nhắc cách làm |
+| `A. Trắc nghiệm` (`part` = title) | `mcq` | 8–10 câu NB–TH, 1–2 câu VD | Luôn đứng **đầu** phiếu; `intro`: "Chọn một phương án đúng cho mỗi câu." |
+| `Dạng 1. …` → `Dạng n. …` (`part: "B. Tự luận"`) | `essay` | 2–6 bài mỗi dạng, dễ → khó | **Trùng số và trùng tên với Dạng trong giáo án**; `intro` một câu nhắc cách làm |
 | Dạng mở rộng | `essay` | Dạng vượt trọng tâm bài (VD tổng dãy số cách đều) | `"page_break_before": true` — bắt đầu trang mới |
 | `Dạng n*. Nâng cao (dành cho học sinh khá, giỏi)` | `essay` | 3–5 bài VD/VDC | Xếp **cuối cùng**; nhãn có dấu `*`; mỗi bài khó có `hint` |
 
@@ -107,6 +112,15 @@ dạng · cách hỏi · ngữ cảnh (`source: "moi"` + `source_ref: "SGK … �
   mô tả trong ngoặc; đổi tên như GA "Dạng 2. Tính nhanh, tính hợp lí" ↔ phiếu "Dạng 2. Tính hợp lí, tính nhẩm" là **sai**).
 - Trắc nghiệm phủ các dạng đầu (NB–TH), không tạo dạng mới.
 
+
+### 1.5 Gợi ý bài làm trên lớp và bài tập về nhà (trong giáo án)
+
+Giáo án đánh dấu sẵn bài nào của phiếu chữa trên lớp, bài nào giao về nhà:
+
+- Cuối `lines` mỗi Dạng: khối **Gợi ý phiếu bài tập** (§1.1 mục 5). Dạng `n*.` nâng cao: "Trên lớp: chữa Bài … nếu còn thời gian" + "Bài tập về nhà (học sinh khá, giỏi): Bài …".
+- Cuối `theory` thêm mục level 2 `"N. Gợi ý sử dụng phiếu bài tập"` tổng hợp ba nhóm: **Trên lớp** (trắc nghiệm ~5 câu làm nhanh đầu giờ + tự luận ~2 bài/dạng: một bài NB, một bài TH/VD), **Bài tập về nhà** (phần cơ bản còn lại), **Dành cho học sinh khá, giỏi** (câu/bài nâng cao).
+- Mỗi Câu/Bài của phiếu xuất hiện **đúng một lần** trong mục tổng hợp (kiểm bằng script khi dựng).
+- Bài trùng hoặc gần ví dụ mẫu của giáo án ⇒ giao về nhà, không chữa lại trên lớp; ghi chú một dòng nghiêng.
 ---
 
 ## 2. Chế độ B – GA đầy đủ một file
@@ -155,7 +169,7 @@ trước nên phản xạ theo thói quen — *xử lý:* bắt khoanh từ kho�
 
 **Map Phần I ↔ Phần II** — cuối mỗi Dạng thêm một dòng in nghiêng trỏ đúng số bài luyện tập:
 `*Luyện tập tương ứng: Bài 3 (Cấp 1 – Khởi động), Bài 7 (Cấp 2 – Vận dụng), Bài 12 (Cấp 3 – Vận dụng cao).*`
-(chế độ A dùng `*Luyện tập: Phiếu bài tập – Dạng n.*` thay cho dòng này).
+(chế độ A dùng khối **Gợi ý phiếu bài tập** — §1.1 mục 5 — thay cho dòng này).
 
 Quy tắc: **mỗi dạng phải xuất hiện ở ít nhất 2 trong 3 cấp**; không có dạng nào trong Phần I mà Phần II không
 có bài, và không có bài nào ở Phần II không thuộc dạng nào — nếu có, bổ sung Dạng.
@@ -228,7 +242,8 @@ nguyên văn, `"source": "mau"` + `source_ref`; (2) bài SGK — giữ dạng ·
 - [ ] `sections: []`; file chỉ có PHẦN I; **2–4 trang** (thầy soát trên Word).
 - [ ] `notes` ≤ 5 ý lớn, ý con `"  - …"`; **không dòng nào gộp ≥ 2 ý bằng `;` `,`** (cả `notes` lẫn `lines`).
 - [ ] 3–6 Dạng; mỗi Dạng đủ 5 mục (bước giải mỗi bước một dòng, Lỗi 1 dòng + Mẹo 1 dòng) + **đúng 1** ví dụ, lời giải tối thiểu; dòng cuối là
-      `*Luyện tập: Phiếu bài tập – Dạng n.*` với n có thật bên phiếu.
+      khối **Gợi ý phiếu bài tập** (Trên lớp / Bài tập về nhà / khá, giỏi); cuối `theory` có mục tổng hợp
+      "Gợi ý sử dụng phiếu bài tập"; mỗi Câu/Bài của phiếu xuất hiện **đúng một lần** (§1.5).
 - [ ] Không dùng kiến thức vượt lớp (đối chiếu `math-knowledge/references/chuong-trinh/`).
 
 **Chế độ A — phiếu**
@@ -236,7 +251,9 @@ nguyên văn, `"source": "mau"` + `source_ref`; (2) bài SGK — giữ dạng ·
 - [ ] Section `Trắc nghiệm` (8–10 câu) đứng đầu, đáp án rải đều A/B/C/D.
 - [ ] Section Dạng **trùng số, trùng tên** với giáo án; mỗi dạng ≥ 2 bài; tổng ~20–26 bài.
 - [ ] Dạng mở rộng có `page_break_before: true`; dạng nâng cao `Dạng n*.` xếp cuối, bài khó có `hint`.
-- [ ] `problems_title: "B. BÀI TẬP"`; `Bài` chạy liên tục, không nhảy cóc, không lặp.
+- [ ] Không `notes`, không `subtitle`, không `problems_title`; có trắc nghiệm ⇒ `part` "A. Trắc nghiệm" / "B. Tự luận"; `Bài` chạy liên tục, không nhảy cóc, không lặp.
+- [ ] **70–80% bài cơ bản** (đối chiếu bài SGK cụ thể); mỗi Dạng xếp dễ → khó, bài CB trước bài NC (`../../howls-core/references/nguyen-tac-ra-de.md` §5).
+- [ ] Bài bổ sung không trùng ví dụ mẫu trong giáo án.
 - [ ] Nguồn đúng thứ tự 3 bậc: tài liệu (nguyên văn) → SGK **thay số** (`source_ref` có "(đã thay số)") → tự soạn; mọi bài tính toán có `check`; `math_verify.py check-json` sạch.
 - [ ] `answers: "separate"`; file `Phieu_BT_…_DAP_AN.docx` có sinh ra, đủ đáp án cho **mọi** câu/bài, cùng thứ tự và cùng số với đề.
 - [ ] Đáp án: dạng tính toán chỉ ghi đáp số, tìm x không có "Thử lại"; file đáp án ≤ ~1,5 lần phần đề.

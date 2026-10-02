@@ -20,7 +20,7 @@ T2,Trắc nghiệm,Nhiễu là lỗi thật,"Mỗi phương án nhiễu ứng v�
 T3,Trắc nghiệm,Phân bố đáp án gần đều,"Trong cả đề, số câu có đáp án A, B, C, D chênh nhau không quá 1; không có 3 câu liên tiếp cùng một chữ cái",mcq
 T4,Trắc nghiệm,Không dùng phương án gộp,"Không xuất hiện ""Tất cả các đáp án trên"", ""Không có đáp án nào"", ""Cả A và B"" trừ khi đề mẫu vốn có",mcq
 K1,Kết cấu,Đủ số bài,"Số bài bằng đúng số người dùng yêu cầu; không yêu cầu thì phiếu 8–12 bài, đề kiểm tra theo cấu trúc trong dinh-dang-de.md",all
-K2,Kết cấu,Độ khó tăng dần,"Thứ tự bài theo NB rồi TH, VD, VDC; tỉ lệ xấp xỉ 4–3–2–1 trên 10 bài; không có bài VDC đứng trước bài NB",all
+K2,Kết cấu,Độ khó tăng dần và đủ bài cơ bản,"Phiếu: 70–80% bài cơ bản (cùng độ khó bài tập SGK, đối chiếu bài SGK cụ thể); trong mỗi Dạng và phần trắc nghiệm bài cơ bản trước bài nâng cao, NB rồi TH, VD, VDC; đề kiểm tra theo ma trận; không có bài VDC đứng trước bài NB",all
 K3,Kết cấu,Đáp án tách khỏi đề,"Mặc định answers = separate cho mọi loại tài liệu (đáp án ra file _DAP_AN.docx riêng); chỉ dùng inline khi người dùng muốn đáp án chung file, khi đó đáp án nằm sau ngắt trang",all
 K4,Kết cấu,Không lộ đáp án trong đề,"Phần đề không chứa kết quả hay hướng dẫn giải chi tiết; trường hint chỉ định hướng cách nghĩ, không nêu phép tính",all
 K5,Kết cấu,Thời gian làm bài đủ,"time_minutes phù hợp: lớp 1–3 là 40 phút, lớp 4–5 là 40–60, lớp 6–9 là 60–90; ước 1,5–2 phút mỗi câu trắc nghiệm và 5–8 phút mỗi bài tự luận",exam
