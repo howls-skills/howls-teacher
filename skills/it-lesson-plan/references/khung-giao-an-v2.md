@@ -33,7 +33,7 @@ Tiêu đề trong file in ra đúng chuẩn S-14: `GIÁO ÁN CHUYÊN ĐỀ – <
 
 Hai dòng đầu của Mục I (`theory[0].lines`, trước bảng):
 - Dòng 1: `<thời lượng> · ~<sĩ số> học sinh · SGK: …` (ví dụ: `90 phút · ~10 học sinh · SGK: Tin học 3 KNTT Bài 14 · Tin học 4 KNTT Bài 13–14`). **Không có bài SGK tương ứng thì bỏ hẳn cụm `SGK: …`, không ghi "không có".**
-- Dòng 2: `Từ khoá: <3–5 keyword cách nhau · >` (ví dụ: `Từ khoá: Ra lệnh cho robot · Ba vùng màn hình · Kéo–ghép–xoá khối · Cờ xanh chạy, nút đỏ dừng · Lưu .sb3`).
+- Dòng 2: `Từ khoá: <3–5 keyword cách nhau · >` (ví dụ: `Từ khoá: Ba vùng màn hình · Kéo–ghép–xoá khối · Cờ xanh chạy, nút đỏ dừng · Lưu .sb3`).
 
 Tiếp theo là **một bảng 2 cột** (`widths: [3.4, 4.0]`) + một box nối cầu. 5–6 dòng; dòng cuối luôn là dòng **lưu bài**, nêu
 đúng tên file HS nộp: `B1_MeoDiNgang_<HoTen>.sb3`.
@@ -46,7 +46,7 @@ Tiếp theo là **một bảng 2 cột** (`widths: [3.4, 4.0]`) + một box nố
 Box `NỐI CẦU — bài này nằm ở đâu?` đúng 4 ý, mỗi ý một dòng:
 
 - `**TRƯỚC**` (bài/chương trước): em đã học gì — nói bằng việc HS đã làm, không bằng tên khái niệm.
-- `**BÀI NÀY:**` cái cũ biến thành cái mới ra sao. Đây là chỗ đặt ẩn dụ chính của buổi.
+- `**BÀI NÀY:**` cái cũ nâng thành cái mới ra sao — nói bằng kiến thức/thao tác cụ thể, không ẩn dụ.
 - `**SAU**` (bài kế): buổi tới nâng lên thế nào.
 - `**XA HƠN**` (chương/cấp sau): đích xa, để HS thấy mình đang leo thang.
 
@@ -56,20 +56,21 @@ Nội dung 4 ý lấy từ `0_Design/<chu_de>/<cap>.<chuong>_<Ten>.md` của bà
 
 **Một bảng duy nhất**, 4 cột `Thời gian | Hoạt động | Giáo viên | Học sinh`, `widths: [0.9, 1.5, 2.6, 2.4]`.
 
-Ô thời gian là **list 2 dòng**: `["0–15'", "HOOK"]` — mốc phút ở trên, tên hoạt động in đậm ở dưới.
+Ô thời gian là **list 2 dòng**: `["0–15'", "KIẾN THỨC"]` — mốc phút ở trên, tên hoạt động in đậm ở dưới.
 
 | Hoạt động | Thời lượng gợi ý | Việc |
 |---|---|---|
-| HOOK | 10–15' | Chiếu **sản phẩm cuối** trước (top-down): chạy đáp án mẫu buổi này + tiết mục cuối chương. Thêm một màn diễn/ẩn dụ đời thực |
-| UNPLUGGED | 10–15' | Không máy tính: giấy, thẻ bước, lưới ô. Có thì đặt sau HOOK; bài nặng thao tác có thể bỏ |
-| DEMO | 15–25' | Thầy làm trước lớp, chia 2 cụm nếu dài: `DEMO 1–2`, `DEMO 3–4` |
+| KIẾN THỨC | 10–15' | Chiếu các slide KIẾN THỨC: mỗi khái niệm định nghĩa/cú pháp + 1 ví dụ tối giản, hỏi nhanh 1–2 câu |
+| DEMO | 20–30' (dài nhất sau thực hành) | GV demo **trực tiếp trên phần mềm** theo mục III Bước 1…n, chạy đáp án mẫu; HS làm theo trên máy |
 | THỰC HÀNH | **≥ 25'** | HS ngồi máy làm từ template. Cứng: dưới 25' là cắt DEMO, không cắt thực hành |
 | TỔNG KẾT | 8–10' | Vài HS chạy bài trước lớp, chốt 3 kiến thức, giao BTVN |
 
-Cột **Giáo viên**: mệnh lệnh cụ thể — nói gì, bấm gì, hỏi gì, ẩn dụ nào, chốt câu nào. Cột **Học sinh**: HS làm
+Không còn HOOK / UNPLUGGED / khởi động / ẩn dụ đời sống.
+
+Cột **Giáo viên**: mệnh lệnh cụ thể — nói gì, bấm gì, hỏi gì, chốt câu nào. Cột **Học sinh**: HS làm
 gì quan sát được. Cả hai viết câu ngắn, không viết "GV hướng dẫn HS tìm hiểu…".
 
-**Mốc thời gian phải cộng đúng 90'** và nối liền nhau: `0–15' · 15–30' · 30–48' · 48–58' · 58–82' · 82–90'`.
+**Mốc thời gian phải cộng đúng 90'** và nối liền nhau: `0–15' · 15–40' · 40–80' · 80–90'`.
 
 ## 4. III. DEMO TỪNG BƯỚC
 
@@ -81,11 +82,13 @@ Mỗi `Bước n — <việc>` là một heading level 2 + **một bảng 3 cộ
   `Trang đầu (Home) → nhóm Số (Number) → chọn Phần trăm (%)`. Có tên tiếng Anh trong ngoặc cho menu.
 - **Kết quả**: HS **nhìn thấy gì** sau thao tác đó. Không bỏ trống, không ghi "hoàn thành".
 
+Mục III giữ **đầy đủ bước thao tác** (đây là chỗ GV cầm để demo trực tiếp), viết thẳng, bỏ kể chuyện/ẩn dụ.
+
 3–5 bước là vừa. Sau các bước, hai mục cố định:
 
 - `Lỗi thường gặp khi HS ngồi máy` — bảng 2 cột `Hiện tượng | Xử lý ngay`, `widths: [3.7, 3.7]`, 6–8 dòng.
   Hiện tượng là **cái HS kêu lên**: "Bấm cờ xanh mà mèo không nhúc nhích". Xử lý là một câu làm được ngay.
-- `Đề bài thực hành (58–82')` — một dòng đề in đậm + các gạch đầu dòng, mỗi dòng một bước. Dòng cuối luôn là
+- `Đề bài thực hành (40–80')` — một dòng đề in đậm + các gạch đầu dòng, mỗi dòng một bước. Dòng cuối luôn là
   lưu file đúng tên.
 
 ## 5. Ánh xạ khung → JSON
@@ -121,7 +124,7 @@ Bản đầy đủ: `../assets/samples/giao_an_scratch.json`. Bộ khung tối t
   "theory": [
     { "heading": "I. MỤC TIÊU", "level": 1,
       "lines": ["90 phút · ~10 học sinh · SGK: Tin học 3 KNTT Bài 14",
-                "Từ khoá: Ra lệnh cho robot · Ba vùng màn hình · Kéo–ghép–xoá khối · Lưu .sb3"],
+                "Từ khoá: Ba vùng màn hình · Kéo–ghép–xoá khối · Lưu .sb3"],
       "table": { "headers": ["Sau buổi này, HS có thể…", "Kiểm tra nhanh"], "widths": [3.4, 4.0],
                  "rows": [["Kéo, ghép, tách, xoá khối lệnh", "Ghép 3 khối · tách 1 khối · kéo 1 khối trả về hộp"]] },
       "box": { "title": "NỐI CẦU — bài này nằm ở đâu?",
@@ -131,9 +134,9 @@ Bản đầy đủ: `../assets/samples/giao_an_scratch.json`. Bộ khung tối t
                          "**XA HƠN** (1.2): từ tiết mục lẻ thành phim nhiều cảnh."] } },
     { "heading": "II. TIẾN TRÌNH 90 PHÚT", "level": 1,
       "table": { "headers": ["Thời gian", "Hoạt động", "Giáo viên", "Học sinh"], "widths": [0.9, 1.5, 2.6, 2.4],
-                 "rows": [[["0–15'", "HOOK"], "GV đóng robot pha sữa",
-                           "Làm đúng từng chữ HS hô; nghe “đổ sữa” là đổ ra bàn vì chưa ai bảo lấy cốc.",
-                           "Hô lệnh, phát hiện bước thiếu, sửa lại dãy lệnh."]] } },
+                 "rows": [[["0–15'", "KIẾN THỨC"], "Slide 2–4: ba vùng màn hình · kéo–ghép khối · cờ xanh, lưu .sb3",
+                           "Chiếu từng slide kiến thức, mỗi slide 1 ví dụ. Hỏi nhanh: “Cụm khối chạy theo thứ tự nào?”",
+                           "Đọc ví dụ trên slide, gọi tên ba vùng màn hình."]] } },
     { "heading": "III. DEMO TỪNG BƯỚC", "level": 1, "lines": [] },
     { "heading": "Bước 1 — Mở Scratch và gọi tên ba vùng màn hình", "level": 2,
       "table": { "headers": ["Thao tác", "Cách làm", "Kết quả"], "widths": [1.6, 3.6, 2.2],
@@ -163,8 +166,8 @@ Thụt lề trong chuỗi giữ nguyên khi in. Code dài quá 12 dòng ⇒ cắ
 - [ ] `part1_title: ""`, `notes: []`, `sections: []` ⇒ build **không** sinh file `_DAP_AN.docx`.
 - [ ] Bảng mục tiêu: mọi dòng "Kiểm tra nhanh" quan sát được ngay; có dòng lưu file đúng tên `B<n>_<TenBai>_<HoTen>.<ext>`.
 - [ ] Box nối cầu đủ 4 ý TRƯỚC / BÀI NÀY / SAU / XA HƠN, lấy từ `0_Design` thật.
-- [ ] Tiến trình: mốc thời gian nối liền, **cộng đúng 90'**, THỰC HÀNH ≥ 25'; HOOK chiếu sản phẩm cuối.
-- [ ] Đúng **3 kiến thức chính**, mỗi cái có một ẩn dụ đời thực, dạy đúng lúc HS gặp vấn đề.
+- [ ] Tiến trình: mốc thời gian nối liền, **cộng đúng 90'**, đủ KIẾN THỨC → DEMO → THỰC HÀNH → TỔNG KẾT, THỰC HÀNH ≥ 25'; không HOOK / UNPLUGGED.
+- [ ] Đúng **3 kiến thức chính**, mỗi cái định nghĩa/cú pháp trực tiếp + 1 ví dụ tối giản; không ẩn dụ, không kể chuyện.
 - [ ] Mỗi bước demo là một bảng 3 cột, cột Kết quả không trống; có mục Lỗi thường gặp và Đề bài thực hành.
 - [ ] Tổng `widths` mỗi bảng ≈ 7,4.
 - [ ] Mọi khối/hàm/thao tác xuất hiện ở `4_DE_LUYEN.docx` và `5_PHIEU_BT.docx` đều đã dạy ở phần III.

@@ -98,8 +98,8 @@ Mọi file sinh ra và tài liệu lưu trữ bắt buộc đặt tên bằng ch
 ## Kiểm tra sau khi dựng
 
 Script kiểm tra tự động gồm 3 công cụ:
-- **Tài liệu .docx (Toán & Tin):** `python scripts/check_docx.py out.docx --json out.json` – fail nếu có highlight/nền màu, thiếu header signature, thiếu số trang, số bài không khớp JSON, thiếu phần đáp án, hoặc chứa ký tự `—` (U+2014) trong khối tiêu đề / các trường `title`/`subtitle`.
+- **Tài liệu .docx (Toán & Tin):** `python scripts/check_docx.py out.docx --json _build/out.json` – fail nếu có highlight/nền màu, thiếu header signature, thiếu số trang, số bài không khớp JSON, thiếu phần đáp án, hoặc chứa ký tự `—` (U+2014) trong khối tiêu đề / các trường `title`/`subtitle`.
 - **Slide trình chiếu .pptx (Tin):** `python ../it-lesson-plan/scripts/check_pptx.py out.pptx [--slide-font <font>]` – kiểm tra font theo cấu hình (mặc định Montserrat, code Courier New) và cover slide có tên giáo viên.
 - **Gói sản phẩm .zip (Tin):** `python ../it-lesson-plan/scripts/check_zip.py out.zip` – kiểm tra zip phẳng, `README.txt` chuẩn ASCII và có dòng `Giao vien: <tên bỏ dấu>` ở đầu.
 
-Không xuất PDF để verify; luôn nhắc người dùng mở bằng Word thật để soát bố cục: số trang từng phần, phần `page_break_before` bắt đầu trang mới, không có trang trống nửa chừng, ký hiệu ℕ − × hiển thị đúng, tràn lề, font tiếng Việt. `scripts/export_pdf.sh out.docx` (macOS có Microsoft Word) chỉ chạy khi người dùng yêu cầu bản PDF để in.
+Tạo tài liệu chỉ ra .docx, không kèm PDF. Không xuất PDF để verify; luôn nhắc người dùng mở bằng Word thật để soát bố cục: số trang từng phần, phần `page_break_before` bắt đầu trang mới, không có trang trống nửa chừng, ký hiệu ℕ − × hiển thị đúng, tràn lề, font tiếng Việt. `scripts/export_pdf.sh out.docx` (macOS có Microsoft Word) chỉ chạy khi người dùng yêu cầu bản PDF để in.

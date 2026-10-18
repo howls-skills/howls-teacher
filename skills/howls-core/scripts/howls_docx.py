@@ -70,7 +70,13 @@ def run(p, text, size=None, bold=False, italic=False, color=INK, font=None):
 
 
 _MARK = re.compile(r"(\*\*[^*]+\*\*|\*[^*]+\*)")
-_FRAC = re.compile(r"\{([^{}/]+)/([^{}/]+)\}")
+# Hệ phương trình viết nhiều dòng: "…⎧ pt1\n  ⎨ pt2\n  ⎩ pt3[\tphần sau]"
+_SYS = re.compile(r"⎧([^\n]*)((?:\n[ \t]*⎨[^\n]*)*)\n[ \t]*⎩([^\n\t]*)(\t[^\n]*)?")
+
+
+def _sys_rows(m):
+    mids = [ln.strip()[1:] for ln in m.group(2).split("\n") if ln.strip()]
+    return [r.strip() for r in [m.group(1), *mids, m.group(3)]]
 
 
 # `\*` `\{` `\}` -> chỗ giữ tạm (không đụng markup), khôi phục khi đã tách xong
@@ -92,7 +98,11 @@ def _unesc(s):
 def text_width(s):
     """Độ rộng hiển thị ước lượng: phân số {tử/mẫu} xếp tầng chỉ chiếm max(len tử, len mẫu),
     không phải toàn bộ ký tự thô. Dùng để chọn bố cục phương án trắc nghiệm."""
-    return len(_FRAC.sub(lambda m: "x" * max(len(m.group(1).strip()), len(m.group(2).strip())), s))
+    s = _SYS.sub(lambda m: max(_sys_rows(m), key=len) + (m.group(4) or ""), s)
+    def w(t):
+        return sum(len(x[1]) if x[0] == "t" else max(w(x[1]), w(x[2])) if x[0] == "f" else w(x[2]) + 1
+                   for x in _parse(t))
+    return w(s)
 
 
 def _math_rpr(size, bold, color):
@@ -109,44 +119,160 @@ def _math_rpr(size, bold, color):
     return rpr
 
 
+def _mrun(txt, size, bold, color, nor=False):
+    """m:r chữ thẳng (m:sty 'p') trong công thức; nor=True => chữ thường theo font tài liệu
+    (m:nor), không đổi sang Cambria Math."""
+    r = OxmlElement('m:r')
+    mpr = OxmlElement('m:rPr')
+    sty = OxmlElement('m:sty'); sty.set(qn('m:val'), 'p'); mpr.append(sty)
+    if nor:
+        mpr.append(OxmlElement('m:nor'))
+    r.append(mpr); r.append(_math_rpr(size, bold, color))
+    t = OxmlElement('m:t'); t.text = txt
+    t.set(qn('xml:space'), 'preserve'); r.append(t)
+    return r
+
+
+def _match(s, i):
+    """Vị trí ngoặc } đóng ứng với { tại s[i]; -1 nếu không cân."""
+    depth = 0
+    for j in range(i, len(s)):
+        depth += {"{": 1, "}": -1}.get(s[j], 0)
+        if depth == 0:
+            return j
+    return -1
+
+
+def _top_slash(s):
+    depth = 0
+    for j, c in enumerate(s):
+        depth += {"{": 1, "}": -1}.get(c, 0)
+        if c == "/" and depth == 0:
+            return j
+    return -1
+
+
+def _parse(s):
+    """Tách text đã _esc thành mảnh: ('t', chữ) | ('f', tử, mẫu) cho {tử/mẫu} |
+    ('r', bậc, biểu thức) cho √{…} / ∛{…}. Lồng nhau được ({√{3}/2}, √{{1/2}})."""
+    out, buf, i = [], "", 0
+    while i < len(s):
+        rad = s[i] in "√∛" and s[i + 1:i + 2] == "{"
+        k = i + 1 if rad else i
+        j = _match(s, k) if s[k] == "{" else -1
+        inner = s[k + 1:j] if j > 0 else ""
+        if rad and j > 0:
+            out.append(("t", buf)); buf = ""
+            out.append(("r", "3" if s[i] == "∛" else "", inner))
+            i = j + 1
+        elif not rad and j > 0 and _top_slash(inner) > 0:
+            q = _top_slash(inner)
+            out.append(("t", buf)); buf = ""
+            out.append(("f", inner[:q].strip(), inner[q + 1:].strip()))
+            i = j + 1
+        else:
+            buf += s[i]; i += 1
+    out.append(("t", buf))
+    return [x for x in out if x != ("t", "")]
+
+
+def _has_math(s):
+    return any(x[0] != "t" for x in _parse(s))
+
+
+def _math_into(e, s, size, bold, color):
+    """Thêm các phần tử OMML của text s (đã _esc) vào phần tử e. Chữ dùng font tài liệu (m:nor);
+    ở chế độ m:nor Word đổi − thành gạch nối ngắn => in dấu trừ bằng gạch ngang –."""
+    for x in _parse(s):
+        if x[0] == "t":
+            e.append(_mrun(_unesc(x[1]).replace("−", "–"), size, bold, color, nor=True))
+        elif x[0] == "f":
+            f = OxmlElement('m:f')
+            fpr = OxmlElement('m:fPr')
+            ctrl = OxmlElement('m:ctrlPr'); ctrl.append(_math_rpr(size, bold, color))
+            fpr.append(ctrl); f.append(fpr)
+            for tag, part in (('m:num', x[1]), ('m:den', x[2])):
+                el = OxmlElement(tag); _math_into(el, part, size, bold, color); f.append(el)
+            e.append(f)
+        else:
+            r = OxmlElement('m:rad')
+            rpr = OxmlElement('m:radPr')
+            if not x[1]:
+                h = OxmlElement('m:degHide'); h.set(qn('m:val'), '1'); rpr.append(h)
+            ctrl = OxmlElement('m:ctrlPr'); ctrl.append(_math_rpr(size, bold, color)); rpr.append(ctrl)
+            r.append(rpr)
+            deg = OxmlElement('m:deg')
+            if x[1]:
+                deg.append(_mrun(x[1], size, bold, color, nor=True))
+            body = OxmlElement('m:e'); _math_into(body, x[2], size, bold, color)
+            r.append(deg); r.append(body)
+            e.append(r)
+
+
 def omath_frac(p, num, den, size=None, bold=False, color=INK):
-    """Chèn phân số xếp tầng (OMML m:f) vào cuối paragraph p; chữ thẳng (m:sty 'p'), không nghiêng."""
+    """Chèn phân số xếp tầng (OMML m:f) vào cuối paragraph p."""
     om = OxmlElement('m:oMath')
-    f = OxmlElement('m:f')
-    fpr = OxmlElement('m:fPr')
-    ctrl = OxmlElement('m:ctrlPr'); ctrl.append(_math_rpr(size, bold, color))
-    fpr.append(ctrl); f.append(fpr)
-    for tag, txt in (('m:num', num), ('m:den', den)):
-        part = OxmlElement(tag)
-        r = OxmlElement('m:r')
-        mpr = OxmlElement('m:rPr')
-        sty = OxmlElement('m:sty'); sty.set(qn('m:val'), 'p'); mpr.append(sty)
-        r.append(mpr); r.append(_math_rpr(size, bold, color))
-        t = OxmlElement('m:t'); t.text = txt; r.append(t)
-        part.append(r); f.append(part)
-    om.append(f)
+    _math_into(om, _esc("{%s/%s}" % (num, den)), size, bold, color)
+    p._p.append(om)
+    return om
+
+
+def omath_system(p, rows, size=None, bold=False, color=INK):
+    """Chèn hệ phương trình: ngoặc nhọn trái (m:d begChr '{', endChr rỗng) bao m:eqArr,
+    mỗi hàng một m:e (phân số, căn trong hàng vẫn dựng được). rows là text đã _esc."""
+    om = OxmlElement('m:oMath')
+    d = OxmlElement('m:d')
+    dpr = OxmlElement('m:dPr')
+    for tag, val in (('m:begChr', '{'), ('m:endChr', '')):
+        e = OxmlElement(tag); e.set(qn('m:val'), val); dpr.append(e)
+    ctrl = OxmlElement('m:ctrlPr'); ctrl.append(_math_rpr(size, bold, color)); dpr.append(ctrl)
+    d.append(dpr)
+    de = OxmlElement('m:e')
+    arr = OxmlElement('m:eqArr')
+    for row in rows:
+        e = OxmlElement('m:e')
+        e.append(_mrun("&", size, bold, color))   # điểm canh ở đầu hàng => các hàng thẳng lề trái
+        _math_into(e, row, size, bold, color)
+        arr.append(e)
+    de.append(arr); d.append(de); om.append(d)
     p._p.append(om)
     return om
 
 
 def _plain(p, text, size, bold, italic, color):
-    """Mảnh text đã tách **đậm**/*nghiêng*: tách tiếp {tử/mẫu} thành phân số, phần còn lại là run thường."""
-    last = 0
-    for m in _FRAC.finditer(text):
-        if m.start() > last:
-            run(p, _unesc(text[last:m.start()]), size, bold, italic, color)
-        omath_frac(p, _unesc(m.group(1)).strip(), _unesc(m.group(2)).strip(), size, bold, color)
-        last = m.end()
-    if last < len(text):
-        run(p, _unesc(text[last:]), size, bold, italic, color)
+    """Mảnh text đã tách **đậm**/*nghiêng*: {tử/mẫu}, √{…}, ∛{…} thành công thức, còn lại là run thường."""
+    for x in _parse(text):
+        if x[0] == "t":
+            run(p, _unesc(x[1]), size, bold, italic, color)
+        else:
+            om = OxmlElement('m:oMath')
+            _math_into(om, "{%s/%s}" % x[1:] if x[0] == "f" else ("∛{%s}" if x[1] else "√{%s}") % x[2],
+                       size, bold, color)
+            p._p.append(om)
 
 
 def rich(p, text, size=None, bold=False, italic=False, color=INK):
     r"""Thêm text có markup **đậm** / *nghiêng* / phân số {tử/mẫu} vào paragraph p.
     Viết `\*` để in dấu * thật (ℕ\*, x\*y), `\{` `\}` để in ngoặc nhọn thật;
     *nghiêng* chỉ được nhận khi dấu * không dính chữ/số ở phía ngoài (3*4*5 giữ nguyên).
-    Phân số: {1/4} xếp tầng, hỗn số viết liền 10{1/4}; "3/4" không ngoặc giữ nguyên như cũ."""
+    Phân số: {1/4} xếp tầng, hỗn số viết liền 10{1/4}; "3/4" không ngoặc giữ nguyên như cũ.
+    Căn: √{2x + 1}, căn bậc ba ∛{a}; lồng được {√{3}/2}, √{{1/2}}.
+    Hệ phương trình: dòng chứa "⎧ pt1", (các dòng "⎨ pt"), dòng "⎩ ptn" => ngoặc nhọn OMML;
+    chữ sau tab ở dòng ⎩ in sau hệ (vd "\t(*)")."""
     text = _esc(text)
+    last = 0
+    for m in _SYS.finditer(text):
+        _marks(p, text[last:m.start()], size, bold, italic, color)
+        omath_system(p, _sys_rows(m), size, bold, color)
+        if m.group(4):
+            _marks(p, m.group(4), size, bold, italic, color)
+        last = m.end()
+    _marks(p, text[last:], size, bold, italic, color)
+    return p
+
+
+def _marks(p, text, size, bold, italic, color):
+    """Tách **đậm** / *nghiêng* trong text đã _esc."""
     last = 0
     for m in _MARK.finditer(text):
         tok = m.group(0)
@@ -165,7 +291,6 @@ def rich(p, text, size=None, bold=False, italic=False, color=INK):
         last = m.end()
     if last < len(text):
         _plain(p, text[last:], size, bold, italic, color)
-    return p
 
 
 def para(doc, text="", size=None, bold=False, italic=False, color=INK,
@@ -201,7 +326,10 @@ def heading(doc, text, level=1):
     p.paragraph_format.space_after = Pt(6)
     p.paragraph_format.keep_with_next = True
     size = {1: 15, 2: 13, 3: 12.5}.get(level, 12)
-    style_run(p.add_run(text), size, True, level == 3, NAVY)
+    if _has_math(_esc(text)):   # tên Dạng có căn/phân số => dựng công thức (không xử lý **/*)
+        _plain(p, _esc(text), size, True, level == 3, NAVY)
+    else:
+        style_run(p.add_run(text), size, True, level == 3, NAVY)
     if level == 1:
         pPr = p._p.get_or_add_pPr()
         pbdr = OxmlElement('w:pBdr')
@@ -470,7 +598,13 @@ def solution_lines(doc, lines, indent=0.3):
     bằng 2 khoảng trắng thụt thêm (phép tính)."""
     if isinstance(lines, str):
         lines = [lines]
+    merged = []   # hệ tách ⎧ … ⎩ thành nhiều phần tử => gộp thành một dòng cho rich()
     for ln in lines:
+        if merged and "⎧" in merged[-1] and "⎩" not in merged[-1] and ln.strip()[:1] in ("⎨", "⎩"):
+            merged[-1] += "\n" + ln.strip()
+        else:
+            merged.append(ln)
+    for ln in merged:
         if ln.strip().startswith("Đáp số"):
             para(doc, ln.strip(), align=WD_ALIGN_PARAGRAPH.RIGHT, space_after=4, bold=False)
         elif ln.startswith("  "):

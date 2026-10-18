@@ -32,7 +32,7 @@ Chỉ hỏi khi thiếu thứ không đoán được; gộp thành một câu.
 ## Kiểm chứng (check) → trình duyệt (approval)
 
 ```bash
-python ../math-solver-grader/scripts/math_verify.py check-json phieu.json
+python ../math-solver-grader/scripts/math_verify.py check-json _build/phieu.json
 ```
 
 FAIL ⇒ giải lại bài đó, sửa đề hoặc lời giải, không sửa `check`. Rà `../howls-core/references/rubric-tu-cham.csv`. Rồi trình bản nháp trong chat: cấu trúc + bảng bài (số · nguồn `TL`/`SGK-đổi số`/`mới` · mức · đáp số) + điểm cần thầy quyết; chờ OK trừ khi được bảo làm luôn.
@@ -40,9 +40,9 @@ FAIL ⇒ giải lại bài đó, sửa đề hoặc lời giải, không sửa `
 ## Dựng file (artifact → verify)
 
 ```bash
-python ../howls-core/scripts/build_docx.py phieu.json Phieu_BT_<chu_de>_L<lop>.docx
-python ../howls-core/scripts/check_docx.py Phieu_BT_<chu_de>_L<lop>.docx --json phieu.json
-python ../howls-core/scripts/check_docx.py Phieu_BT_<chu_de>_L<lop>_DAP_AN.docx --json phieu.json
+python ../howls-core/scripts/build_docx.py _build/phieu.json Phieu_BT_<chu_de>_L<lop>.docx
+python ../howls-core/scripts/check_docx.py Phieu_BT_<chu_de>_L<lop>.docx --json _build/phieu.json
+python ../howls-core/scripts/check_docx.py Phieu_BT_<chu_de>_L<lop>_DAP_AN.docx --json _build/phieu.json
 ```
 
 Đề nhiều mã: `exam_codes` ⇒ `_DE_01`, `_DE_02`, `_DAP_AN` (bảng đáp án, phân bố nội dung, hướng dẫn giải từng mã, `scoring`). **Mã 02 phải khác mã 01 thật sự** — viết `variants["02"].sections` cùng ma trận (số câu, `unit`, `level`, `points`, dạng; tự luận giữ thứ tự độ khó) nhưng đổi số liệu và câu chữ/ngữ cảnh từng câu (VD hỏi "đúng" ↔ "sai", đổi tình huống); không câu nào trùng `text` với mã 01; mỗi câu có `check` riêng. Báo cáo: các file (kể cả `_DAP_AN.docx`), số bài theo bậc nguồn (tài liệu / SGK đổi số / tự soạn), kết quả verify, đã duyệt hay chưa; nhắc mở Word thật.
@@ -51,7 +51,7 @@ python ../howls-core/scripts/check_docx.py Phieu_BT_<chu_de>_L<lop>_DAP_AN.docx 
 
 Thầy muốn chỉnh một phiếu đã soạn xong (đã phát / đã in) — vd chưa đạt 70–80% bài cơ bản:
 
-1. **Giữ nguyên file cũ** (JSON, .docx, .pdf). Tạo bản mới cùng thư mục, thêm hậu tố `_v2` (`Phieu_BT_<chu_de>_L<lop>_v2.json` → `.docx`, `_DAP_AN.docx`, `.pdf`); giáo án đi kèm cần đổi theo ⇒ `GA_<chu_de>_L<lop>_v2.json`.
+1. **Giữ nguyên file cũ** (JSON, .docx). Tạo bản mới cùng thư mục, thêm hậu tố `_v2` (`_build/Phieu_BT_<chu_de>_L<lop>_v2.json` → `.docx`, `_DAP_AN.docx`; không xuất PDF); giáo án đi kèm cần đổi theo ⇒ `_build/GA_<chu_de>_L<lop>_v2.json`.
 2. **Soát lại phân loại** CB/NC từng bài của phiếu cũ theo `../howls-core/references/nguyen-tac-ra-de.md` §5.1 (đối chiếu bài SGK cụ thể) trước khi thêm — phân loại sai làm thêm thừa bài.
 3. **Giữ mọi bài cũ**, nội dung không đổi; chỉ **thêm** bài (không bớt) cho đến khi CB đạt 70–80%. Nguồn bài thêm theo `nguyen-tac-ra-de.md` §1 (tài liệu thầy → SGK đổi số → tự soạn), không trùng bài đã có và không trùng ví dụ mẫu trong giáo án.
 4. Chèn bài mới đúng vị trí dễ → khó trong Dạng (`nguyen-tac-ra-de.md` §5.2); thứ tự tương đối của bài cũ chỉ đổi khi cần để bài CB đứng trước bài NC.

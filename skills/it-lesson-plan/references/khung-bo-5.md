@@ -8,7 +8,7 @@ Chuẩn V2 của kho giáo trình Tin học trung tâm: mỗi bài (một buổi
 | File | Ai dùng | Nội dung | Dựng bằng | Khung chi tiết |
 |---|---|---|---|---|
 | `1_GIAO_AN.docx` | Giáo viên | I. Mục tiêu · II. Tiến trình 90' · III. Demo từng bước; 3–4 trang | JSON → `../howls-core/scripts/build_docx.py` | `khung-giao-an-v2.md` |
-| `2_SLIDE.pptx` | Chiếu trước lớp | 12 slide 16:9, elegant minimal, 1 màu accent theo phần mềm | script `b<n>_slide.py` dùng `scripts/howls_pptx.py` | `phong-cach-slide.md` |
+| `2_SLIDE.pptx` | Chiếu trước lớp | 6–9 slide 16:9 cô đọng (thẻ kiến thức + 1 slide DEMO), elegant minimal, 1 màu accent theo phần mềm | script `b<n>_slide.py` dùng `scripts/howls_pptx.py` | `phong-cach-slide.md` |
 | `3_SAN_PHAM.zip` | GV + HS | Đáp án mẫu + template trống + `README.txt` | script `b<n>_sanpham.py` dùng `scripts/sb3.py`, `scripts/zip_product.py` | `san-pham-zip.md` |
 | `4_DE_LUYEN.docx` | HS làm tại lớp / về nhà | A. 16 câu trắc nghiệm × 0,25 đ + B. 3 bài thực hành × 2 đ | JSON → `build_docx.py` | `khung-de-phieu.md` |
 | `4_DE_LUYEN_DAP_AN.docx` | GV / HS đối chiếu | Đáp án trắc nghiệm + barem và gợi ý chấm thực hành | sinh kèm khi dựng đề luyện (`answers: separate` mặc định) | `khung-de-phieu.md` |

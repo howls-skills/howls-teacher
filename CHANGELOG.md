@@ -2,6 +2,19 @@
 
 Format theo [Keep a Changelog](https://keepachangelog.com), version theo [Semantic Versioning](https://semver.org).
 
+## [4.1.0] - 2026-10-18
+
+### Added
+- `howls_docx.py`: hệ phương trình viết nhiều dòng `⎧ … ⎨ … ⎩ …` dựng thành ngoặc nhọn công thức Word (OMML), độ rộng phương án trắc nghiệm tính theo hàng dài nhất; test `tests/qa/test_he_phuong_trinh.py`.
+
+### Changed
+- `it-lesson-plan`: chuẩn slide Tin học mới — **slide = thẻ kiến thức cô đọng, GV demo trực tiếp trên phần mềm**. Slide 6–9 trang: Cover · KIẾN THỨC 1..N (mỗi khái niệm một slide, định nghĩa/cú pháp + 1 ví dụ tối giản) · 1 slide DEMO (3–4 bước) · LỖI HAY GẶP (≤3) · BTVN · TỔNG KẾT (≤3 ý + buổi sau); footer `n/<tổng thực>`; ≤45 từ văn xuôi mỗi slide. Bỏ slide Hook/Khởi động, ẩn dụ đời sống, chuỗi DEMO BƯỚC 1/4…4/4, slide "Đề bài thực hành" (`phong-cach-slide.md`, `SKILL.md`, `khung-bo-5.md`).
+- Giáo án Tin: tiến trình KIẾN THỨC (10–15') → DEMO trực tiếp → THỰC HÀNH (≥25') → TỔNG KẾT, cộng 90'; bỏ HOOK/UNPLUGGED/ẩn dụ, mục III giữ đủ bước thao tác (`khung-giao-an-v2.md`, sample `giao_an_scratch.json`).
+- Rubric TH2, TH4, TH5, TH13 viết lại theo chuẩn mới; `san-pham-zip.md`: đáp án mẫu chạy ở phần DEMO thay cho HOOK.
+- `check_pptx.py`: bỏ mặc định cứng 12 slide — không truyền `--slides` thì yêu cầu 6–9 slide; `--slides N` vẫn kiểm đúng N.
+- Sample `b1_slide_mau.py` rút về khung 8 slide mới.
+- Toán (`howls-core`, `math-worksheet`, `math-lesson-plan`): file JSON nguồn luôn lưu trong `_build/` cạnh docx (trước đây để cạnh docx); tạo tài liệu chỉ ra .docx, không xuất PDF — `export_pdf.sh` chỉ chạy khi thầy yêu cầu rõ bản PDF; bản `_v2` không còn tạo `.pdf`.
+
 ## [4.0.0] - 2026-10-02
 
 ### Added

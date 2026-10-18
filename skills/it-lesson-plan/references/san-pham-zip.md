@@ -1,7 +1,7 @@
 # 3_SAN_PHAM.zip — gói sản phẩm của bài
 
 Gói thứ ba trong bộ 7 file tài liệu — một file zip phẳng gồm **đáp án mẫu** (sản phẩm hoàn chỉnh, GV
-chiếu đầu buổi làm HOOK và cuối buổi làm mục tiêu), **template trống** (cùng khung, thiếu đúng phần
+chạy ở phần DEMO trực tiếp và cuối buổi làm mục tiêu), **template trống** (cùng khung, thiếu đúng phần
 HS phải làm, phát vào máy HS trước giờ thực hành) và **README.txt** (hướng dẫn mở, lưu, nghiệm thu;
 ASCII không dấu để Notepad máy nào cũng đọc được).
 

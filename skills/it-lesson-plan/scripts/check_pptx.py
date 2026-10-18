@@ -2,16 +2,16 @@
 # -*- coding: utf-8 -*-
 """Kiểm tra 2_SLIDE.pptx đã dựng có đúng chuẩn slide Tin học không.
 
-Dùng: python check_pptx.py file.pptx [--slides 12] [--slide-font Calibri] [--config path.json]
+Dùng: python check_pptx.py file.pptx [--slides N] [--slide-font Calibri] [--config path.json]
 
 Kiểm tra:
-  - đúng số slide (mặc định 12)
+  - số slide: đúng N nếu truyền `--slides N`, không truyền thì trong khoảng 6–9
   - khổ 16:9
   - mọi run có đặt font đều thuộc {font slide theo config, Courier New} (run không đặt
     font tường minh thì bỏ qua — do theme quyết định). `--slide-font` để kiểm file dựng
     bằng font khác mà không phải đổi config, ví dụ slide bản 2.x dùng Calibri
   - cover (slide 1) có tên giáo viên khi config đã cấu hình (chưa cấu hình ⇒ SKIP)
-  - mọi slide trừ cover (slide 1) có footer dạng "n/tổng"
+  - mọi slide trừ cover (slide 1) có footer dạng "n/<tổng thực>"
   - không slide nào trống (không có shape)
 Thoát 0 nếu OK, 1 nếu có lỗi. In từng dòng OK/FAIL/SKIP.
 """
@@ -25,6 +25,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "howls-core" / "scr
 from howls_pptx import CODE_FONT  # noqa: E402
 from config import load_config, signature_text, slide_font  # noqa: E402
 from checks import Reporter  # noqa: E402
+
+MIN_SLIDES, MAX_SLIDES = 6, 9  # slide = thẻ kiến thức cô đọng, GV demo trực tiếp
 
 
 def slide_text(s):
@@ -54,7 +56,7 @@ def main(argv):
     if not args:
         print(__doc__); return 2
     opt = {argv[i]: argv[i + 1] for i, a in enumerate(argv) if a.startswith("--") and i + 1 < len(argv)}
-    want = int(opt.get("--slides", 12))
+    want = int(opt["--slides"]) if "--slides" in opt else None
     cfg = load_config(opt.get("--config"))
     font = opt.get("--slide-font") or slide_font(cfg)
     fonts_ok = {font, CODE_FONT}
@@ -63,7 +65,11 @@ def main(argv):
     r = Reporter()
     report = r.check
 
-    report(len(slides) == want, f"số slide = {len(slides)} (cần {want})")
+    if want is None:
+        report(MIN_SLIDES <= len(slides) <= MAX_SLIDES,
+               f"số slide = {len(slides)} (cần {MIN_SLIDES}–{MAX_SLIDES})")
+    else:
+        report(len(slides) == want, f"số slide = {len(slides)} (cần {want})")
     report(prs.slide_width * 9 == prs.slide_height * 16,
            f"khổ 16:9 ({prs.slide_width}x{prs.slide_height} EMU)")
 

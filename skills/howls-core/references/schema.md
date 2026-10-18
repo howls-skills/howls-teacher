@@ -1,7 +1,7 @@
 # Schema JSON tài liệu (đầu vào của `scripts/build_docx.py`)
 
 Một file JSON = một tài liệu. Viết nội dung vào JSON rồi chạy
-`python scripts/build_docx.py tai_lieu.json tai_lieu.docx`. Mẫu đầy đủ trong `assets/samples/`.
+`python scripts/build_docx.py _build/tai_lieu.json tai_lieu.docx` (JSON luôn đặt trong `_build/` cạnh docx). Mẫu đầy đủ trong `assets/samples/`.
 
 ## Khoá cấp tài liệu
 

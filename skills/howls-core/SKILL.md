@@ -24,16 +24,16 @@ Mặc định chỉ in `teacher` ở header; `brand` chỉ xuất hiện khi JSO
 explore → draft → check answers → approval → artifact → verify
 ```
 
-1. **Explore — hiểu yêu cầu và nguồn.** Chốt: loại tài liệu (`worksheet` / `exam` / `lesson_plan`), cấp/lớp, chủ đề, số bài, dạng câu (trắc nghiệm / tự luận / cả hai), có đề mẫu hay tài liệu tham khảo không (file, ảnh, thư mục, SGK PDF). Đọc reference môn để biết học sinh đã học gì. Có nguồn ⇒ trích bằng `scripts/extract_text.py` (tự khôi phục công thức MathType/WMF trong .docx cũ; stderr báo số công thức giải mã được), phân loại nguồn theo `references/nguyen-tac-ra-de.md` mục 1 (**SGK = chuẩn tuyệt đối**, tài liệu tham khảo phải kiểm lại). Nguồn lớn hoặc nhiều file ⇒ ghi bản trích đã sạch vào `_build/nguon_<chu_de>.md` cạnh JSON (công thức đã khôi phục, lỗi phát hiện trong nguồn, quy ước `source_ref`) để mọi agent soạn dùng chung. Chỉ hỏi khi thiếu thứ không đoán được; gộp thành một câu hỏi.
-2. **Draft — soạn JSON** theo `references/schema.md`. Nguồn bài tập theo 3 bậc (`references/nguyen-tac-ra-de.md` §1): tài liệu thầy đưa giữ nguyên văn + `source_ref` → bài SGK giữ dạng, chỉ thay số liệu → tự soạn có ngữ cảnh cụ thể. Mọi bài có tính toán có `check`.
+1. **Explore — hiểu yêu cầu và nguồn.** Chốt: loại tài liệu (`worksheet` / `exam` / `lesson_plan`), cấp/lớp, chủ đề, số bài, dạng câu (trắc nghiệm / tự luận / cả hai), có đề mẫu hay tài liệu tham khảo không (file, ảnh, thư mục, SGK PDF). Đọc reference môn để biết học sinh đã học gì. Có nguồn ⇒ trích bằng `scripts/extract_text.py` (tự khôi phục công thức MathType/WMF trong .docx cũ; stderr báo số công thức giải mã được), phân loại nguồn theo `references/nguyen-tac-ra-de.md` mục 1 (**SGK = chuẩn tuyệt đối**, tài liệu tham khảo phải kiểm lại). Nguồn lớn hoặc nhiều file ⇒ ghi bản trích đã sạch vào `_build/nguon_<chu_de>.md` (cùng thư mục với JSON; công thức đã khôi phục, lỗi phát hiện trong nguồn, quy ước `source_ref`) để mọi agent soạn dùng chung. Chỉ hỏi khi thiếu thứ không đoán được; gộp thành một câu hỏi.
+2. **Draft — soạn JSON** theo `references/schema.md`, lưu trong `_build/` cạnh nơi đặt docx (tạo nếu chưa có) — không để JSON lẫn với file phát cho thầy. Nguồn bài tập theo 3 bậc (`references/nguyen-tac-ra-de.md` §1): tài liệu thầy đưa giữ nguyên văn + `source_ref` → bài SGK giữ dạng, chỉ thay số liệu → tự soạn có ngữ cảnh cụ thể. Mọi bài có tính toán có `check`.
 3. **Check answers** — chạy script kiểm chứng của môn (Toán: `../math-solver-grader/scripts/math_verify.py check-json`). FAIL ⇒ sửa đề/lời giải, không sửa `check`. Rồi tự chấm `references/rubric-tu-cham.csv`.
 4. **Approval — trình bản nháp, chờ duyệt.** Trước khi dựng file, đưa trong chat một bản tóm tắt: cấu trúc tài liệu, danh sách bài (số thứ tự · nguồn · mức độ · đáp số ngắn), điểm cần thầy quyết (bài mẫu có lỗi, giả định đã chọn). Chờ người dùng "OK" hoặc sửa. Bỏ qua bước này chỉ khi người dùng đã nói "làm luôn / không cần hỏi" hoặc đang chạy tự động không có người trả lời — khi đó ghi rõ trong báo cáo là chưa duyệt. Lý do: sửa JSON sau khi duyệt rẻ hơn nhiều lần dựng lại file; thầy muốn nhìn danh sách bài trước khi có file.
 5. **Artifact — dựng file.**
    ```bash
-   python scripts/build_docx.py out.json out.docx        # [--answers separate|inline|none] [--config path]
+   python scripts/build_docx.py _build/out.json out.docx   # [--answers separate|inline|none] [--config path]
    ```
    Mặc định `separate`: đáp án ra file `<tên>_DAP_AN.docx` riêng; `inline` chỉ khi thầy muốn đáp án chung file.
-6. **Verify — kiểm file và báo cáo.** `python scripts/check_docx.py out.docx --json out.json`. Không xuất PDF để verify (quy tắc: xem `references/quy-cach-tai-lieu.md §Kiểm tra sau khi dựng`); luôn nhắc thầy mở Word thật để soát. Báo: đường dẫn docx, số bài (nguồn / mới), kết quả check-json, những gì chưa duyệt. Để JSON cạnh docx để sửa lại được; sửa lại vòng sau ⇒ copy JSON cũ vào `_build/v1/` trước.
+6. **Verify — kiểm file và báo cáo.** `python scripts/check_docx.py out.docx --json _build/out.json`. Sản phẩm chỉ là .docx (kèm `_DAP_AN.docx`) — không xuất PDF, kể cả để verify (quy tắc: xem `references/quy-cach-tai-lieu.md §Kiểm tra sau khi dựng`); luôn nhắc thầy mở Word thật để soát. Báo: đường dẫn docx, số bài (nguồn / mới), kết quả check-json, những gì chưa duyệt. Giữ JSON trong `_build/` để sửa lại được; sửa lại vòng sau ⇒ copy JSON cũ vào `_build/v1/` trước.
 
 Ít bài (≤ 5) hoặc người dùng chỉ hỏi nhanh ⇒ trả lời trong chat, không cần file.
 
@@ -56,7 +56,7 @@ explore → draft → check answers → approval → artifact → verify
 | `scripts/check_docx.py out.docx --json in.json` | Không highlight/nền màu, header đúng, số trang, số bài khớp, có đáp án |
 | `scripts/extract_text.py file` | Trích text đề mẫu / SGK docx, pdf, txt (ảnh: dùng Read); .docx có công thức MathType (OLE + ảnh WMF) được giải mã thành text qua `wmf_text.py` |
 | `scripts/wmf_text.py a.wmf` | Giải mã riêng một ảnh WMF MathType (debug) |
-| `scripts/export_pdf.sh out.docx [out.pdf]` | Chỉ chạy khi thầy yêu cầu bản PDF — không thuộc bước verify. Xuất PDF bằng Microsoft Word qua AppleScript (macOS), không quit Word; exit 2 nếu không có Word |
+| `scripts/export_pdf.sh out.docx [out.pdf]` | Chỉ chạy khi thầy yêu cầu rõ bản PDF — không thuộc bước dựng file hay verify. Xuất PDF bằng Microsoft Word qua AppleScript (macOS), không quit Word; exit 2 nếu không có Word |
 | `scripts/howls_docx.py` | Thư viện python-docx khi cần bố cục đặc biệt — import và dùng `base_doc(cfg)` để giữ signature và quy cách |
 
 Phụ thuộc: `python-docx`, `sympy`, `pypdf`; cài bằng `install.sh` ở gốc repo.

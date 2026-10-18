@@ -1,9 +1,9 @@
 ID,Nhom,Tieu_chi,Dat_khi,Ap_dung
 TH1,Nội dung,Đúng 3 kiến thức chính,"Bài chốt đúng ba kiến thức chính, không hơn không kém; ba kiến thức này xuất hiện nhất quán ở mục tiêu giáo án, slide khái niệm, đề luyện và phiếu",all
-TH2,Nội dung,Mỗi kiến thức có ẩn dụ đời thực,"Mỗi kiến thức chính kèm một ẩn dụ học sinh hình dung được (sân khấu - diễn viên, khối lệnh - mảnh LEGO, ra lệnh - sai bạn pha sữa); không dạy khái niệm bằng định nghĩa suông",all
+TH2,Nội dung,Mỗi kiến thức có định nghĩa và 1 ví dụ tối giản,"Mỗi kiến thức chính nêu thẳng định nghĩa/cú pháp kèm đúng một ví dụ tối giản (code, cụm khối hoặc thao tác ngắn nhất); không ẩn dụ đời sống, không ngữ cảnh kể chuyện",all
 TH3,Nội dung,Box NỐI CẦU đủ 4 nhánh,"Box nối cầu trong giáo án có đủ TRƯỚC · BÀI NÀY · SAU · XA HƠN; tên bài nhắc ở mỗi nhánh có thật trong 0_Design (đúng chuyên đề, đúng cấp, đúng số thứ tự bài)",giao_an
-TH4,Nội dung,HOOK top-down mở bằng sản phẩm cuối,"Mở buổi bằng việc chiếu và chạy sản phẩm cuối cho học sinh xem trước, rồi mới dạy cách làm; không mở bằng lý thuyết hay nhắc lại bài cũ",giao_an
-TH5,Giáo án,Timeline cộng đúng 90 phút,"Bảng tiến trình có đủ HOOK · DEMO · THỰC HÀNH · TỔNG KẾT, số phút cộng lại đúng 90, riêng THỰC HÀNH từ 25 phút trở lên",giao_an
+TH4,Nội dung,Slide cô đọng + demo trực tiếp,"Mở buổi bằng phần KIẾN THỨC chiếu slide 10–15 phút, rồi GV demo trực tiếp trên phần mềm theo mục III (chạy đáp án mẫu ở DEMO); không hook/khởi động/trò chơi mở đầu, không ẩn dụ",giao_an
+TH5,Giáo án,Timeline cộng đúng 90 phút,"Bảng tiến trình có đủ KIẾN THỨC · DEMO · THỰC HÀNH · TỔNG KẾT (không HOOK/UNPLUGGED), số phút cộng lại đúng 90, riêng THỰC HÀNH từ 25 phút trở lên",giao_an
 TH6,Giáo án,Cột Giáo viên và Học sinh là hành động quan sát được,"Mỗi ô ghi việc làm thấy được (chiếu, chỉ tay, gõ, bấm, đi từng máy), không ghi trạng thái bên trong kiểu hiểu được, nắm được, hứng thú",giao_an
 TH7,Giáo án,Demo từng bước làm theo được,"Mỗi bước demo là một dòng bảng Thao tác · Cách làm · Kết quả; học sinh đọc bảng là làm lại được mà không cần hỏi, Kết quả mô tả thứ nhìn thấy trên màn hình",giao_an
 TH8,Sản phẩm,Zip đủ ba phần và script tự assert PASS,"3_SAN_PHAM.zip có DAP_AN_* + TEMPLATE_* + README.txt; script dựng sản phẩm chạy xong tự assert và in PASS, không cần người kiểm tay",san_pham
@@ -11,7 +11,7 @@ TH9,Sản phẩm,Template để trống đúng phần học sinh phải làm,"TE
 TH10,Đề & phiếu,Chỉ dùng khối lệnh đã dạy,"Mọi khối lệnh, hàm, thao tác xuất hiện trong đề luyện và phiếu đều đã được demo ở phần III giáo án cùng bài; không có thứ học sinh chưa từng nhìn thấy",all
 TH11,Đề & phiếu,Cộng đúng 10 điểm và đáp án cân bằng,"16 câu × 0,25 + 3 bài × 2 điểm = 10 điểm; barem mỗi bài thực hành cộng đúng 2,0; sau balance_mcq số câu đáp án A/B/C/D chênh nhau không quá 1",de_luyen
 TH12,Đề & phiếu,Phiếu 10 bài dễ đến khó,"Phiếu đúng 10 bài xếp từ dễ đến khó, bài 10 là thử thách tổng hợp gộp các kỹ năng của buổi; mỗi bài có dòng Đạt khi mô tả sản phẩm quan sát được",phieu_bt
-TH13,Slide,Đúng 12 trang và một accent,"Đúng 12 slide 16:9; một màu accent duy nhất theo phần mềm đang học (bảng accent trong CLAUDE.md kho mẫu); font slide lấy từ config (mặc định Montserrat), ngoại lệ duy nhất là khối code dùng Courier New",slide
+TH13,Slide,6–9 slide cô đọng và một accent,"6–9 slide 16:9: Cover · KIẾN THỨC 1..N (mỗi khái niệm 1 slide) · 1 DEMO (3–4 bước) · LỖI HAY GẶP (≤3) · BTVN · TỔNG KẾT (≤3 ý); footer n/<tổng thực>; ≤45 từ văn xuôi mỗi slide; không Hook, không chuỗi demo nhiều slide; một màu accent duy nhất theo phần mềm đang học (bảng accent trong CLAUDE.md kho mẫu); font slide lấy từ config (mặc định Montserrat), ngoại lệ duy nhất là khối code dùng Courier New",slide
 TH14,Quy cách,docx không tô màu nền,"File .docx không có w:highlight, không có w:shd fill khác auto; tên giáo viên và footer số trang lấy từ config, không gõ tay vào nội dung",all
 TH15,Quy cách,Tên file học sinh nộp nhất quán,"Quy ước B<n>_<TenBai>_<HoTen>.<ext> viết giống hệt nhau ở giáo án, slide, README.txt, đề luyện và phiếu — không chỗ viết hoa chỗ viết thường, không chỗ thiếu số bài",all
 TH16,Giáo án,Bỏ hẳn mục đã loại khỏi chuẩn V2,"Giáo án không còn rubric đánh giá từng học sinh, không showcase, không phân hóa mixed-level, không phần quản lý lớp; chỉ ba mục I. MỤC TIÊU · II. TIẾN TRÌNH · III. DEMO",giao_an
