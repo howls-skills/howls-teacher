@@ -87,7 +87,7 @@ Thời gian mặc định theo lớp: lớp 1–3: 35–40 phút; lớp 4–5: 4
 ĐỀ KIỂM TRA 45 PHÚT
 Môn: Toán – Lớp 8 – ĐỀ LẺ (Mã đề 01)
 Thời gian làm bài: 45 phút (không kể thời gian giao đề)
-Họ và tên: ……………………   Lớp: ……   Điểm: ……
+Họ và tên: ……………………   Trường: ……………   Điểm: ……
 
 PHẦN I. TRẮC NGHIỆM (4 điểm)
 Chọn chữ cái đứng trước câu trả lời đúng nhất (16 câu × 0,25 điểm = 4 điểm).

@@ -15,16 +15,17 @@ Text hỗ trợ **đậm**, *nghiêng* và phân số xếp tầng {tử/mẫu} 
 import re
 import sys
 from pathlib import Path
+from xml.sax.saxutils import escape
 
 from docx import Document
 from docx.shared import Pt, RGBColor, Inches, Cm
 from docx.enum.text import WD_ALIGN_PARAGRAPH, WD_BREAK
 from docx.enum.table import WD_TABLE_ALIGNMENT
 from docx.oxml.ns import qn
-from docx.oxml import OxmlElement
+from docx.oxml import OxmlElement, parse_xml
 
 sys.path.insert(0, str(Path(__file__).parent))
-from config import signature_text                   # noqa: E402
+from config import DEFAULTS, signature_text         # noqa: E402
 
 INK   = RGBColor(0x22, 0x2B, 0x35)
 NAVY  = RGBColor(0x1F, 0x3A, 0x5F)
@@ -35,7 +36,7 @@ GREEN = RGBColor(0x2E, 0x7D, 0x46)
 RED   = RGBColor(0xC0, 0x39, 0x2B)
 LINE  = "BFC7D1"
 
-_STATE = {"font": "Times New Roman", "size": 12}
+_STATE = {"font": "Times New Roman", "size": DEFAULTS["font_size"]}
 
 
 def FONT():
@@ -325,7 +326,7 @@ def heading(doc, text, level=1):
     p.paragraph_format.space_before = Pt(14 if level == 1 else 8)
     p.paragraph_format.space_after = Pt(6)
     p.paragraph_format.keep_with_next = True
-    size = {1: 15, 2: 13, 3: 12.5}.get(level, 12)
+    size = BODY() + {1: 3, 2: 1, 3: 0.5}.get(level, 0)
     if _has_math(_esc(text)):   # tên Dạng có căn/phân số => dựng công thức (không xử lý **/*)
         _plain(p, _esc(text), size, True, level == 3, NAVY)
     else:
@@ -448,11 +449,34 @@ def _add_page_field(p):
     fld.append(r); p._p.append(fld)
 
 
+_WATERMARK = """<w:r xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"
+ xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office"><w:pict>
+<v:shapetype id="_x0000_t136" coordsize="21600,21600" o:spt="136" adj="10800" path="m@7,l@8,m@5,21600l@6,21600e">
+<v:formulas><v:f eqn="sum #0 0 10800"/><v:f eqn="prod #0 2 1"/><v:f eqn="sum 21600 0 @1"/><v:f eqn="sum 0 0 @2"/>
+<v:f eqn="sum 21600 0 @3"/><v:f eqn="if @0 @3 0"/><v:f eqn="if @0 21600 @1"/><v:f eqn="if @0 0 @2"/>
+<v:f eqn="if @0 @4 21600"/><v:f eqn="mid @5 @6"/><v:f eqn="mid @8 @5"/><v:f eqn="mid @7 @8"/><v:f eqn="mid @6 @7"/>
+<v:f eqn="sum @6 0 @5"/></v:formulas>
+<v:path textpathok="t" o:connecttype="custom" o:connectlocs="@9,0;@10,10800;@11,21600;@12,10800" o:connectangles="270,180,90,0"/>
+<v:textpath on="t" fitshape="t"/><v:handles><v:h position="#0,bottomRight" xrange="6629,14971"/></v:handles>
+<o:lock v:ext="edit" text="t" shapetype="t"/></v:shapetype>
+<v:shape id="PowerPlusWaterMarkObject1" o:spid="_x0000_s2049" type="#_x0000_t136" o:allowincell="f" fillcolor="silver" stroked="f"
+ style="position:absolute;margin-left:0;margin-top:0;width:440pt;height:110pt;rotation:315;z-index:-251658752;mso-position-horizontal:center;mso-position-horizontal-relative:margin;mso-position-vertical:center;mso-position-vertical-relative:margin">
+<v:fill opacity=".5"/><v:textpath style="font-family:&quot;{font}&quot;;font-size:1pt" string="{text}"/></v:shape>
+</w:pict></w:r>"""
+
+
+def _add_watermark(section, text):
+    """Chữ chìm WordArt chuẩn của Word: nằm trong header nên hiện mọi trang, không tạo word/media/."""
+    q = {'"': '&quot;'}
+    run_xml = _WATERMARK.format(font=escape(FONT(), q), text=escape(text, q))
+    section.header.paragraphs[0]._p.append(parse_xml(run_xml))
+
+
 def base_doc(cfg: dict | None = None, header: bool = True):
-    """A4, lề Narrow, Times New Roman; header = signature từ cfg, footer = số trang."""
+    """A4, lề Narrow, Times New Roman; header = signature từ cfg, footer = số trang, watermark nếu có."""
     cfg = cfg or {}
     _STATE["font"] = cfg.get("font") or "Times New Roman"
-    _STATE["size"] = float(cfg.get("font_size") or 12)
+    _STATE["size"] = float(cfg.get("font_size") or DEFAULTS["font_size"])
     margin = float(cfg.get("margin_cm") or 1.27)
     doc = Document()
     st = doc.styles['Normal']
@@ -478,6 +502,8 @@ def base_doc(cfg: dict | None = None, header: bool = True):
             if ftxt:
                 style_run(fp.add_run(ftxt + "   "), 10, False, True, GREY2)
             _add_page_field(fp)
+        if cfg.get("watermark"):
+            _add_watermark(s, cfg["watermark"])
     return doc
 
 
@@ -501,9 +527,9 @@ def title_block(doc, left_lines, right_lines, right_align=WD_ALIGN_PARAGRAPH.CEN
 
 
 def student_line(doc, with_score=False):
-    txt = "Họ và tên: " + "." * 78 + "   Lớp: .........."
+    txt = "Họ và tên: " + "." * 50 + "   Trường: " + "." * 50
     if with_score:
-        txt = "Họ và tên: " + "." * 62 + "   Lớp: ..........   Điểm: .........."
+        txt = "Họ và tên: " + "." * 38 + "   Trường: " + "." * 32 + "   Điểm: .........."
     return para(doc, txt, space_after=8, space_before=2)
 
 
@@ -514,6 +540,32 @@ def dotted_lines(doc, n):
     """n dòng chấm '…………' kín chiều ngang để học sinh làm bài (đề kiểm tra)."""
     for _ in range(int(n or 0)):
         para(doc, DOTS, space_after=0, color=GREY2, size=BODY() - 1)
+
+
+PARTS_COL_MAX = {3: 24, 2: 38}   # ý dài nhất <= ngần này ký tự ở cỡ 12 => xếp được từng ấy cột
+
+
+def _parts_cols(parts):
+    """Số cột cho các ý nhỏ: phép tính ngắn xếp 2–3 cột, ý dài giữ một cột. 4 ý dùng 2 cột để không lẻ ô."""
+    if len(parts) < 3:
+        return 1
+    w = max(text_width(x) for x in parts) * BODY() / 12
+    if w <= PARTS_COL_MAX[3] and len(parts) != 4:
+        return 3
+    return 2 if w <= PARTS_COL_MAX[2] else 1
+
+
+def _parts_grid(doc, parts, cols):
+    """Bảng không viền, đọc theo hàng: a) b) c) rồi d) e) f)."""
+    t = doc.add_table(rows=-(-len(parts) // cols), cols=cols)
+    _no_borders(t)
+    for i, part in enumerate(parts):
+        c = t.cell(i // cols, i % cols)
+        c.width = Inches(7.2 / cols)
+        p = c.paragraphs[0]
+        pf = p.paragraph_format
+        pf.space_after = Pt(2); pf.line_spacing = 1.25; pf.left_indent = Inches(0.3)
+        rich(p, part)
 
 
 def problem(doc, label, text, parts=None, space=0, hint=None, level_tag=None, points=None,
@@ -535,8 +587,12 @@ def problem(doc, label, text, parts=None, space=0, hint=None, level_tag=None, po
     if level_tag:
         run(p, f"[{level_tag}] ", italic=True, color=GREY2, size=BODY() - 1)
     rich(p, text)
-    for part in parts or []:
-        para(doc, part, space_after=2, indent=0.3)
+    cols = _parts_cols(parts or [])
+    if cols > 1:
+        _parts_grid(doc, parts, cols)
+    else:
+        for part in parts or []:
+            para(doc, part, space_after=2, indent=0.3)
     if hint:
         para(doc, f"*Gợi ý: {hint}*", space_after=2, indent=0.3, color=GREY)
     if figure_path:
@@ -556,7 +612,7 @@ def _opt_par(cell, first, letter, text):
     run(p, f"{letter}. ", bold=True); rich(p, text)
 
 
-MCQ_INLINE_MAX = 14   # phương án dài nhất <= ngần này ký tự (độ rộng hiển thị) => xếp 4 phương án một dòng
+MCQ_INLINE_MAX = 14   # phương án dài nhất <= ngần này ký tự (độ rộng hiển thị, ở cỡ 12) => xếp 4 phương án một dòng
 
 
 def mcq(doc, label, q, opts, level_tag=None, points=None, figure_path=None, figure_width=6, base_dir=None):
@@ -575,7 +631,7 @@ def mcq(doc, label, q, opts, level_tag=None, points=None, figure_path=None, figu
         for i, o in enumerate(opts):
             para(doc, f"**{chr(65 + i)}.** {o}", space_after=1, indent=0.3)
         return p
-    if max(text_width(o) for o in opts) <= MCQ_INLINE_MAX:
+    if max(text_width(o) for o in opts) <= MCQ_INLINE_MAX * 12 / BODY():
         # Phương án ngắn (số, ký hiệu): 4 phương án trên cùng một dòng, bảng 1x4
         t = doc.add_table(rows=1, cols=4)
         _no_borders(t)

@@ -11,7 +11,7 @@ Một file JSON = một tài liệu. Viết nội dung vào JSON rồi chạy
 | `title` | ✔ | Tiêu đề in đậm: `PHIẾU BÀI TẬP – CHUYỂN ĐỘNG ĐỀU`, `ĐỀ KIỂM TRA 15 PHÚT`, tên chuyên đề |
 | `subtitle` | | Dòng phụ (giáo án): `Toán 6 – Kết nối tri thức – Bài 4`. **Phiếu bài tập Toán không đặt** (không in dòng phụ đề). **Không in ở `exam`** — đề kiểm tra không ghi tên chương/bài/phạm vi |
 | `grade`, `subject`, `topic` | | Siêu dữ liệu (không in), dùng để kiểm tra chương trình |
-| `student_line` | | Dòng "Họ và tên … Lớp …". Mặc định **true** cho mọi tài liệu phát cho học sinh (`worksheet`, `exam`, đề cương, giáo án lý thuyết; `exam` kèm "Điểm"). Chỉ không in ở file đáp án và giáo án kịch bản giáo viên (đặt `"student_line": false`). Chi tiết: xem `quy-cach-tai-lieu.md §S-13` |
+| `student_line` | | Dòng "Họ và tên … Trường …". Mặc định **true** cho mọi tài liệu phát cho học sinh (`worksheet`, `exam`, đề cương, giáo án lý thuyết; `exam` kèm "Điểm"). Chỉ không in ở file đáp án và giáo án kịch bản giáo viên (đặt `"student_line": false`). Chi tiết: xem `quy-cach-tai-lieu.md §S-13` |
 | `show_brand` | | `true` ⇒ khối tiêu đề 2 cột brand \| tên đề. Mặc định **false**: một tiêu đề in đậm căn giữa (+ `subtitle` nếu có). Signature giáo viên vẫn ở header mọi trang |
 | `balance_mcq` | | Mặc định `true`: script hoán vị phương án để đáp án đúng rải đều A/B/C/D (giữ nguyên nội dung câu, kể cả câu mẫu; bỏ qua câu `fixed_options`). Đặt `false` khi muốn giữ đúng thứ tự phương án của đề gốc |
 | `show_levels` | | `true` in nhãn `[NB]/[TH]/[VD]/[VDC]` cạnh số bài (bản giáo viên) |
@@ -69,7 +69,7 @@ Số thứ tự: `Bài` cho essay/fill, `Câu` cho mcq/truefalse; mỗi loại �
 | `source` | `mau` = lấy nguyên văn từ đề mẫu / SGK · `moi` = tự soạn |
 | `source_ref` | Vị trí ở tài liệu gốc, in trong đáp án "(nguồn: …)": `"BT Tổng tỉ.docx – Bài 3"`, `"SGK Toán 5 KNTT tập 2, tr. 12, Bài 2"`. Quy ước `<Tên nguồn> – <mục> – <bài/ý>`: `"Bai 4 (Toan_6/Tai_lieu) – Dạng 2 – Bài 1 ý 3"`, `"Phân dạng Toán 6 T1 (CĐOT) – Bài 4 – Mục C – Câu 16"`; bài ghép nhiều nguồn nối bằng "; ". Bài SGK thay số thêm hậu tố `(đã thay số)`: `"SGK Toán 6 KNTT tập 1 – tr. 17 – Bài 1.21 (đã thay số)"`. Bắt buộc với mọi bài `source: "mau"` — thầy cần tra lại tài liệu gốc khi chữa |
 | `unit` | Bài/chủ đề gốc (đề kiểm tra: dùng cho bảng "Phân bố nội dung") |
-| `parts` | `["a) …", "b) …"]` các ý nhỏ, in thụt vào |
+| `parts` | `["a) …", "b) …"]` các ý nhỏ, in thụt vào. Từ 3 ý và ý ngắn ⇒ tự xếp 2–3 cột (phép tính nhiều dòng viết ở đây, không gộp vào `text`) |
 | `hint` | Gợi ý in nghiêng dưới đề (bài thử thách) |
 | `space` | Phiếu/giáo án: số dòng trống, mặc định 0 (làm vào vở). Đề kiểm tra tự luận: số **dòng chấm** `……`, mặc định theo điểm (≤1đ: 4, 2đ: 6, ≥3đ: 8) |
 | `points` | Điểm. Phiếu: `Bài 1. (2 điểm)`; đề kiểm tra: `Bài 1 (2đ):` |

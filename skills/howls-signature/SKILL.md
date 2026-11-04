@@ -26,8 +26,9 @@ Script: `../howls-core/scripts/config.py` — đường dẫn tương đối t�
 | Zalo, số điện thoại, email, liên hệ | `contact` | chỉ in dưới `brand` (cần `show_brand: true`). Muốn hiện trên **mọi** tài liệu ⇒ ghi vào `footer_text` (hoặc `header_text` "GV X – Zalo …") và nói rõ cho người dùng |
 | header ghi khác tên giáo viên | `header_text` | rỗng ⇒ dùng `teacher` |
 | chân trang, footer, dòng cuối trang | `footer_text` | rỗng ⇒ chỉ số trang |
+| watermark, chữ chìm, chữ mờ giữa trang | `watermark` | rỗng ⇒ không in; chỉ in trên docx, slide không có |
 | font, phông chữ | `font` | mặc định Times New Roman |
-| cỡ chữ | `font_size` | số, mặc định 12 |
+| cỡ chữ | `font_size` | số, mặc định 14 |
 | lề, canh lề | `margin_cm` | số cm, mặc định 1.27 |
 | đáp án chung file / tách file | `answers_default` | `separate` (mặc định, đáp án ra file `_DAP_AN.docx` riêng) hoặc `inline` |
 | font slide, phông chữ slide, phông PowerPoint | `slide_font` | mặc định Montserrat; khối code luôn giữ Courier New. Cảnh báo người dùng: máy chiếu chưa cài Montserrat thì PowerPoint tự thay thế font khi mở (không nhúng font trong file) |

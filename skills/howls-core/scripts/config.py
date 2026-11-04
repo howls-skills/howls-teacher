@@ -30,8 +30,9 @@ DEFAULTS = {
     "contact": "",            # VD: "Zalo 09xx xxx xxx" (tuỳ chọn, dòng dưới brand)
     "header_text": "",        # rỗng => dùng teacher
     "footer_text": "",        # rỗng => chỉ số trang
+    "watermark": "",          # chữ chìm chéo giữa mọi trang docx; rỗng => không in
     "font": "Times New Roman",
-    "font_size": 12,
+    "font_size": 14,
     "margin_cm": 1.27,
     "answers_default": "separate",  # separate = đáp án ra file _DAP_AN.docx riêng (mặc định) | inline
     "slide_font": "Montserrat",  # font slide .pptx; khối code luôn Courier New

@@ -111,38 +111,38 @@ def run_ac9_10_tests(ctx):
 
     # --- AC-10.1 ---
     ac_id = "AC-10.1"
-    desc = "worksheet sample without student_line has 'Họ và tên: … Lớp: …' in docx"
+    desc = "worksheet sample without student_line has 'Họ và tên: … Trường: …' in docx"
     ws_doc = out_dir / "ws_10_1.docx"
     run_py_script(build_docx, [str(CORE_SAMPLES_DIR / "worksheet.json"), str(ws_doc)], env_vars=ctx.env())
     has_student_line = False
     if ws_doc.is_file():
         txt = extract_docx_text(ws_doc)
-        if "Họ và tên" in txt and "Lớp" in txt:
+        if "Họ và tên" in txt and "Trường" in txt:
             has_student_line = True
     ctx.record(ac_id, has_student_line, desc, "worksheet missing student line" if not has_student_line else "OK")
 
     # --- AC-10.2 ---
     ac_id = "AC-10.2"
-    desc = "exam sample has 'Họ và tên … Lớp … Điểm …'"
+    desc = "exam sample has 'Họ và tên … Trường … Điểm …'"
     ex_doc = out_dir / "ex_10_2.docx"
     run_py_script(build_docx, [str(CORE_SAMPLES_DIR / "exam.json"), str(ex_doc)], env_vars=ctx.env())
     has_score_line = False
     for f in out_dir.glob("ex_10_2*.docx"):
         if "_DAP_AN" not in f.name:
             txt = extract_docx_text(f)
-            if "Họ và tên" in txt and "Lớp" in txt and "Điểm" in txt:
+            if "Họ và tên" in txt and "Trường" in txt and "Điểm" in txt:
                 has_score_line = True
     ctx.record(ac_id, has_score_line, desc, "exam missing score field in student line" if not has_score_line else "OK")
 
     # --- AC-10.3 ---
     ac_id = "AC-10.3"
-    desc = "Math theory lesson plan without student_line has 'Họ và tên … Lớp …'"
+    desc = "Math theory lesson plan without student_line has 'Họ và tên … Trường …'"
     lp_doc = out_dir / "lp_10_3.docx"
     run_py_script(build_docx, [str(CORE_SAMPLES_DIR / "lesson_plan_ly_thuyet.json"), str(lp_doc)], env_vars=ctx.env())
     lp_has_sl = False
     if lp_doc.is_file():
         txt = extract_docx_text(lp_doc)
-        if "Họ và tên" in txt and "Lớp" in txt:
+        if "Họ và tên" in txt and "Trường" in txt:
             lp_has_sl = True
     ctx.record(ac_id, lp_has_sl, desc, "lesson_plan_ly_thuyet missing student line" if not lp_has_sl else "OK")
 

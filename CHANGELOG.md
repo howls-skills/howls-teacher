@@ -2,6 +2,17 @@
 
 Format theo [Keep a Changelog](https://keepachangelog.com), version theo [Semantic Versioning](https://semver.org).
 
+## [5.0.0] - 2026-11-04
+
+### Added
+- Config `watermark`: chữ chìm xám xoay chéo giữa mọi trang docx, rỗng thì không in; `check_docx.py` kiểm khi có cấu hình. Slide không có watermark.
+- Bài phép tính nhiều dòng: `parts` từ 3 ý và ý ngắn tự xếp 2–3 cột, đọc theo hàng; ý dài giữ một cột, file đáp án giữ một cột.
+
+### Changed
+- **Cỡ chữ mặc định 14** (trước đây 12). Cỡ heading tính theo cỡ thân bài; ngưỡng xếp 4 phương án trắc nghiệm một dòng co theo cỡ chữ.
+- **Dòng thông tin học sinh in `Trường` thay cho `Lớp`**: `Họ và tên … Trường …`, đề kiểm tra thêm `Điểm`.
+- Giáo án lý thuyết mục tiêu 3–5 trang (trước đây 2–4) vì cỡ chữ lớn hơn.
+
 ## [4.1.0] - 2026-10-18
 
 ### Added

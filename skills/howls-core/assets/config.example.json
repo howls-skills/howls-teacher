@@ -4,8 +4,9 @@
   "contact": "Zalo 09xx xxx xxx",
   "header_text": "",
   "footer_text": "",
+  "watermark": "",
   "font": "Times New Roman",
-  "font_size": 12,
+  "font_size": 14,
   "margin_cm": 1.27,
   "answers_default": "separate",
   "slide_font": "Montserrat"

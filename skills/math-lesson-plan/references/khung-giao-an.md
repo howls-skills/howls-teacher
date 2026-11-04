@@ -13,7 +13,7 @@ học" · rubric đánh giá.
 
 | Chế độ | Khi dùng | Sản phẩm | Độ dài |
 |---|---|---|---|
-| **A. GA lý thuyết + Phiếu** (mặc định) | Mọi yêu cầu thông thường: "giáo án", "giáo án và bài tập", "soạn bài N", "tài liệu dạy bài X" | 3 file: `GA_<Chu_de>_L<lop>.docx` (chỉ lý thuyết) + `Phieu_BT_<Chu_de>_L<lop>.docx` (chỉ đề) + `Phieu_BT_<Chu_de>_L<lop>_DAP_AN.docx` | GA **2–4 trang**; phiếu **3–4 trang đề**; đáp án ở file riêng |
+| **A. GA lý thuyết + Phiếu** (mặc định) | Mọi yêu cầu thông thường: "giáo án", "giáo án và bài tập", "soạn bài N", "tài liệu dạy bài X" | 3 file: `GA_<Chu_de>_L<lop>.docx` (chỉ lý thuyết) + `Phieu_BT_<Chu_de>_L<lop>.docx` (chỉ đề) + `Phieu_BT_<Chu_de>_L<lop>_DAP_AN.docx` | GA **3–5 trang**; phiếu **3–4 trang đề**; đáp án ở file riêng |
 | **B. GA đầy đủ một file** | Người dùng nói rõ "giáo án đầy đủ", "có bài tập trong giáo án", "gộp một file", "ôn tập hè" | 2 file: `GA_<Chu_de>_L<lop>.docx` (Lý thuyết – Bài tập) + `GA_<Chu_de>_L<lop>_DAP_AN.docx` | GA **4–7 trang**; đáp án ở file riêng |
 
 Chọn sai chế độ là lỗi hay gặp nhất: mặc định **luôn là A**; chế độ B chỉ khi có câu chữ ở cột "Khi dùng".
@@ -239,7 +239,7 @@ nguyên văn, `"source": "mau"` + `source_ref`; (2) bài SGK — giữ dạng ·
 
 **Chế độ A — giáo án**
 
-- [ ] `sections: []`; file chỉ có PHẦN I; **2–4 trang** (thầy soát trên Word).
+- [ ] `sections: []`; file chỉ có PHẦN I; **3–5 trang** (thầy soát trên Word).
 - [ ] `notes` ≤ 5 ý lớn, ý con `"  - …"`; **không dòng nào gộp ≥ 2 ý bằng `;` `,`** (cả `notes` lẫn `lines`).
 - [ ] 3–6 Dạng; mỗi Dạng đủ 5 mục (bước giải mỗi bước một dòng, Lỗi 1 dòng + Mẹo 1 dòng) + **đúng 1** ví dụ, lời giải tối thiểu; dòng cuối là
       khối **Gợi ý phiếu bài tập** (Trên lớp / Bài tập về nhà / khá, giỏi); cuối `theory` có mục tổng hợp

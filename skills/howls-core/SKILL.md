@@ -14,7 +14,7 @@ python scripts/config.py          # in config hiệu lực; exit 1 nếu chưa c
 python scripts/config.py --set teacher="GV Nguyễn Văn A"   # ghi ./howls.config.json (scope project); --global => ~/.config/howls/config.json
 ```
 
-Thứ tự tìm: `$HOWLS_CONFIG` → `howls.config.json` ở thư mục hiện tại hoặc cha (scope project, mặc định) → `~/.config/howls/config.json` (scope user). Trường: `teacher` (header mọi trang), `brand`, `contact`, `header_text`, `footer_text`, `font`, `font_size`, `margin_cm`, `answers_default`. Chưa có ⇒ hỏi người dùng đúng **một câu** trong chat ("Tên giáo viên in trên header?") rồi chạy `python scripts/config.py --set teacher="…"` (ghi `./howls.config.json`, không bắt người dùng mở terminal). Người dùng muốn đặt/đổi/xoá bất kỳ trường nào (tên, lớp, Zalo, chân trang, font, lề, scope global) ⇒ làm theo `../howls-signature/SKILL.md`. Không hardcode tên vào JSON hay script.
+Thứ tự tìm: `$HOWLS_CONFIG` → `howls.config.json` ở thư mục hiện tại hoặc cha (scope project, mặc định) → `~/.config/howls/config.json` (scope user). Trường: `teacher` (header mọi trang), `brand`, `contact`, `header_text`, `footer_text`, `watermark`, `font`, `font_size`, `margin_cm`, `answers_default`. Chưa có ⇒ hỏi người dùng đúng **một câu** trong chat ("Tên giáo viên in trên header?") rồi chạy `python scripts/config.py --set teacher="…"` (ghi `./howls.config.json`, không bắt người dùng mở terminal). Người dùng muốn đặt/đổi/xoá bất kỳ trường nào (tên, lớp, Zalo, chân trang, font, lề, scope global) ⇒ làm theo `../howls-signature/SKILL.md`. Không hardcode tên vào JSON hay script.
 
 Mặc định chỉ in `teacher` ở header; `brand` chỉ xuất hiện khi JSON đặt `show_brand: true` (thầy không muốn tên lớp trên phiếu thường).
 

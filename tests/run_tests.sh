@@ -458,6 +458,10 @@ EOF
   exit $rc
 ' _ "$PY" "$CORE" "$IT" "$SAMPLES_CORE" "$SAMPLES_IT" "$WORK"
 
+check "docx: watermark, cỡ chữ mặc định, ý ngắn xếp cột" bash -c '
+  cd "$2/tests" && "$1" -c "import qa.test_docx_layout as t; [getattr(t, n)() for n in dir(t) if n.startswith(\"test_\")]"
+' _ "$PY" "$PKG"
+
 # ===========================================================================
 echo
 echo "KẾT QUẢ: $((STEPS - FAILS))/$STEPS bước đạt$([ "$FAILS" -gt 0 ] && echo " — $FAILS lỗi")"

@@ -162,7 +162,7 @@ Thụt lề trong chuỗi giữ nguyên khi in. Code dài quá 12 dòng ⇒ cắ
 ## 8. Checklist trước khi xuất
 
 - [ ] `title` viết hoa chỉ chứa tên bài (ví dụ `"KHÁM PHÁ SÂN KHẤU SCRATCH"`), **không** chứa tiền tố `GIÁO ÁN CHUYÊN ĐỀ`; `subtitle` dạng `<Chuyên đề> · <Phần mềm> – Bài <n>`; không dùng `title_lines`.
-- [ ] Bắt buộc `"student_line": false` (không in dòng Họ tên/Lớp cho giáo án giáo viên).
+- [ ] Bắt buộc `"student_line": false` (không in dòng Họ tên/Trường cho giáo án giáo viên).
 - [ ] `part1_title: ""`, `notes: []`, `sections: []` ⇒ build **không** sinh file `_DAP_AN.docx`.
 - [ ] Bảng mục tiêu: mọi dòng "Kiểm tra nhanh" quan sát được ngay; có dòng lưu file đúng tên `B<n>_<TenBai>_<HoTen>.<ext>`.
 - [ ] Box nối cầu đủ 4 ý TRƯỚC / BÀI NÀY / SAU / XA HƠN, lấy từ `0_Design` thật.

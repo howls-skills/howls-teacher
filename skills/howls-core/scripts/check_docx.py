@@ -6,7 +6,7 @@ Dùng: python check_docx.py file.docx [--json input.json] [--config path.json]
 
 Kiểm tra:
   - không có w:highlight, không w:shd tô nền (in đen trắng)
-  - header chứa tên giáo viên trong config (nếu đã cấu hình)
+  - header chứa tên giáo viên trong config (nếu đã cấu hình) và watermark (nếu có)
   - font Times New Roman (hoặc font trong config) ở style Normal
   - khối tiêu đề không chứa gạch dài "—" (U+2014) — form chuẩn S-4 dùng "–" và "·"
   - nếu có --json: số "Bài N." / "Câu N." trong phần đề khớp số bài trong JSON,
@@ -18,6 +18,7 @@ import json
 import re
 import sys
 import zipfile
+from xml.sax.saxutils import escape
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
@@ -82,6 +83,9 @@ def main(argv):
         report(want in headers, f"header có '{want}'")
     else:
         r.skip("header (chưa cấu hình giáo viên)")
+    if cfg.get("watermark"):
+        wm = cfg["watermark"]
+        report(f'string="{escape(wm, {chr(34): "&quot;"})}"' in headers, f"watermark '{wm}'")
     report('w:instr="PAGE"' in "".join(z.read(n).decode("utf-8") for n in names if "footer" in n),
            "footer có số trang")
 

@@ -9,7 +9,7 @@ Bài nào học sinh chưa được xem demo thì không được xuất hiện 
 
 ## 1. Đề luyện — `doc_type: "exam"`
 
-Đầu đề: tên bài · thời gian · dòng Họ tên/Lớp/Điểm (không có dòng môn). Rồi
+Đầu đề: tên bài · thời gian · dòng Họ tên/Trường/Điểm (không có dòng môn). Rồi
 **PHẦN A. TRẮC NGHIỆM (4 điểm)** 16 câu × 0,25 → **PHẦN B. THỰC HÀNH (6 điểm)** 3 bài × 2,
 làm trên máy → `--------- HẾT ---------`. Đáp án tách file riêng `4_DE_LUYEN_DAP_AN.docx`
 (bảng đáp án · thang điểm · bảng phân bố nội dung · barem thực hành).
@@ -25,7 +25,7 @@ Khoá JSON bắt buộc và lý do:
 | `points_each` (phần A) | `0.25` | Script tự sinh dòng *Chọn chữ cái đứng trước câu trả lời đúng nhất (16 câu × 0,25 điểm = 4 điểm).* — không gõ tay, không lệch tổng |
 | `points` (mỗi bài phần B) | `2` | Nhãn in `Bài 1 (2đ):`; 3 bài × 2 = 6 điểm |
 | `space` (mỗi bài phần B) | `0` | Học sinh làm trên máy, không viết ra giấy. Bỏ khoá này thì script tự chừa 6 dòng chấm `……` vô nghĩa cho bài thực hành |
-| `student_line` | `true` | Dòng Họ tên · Lớp · Điểm |
+| `student_line` | `true` | Dòng Họ tên · Trường · Điểm |
 | `instructions` | 1 dòng | Nói rõ phần A làm giấy, phần B làm máy rồi gọi giáo viên chấm tại chỗ |
 | `scoring` | chuỗi | In ở phần đáp án; ghi đủ 4 + 6 = 10 điểm |
 | `unit`, `level` | mỗi câu TN | Dựng bảng "Phân bố nội dung" trong đáp án. Chỉ gắn cho 16 câu trắc nghiệm — gắn thêm cho bài thực hành thì bảng trộn "Câu" với "Bài", đọc rối |

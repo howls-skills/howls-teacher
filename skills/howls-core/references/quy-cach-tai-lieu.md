@@ -20,7 +20,7 @@ Nguyên tắc: **vỏ thống nhất, ruột theo môn.** Không đụng nội d
 | S-10 | Nguồn cấu hình | Mọi artifact đọc signature từ `load_config()`; bỏ lặp logic `header_text or teacher` | v1 giữ |
 | S-11 | Kiểm tự động | Script kiểm docx/pptx/README phủ S-2, S-4, S-6, S-8, S-9, S-12 | v1 giữ + Q-6 |
 | S-12 | Font slide | Cấu hình qua config, mặc định **Montserrat**; khối code giữ Courier New | Q-4 |
-| S-13 | Dòng họ tên | `Họ và tên … Lớp …` **mặc định có** ở mọi tài liệu phát cho HS (phiếu, đề, đề cương, giáo án lý thuyết phát cho HS, cả hai môn). Không có ở file đáp án và giáo án kịch bản GV (Tin). Đặt `student_line: false` vẫn tắt được | Q-11 |
+| S-13 | Dòng họ tên | `Họ và tên … Trường …` **mặc định có** ở mọi tài liệu phát cho HS (phiếu, đề, đề cương, giáo án lý thuyết phát cho HS, cả hai môn). Không có ở file đáp án và giáo án kịch bản GV (Tin). Đặt `student_line: false` vẫn tắt được | Q-11 |
 | S-14 | Đầu giáo án | Hai môn cùng dạng 1 dòng `GIÁO ÁN CHUYÊN ĐỀ – <tên>` + `subtitle` tuỳ chọn; không dùng 4 dòng `title_lines` (khoá cũ bị bỏ qua + cảnh báo stderr) | Q-8 |
 | S-15 | Đáp án | Hai môn cùng tách file `<tên>_DAP_AN.docx` (mặc định `separate`); bộ Tin thành 7 file | Q-3 |
 | S-16 | Tên file Tin | Giữ `1_GIAO_AN.docx`…; thêm `4_DE_LUYEN_DAP_AN.docx`, `5_PHIEU_BT_DAP_AN.docx` | Q-9 |
@@ -29,9 +29,11 @@ Nguyên tắc: **vỏ thống nhất, ruột theo môn.** Không đụng nội d
 
 ## Trang và chữ
 
-- Khổ A4, lề Narrow 1,27 cm (config `margin_cm`), font Times New Roman 12 pt (config `font`, `font_size`), giãn dòng 1,25.
+- Khổ A4, lề Narrow 1,27 cm (config `margin_cm`), font Times New Roman 14 pt (config `font`, `font_size`), giãn dòng 1,25.
 - **Không highlight, không màu nền** ô/đoạn – in đen trắng thành mảng xám bẩn. Nhấn mạnh bằng **đậm**, *nghiêng*, màu chữ xanh navy cho tiêu đề, viền bảng mảnh.
 - Header căn phải: signature giáo viên (config `header_text`, mặc định = `teacher`). Footer căn phải: số trang; thêm `footer_text` nếu muốn dòng liên hệ. Header và footer cách mép giấy **0,7 cm**.
+- Watermark: config `watermark` có giá trị ⇒ chữ xám mờ xoay chéo giữa mọi trang docx; rỗng ⇒ không in. Slide không có watermark.
+- Bài phép tính nhiều dòng: viết mỗi phép tính thành một phần tử `parts`, không gộp vào `text`. Từ 3 ý trở lên và ý ngắn ⇒ script tự xếp 2–3 cột, đọc theo hàng; ý dài giữ một cột. File đáp án giữ một cột.
 - Tất cả do `scripts/howls_docx.py::base_doc(cfg)` lo – không tự tạo `Document()` trần.
 
 ## Khối tiêu đề
@@ -39,7 +41,7 @@ Nguyên tắc: **vỏ thống nhất, ruột theo môn.** Không đụng nội d
 Mặc định **một tiêu đề in đậm căn giữa** (`title`, ví dụ `BÀI TOÁN TỔNG – TỈ`), dòng phụ `subtitle` nếu có. Dấu phân cách trong tiêu đề bắt buộc dùng gạch ngắn `–` (en-dash, U+2013), keyword ngăn bằng chấm giữa `·`; **cấm dùng `—`** (em-dash, U+2014) trong tiêu đề (`title`, `subtitle`).
 
 - Signature giáo viên đã có ở header mọi trang. Chỉ khi `show_brand: true` mới in bảng 2 cột brand | tiêu đề.
-- **Dòng họ tên (`student_line`):** Mặc định **có** trên mọi tài liệu phát cho học sinh (`worksheet`, `exam`, đề cương, giáo án lý thuyết phát cho HS cả hai môn). Cụ thể, phiếu bài tập và giáo án lý thuyết in `Họ và tên: .................... Lớp: ..........`; đề kiểm tra in thêm ô `Điểm: ..........`. Không in trên file đáp án (`_DAP_AN.docx`) và giáo án kịch bản giảng dạy của giáo viên (chủ động đặt `"student_line": false`). Giá trị `student_line: false` hoặc `true` đặt tay trong JSON sẽ ghi đè mặc định.
+- **Dòng họ tên (`student_line`):** Mặc định **có** trên mọi tài liệu phát cho học sinh (`worksheet`, `exam`, đề cương, giáo án lý thuyết phát cho HS cả hai môn). Cụ thể, phiếu bài tập và giáo án lý thuyết in `Họ và tên: .................... Trường: ....................`; đề kiểm tra in thêm ô `Điểm: ..........`. Không in trên file đáp án (`_DAP_AN.docx`) và giáo án kịch bản giảng dạy của giáo viên (chủ động đặt `"student_line": false`). Giá trị `student_line: false` hoặc `true` đặt tay trong JSON sẽ ghi đè mặc định.
 - **Đề kiểm tra:** Tiêu đề → mã đề (nếu nhiều mã, ví dụ `ĐỀ LẺ (Mã đề 01)`) → thời gian làm bài, đều căn giữa. **Không có dòng môn:** engine không in `subject_line`; khoá này trong JSON cũ bị bỏ qua và cảnh báo qua stderr.
 - **Giáo án:** Tiêu đề đầu trang hai môn cùng dạng một dòng `GIÁO ÁN CHUYÊN ĐỀ – <TÊN BÀI>` kèm `subtitle` tuỳ chọn; không dùng 4 dòng `title_lines` (JSON cũ có khoá này vẫn dựng, khoá bị bỏ qua + cảnh báo stderr, chuyển nội dung vào `subtitle` hoặc Mục I).
 
@@ -47,9 +49,9 @@ Mặc định **một tiêu đề in đậm căn giữa** (`title`, ví dụ `B�
 
 | Loại | Thứ tự các khối |
 |---|---|
-| Phiếu bài tập (`worksheet`) | Tiêu đề căn giữa (không dòng phụ đề, không mục tóm tắt lý thuyết) → Họ tên/Lớp → **A. Trắc nghiệm** → **B. Tự luận** (các Dạng là mục con; khoá section `part`) — phiếu chỉ tự luận thì các Dạng là mục chính → `--- Hết ---`. Đáp án ở **file riêng** `<tên>_DAP_AN.docx` (mặc định); `answers: "inline"` ⇒ *ngắt trang* → **ĐÁP ÁN – HƯỚNG DẪN GIẢI** ở cuối phiếu (hoặc theo `answers_title`) |
+| Phiếu bài tập (`worksheet`) | Tiêu đề căn giữa (không dòng phụ đề, không mục tóm tắt lý thuyết) → Họ tên/Trường → **A. Trắc nghiệm** → **B. Tự luận** (các Dạng là mục con; khoá section `part`) — phiếu chỉ tự luận thì các Dạng là mục chính → `--- Hết ---`. Đáp án ở **file riêng** `<tên>_DAP_AN.docx` (mặc định); `answers: "inline"` ⇒ *ngắt trang* → **ĐÁP ÁN – HƯỚNG DẪN GIẢI** ở cuối phiếu (hoặc theo `answers_title`) |
 | Đề kiểm tra (`exam`) | Tiêu đề (+ mã đề nếu nhiều mã) + thời gian → Họ tên/Điểm → dòng hướng dẫn → Phần I trắc nghiệm, Phần II tự luận → `--------- HẾT ---------`. Đáp án ở **file riêng** `_DAP_AN.docx`: bảng đáp án từng mã, thang điểm, phân bố nội dung, hướng dẫn giải |
-| Giáo án chuyên đề (`lesson_plan`) | Tiêu đề `GIÁO ÁN CHUYÊN ĐỀ – <tên>` (+ `subtitle` tuỳ chọn) → (Dòng Họ tên/Lớp nếu là bài phát HS; kịch bản GV tắt) → (Mục tiêu trong khung, tuỳ chọn) → **PHẦN I. LÝ THUYẾT VÀ CÁC DẠNG TOÁN** → **PHẦN II. HỆ THỐNG BÀI TẬP** → `--- Hết ---`. Đáp án ở **file riêng** `<tên>_DAP_AN.docx` (mặc định khi có bài tập); `answers: "inline"` ⇒ *ngắt trang* → **PHẦN III. ĐÁP ÁN – HƯỚNG DẪN GIẢI** |
+| Giáo án chuyên đề (`lesson_plan`) | Tiêu đề `GIÁO ÁN CHUYÊN ĐỀ – <tên>` (+ `subtitle` tuỳ chọn) → (Dòng Họ tên/Trường nếu là bài phát HS; kịch bản GV tắt) → (Mục tiêu trong khung, tuỳ chọn) → **PHẦN I. LÝ THUYẾT VÀ CÁC DẠNG TOÁN** → **PHẦN II. HỆ THỐNG BÀI TẬP** → `--- Hết ---`. Đáp án ở **file riêng** `<tên>_DAP_AN.docx` (mặc định khi có bài tập); `answers: "inline"` ⇒ *ngắt trang* → **PHẦN III. ĐÁP ÁN – HƯỚNG DẪN GIẢI** |
 
 ### Mặc định `answers: separate` (nguồn chuẩn duy nhất)
 
