@@ -2,6 +2,13 @@
 
 Format theo [Keep a Changelog](https://keepachangelog.com), version theo [Semantic Versioning](https://semver.org).
 
+## [5.0.1] - 2026-11-13
+
+### Changed
+
+- Link cài đặt và link repo trỏ về GitHub (`github.com/howls-skills`, nguồn chuẩn); scm là bản dự phòng.
+- `math-lesson-plan`: rút gọn `description` xuống ≤ 1024 ký tự, giữ nguyên câu kích hoạt và phần `Không dùng`.
+
 ## [5.0.0] - 2026-11-04
 
 ### Added

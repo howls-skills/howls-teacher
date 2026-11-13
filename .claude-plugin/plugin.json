@@ -1,6 +1,6 @@
 {
   "name": "howls-teacher",
-  "version": "5.0.0",
+  "version": "5.0.1",
   "description": "Soạn giáo án, phiếu bài tập, đề kiểm tra và chấm bài môn Toán tiếng Việt (lớp 1–12, đại cương) cho lớp học thêm, xuất .docx có signature giáo viên; bộ 7 file tài liệu mỗi buổi dạy Tin học (giáo án, slide .pptx, gói sản phẩm, đề luyện + đáp án, phiếu bài tập + đáp án); 9 skill: core, signature, knowledge, mcq, essay, worksheet, lesson-plan, solver-grader, it-lesson-plan.",
   "author": {
     "name": "Howl"

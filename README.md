@@ -39,7 +39,7 @@ Yêu cầu: Python ≥ 3.10; Node ≥ 18 nếu muốn cài qua `npx`. Hỗ trợ
 | Antigravity | `antigravity` | `.agents/skills/` | `~/.gemini/antigravity/skills/` |
 
 ```bash
-git clone https://scm.howlpendragon.io.vn/howls-skills/howls-teacher.git
+git clone https://github.com/howls-skills/howls-teacher.git
 cd <thư-mục-dự-án-của-bạn>      # nơi đặt tài liệu (VD: ~/Documents/Toan)
 bash ../howls-teacher/install.sh                              # hỏi agent (mặc định claude), cài deps, hỏi signature → ./howls.config.json
 bash ../howls-teacher/install.sh --agent codex --agent claude  # cài nhiều agent cùng lúc, không hỏi
@@ -55,8 +55,8 @@ bash install.sh --teacher "GV Nguyễn Văn A" --brand "LỚP TOÁN THẦY A" --
 Cách khác — cài trực tiếp bằng `npx skills` cho một agent (chỉ chép skill, không cài deps/signature):
 
 ```bash
-npx skills add https://scm.howlpendragon.io.vn/howls-skills/howls-teacher.git -a codex   # tương tác: bấm space trên header nhóm "Howls Teacher" để chọn cả bộ; đổi -a theo bảng trên (-g: user-level)
-npx skills add https://scm.howlpendragon.io.vn/howls-skills/howls-teacher.git -a codex -s howls-core howls-signature math-knowledge math-mcq math-essay math-worksheet math-lesson-plan math-solver-grader it-lesson-plan   # không tương tác
+npx skills add https://github.com/howls-skills/howls-teacher.git -a codex   # tương tác: bấm space trên header nhóm "Howls Teacher" để chọn cả bộ; đổi -a theo bảng trên (-g: user-level)
+npx skills add https://github.com/howls-skills/howls-teacher.git -a codex -s howls-core howls-signature math-knowledge math-mcq math-essay math-worksheet math-lesson-plan math-solver-grader it-lesson-plan   # không tương tác
 bash howls-teacher/install.sh --no-npx                                # rồi cài deps + signature
 ```
 
@@ -64,7 +64,7 @@ Lưu ý: `openclaw` cài vào `skills/` ở scope project — đừng chạy l�
 
 ```bash
 # Dạng Claude Code plugin (marketplace howls-skills ở repo riêng)
-claude plugin marketplace add https://scm.howlpendragon.io.vn/howls-skills/howls-skills.git
+claude plugin marketplace add https://github.com/howls-skills/howls-skills-marketplace.git
 claude plugin install howls-teacher@howls-skills
 ```
 

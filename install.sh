@@ -13,7 +13,7 @@
 #   HOWLS_PY=/đường/dẫn/python3 bash install.sh   # dùng bản Python khác (mặc định python3 trên PATH)
 #
 # Cũng chạy được qua npx skills (chỉ chép SKILL.md; vẫn cần install.sh --no-npx để cài deps + signature):
-#   npx skills add https://scm.howlpendragon.io.vn/howls-skills/howls-teacher.git -a claude-code   # tương tác: chọn header nhóm "Howls Teacher" để lấy cả bộ
+#   npx skills add https://github.com/howls-skills/howls-teacher.git -a claude-code   # tương tác: chọn header nhóm "Howls Teacher" để lấy cả bộ
 #   ... -s howls-core howls-signature math-knowledge math-mcq math-essay math-worksheet math-lesson-plan math-solver-grader it-lesson-plan   # không tương tác
 #   thêm -g nếu muốn user-level.
 # Chạy từ thư mục dự án của bạn (nơi đặt tài liệu). Chạy ngay trong thư mục repo => symlink (dev).
@@ -164,7 +164,7 @@ fi
 
 if [ "$PLUGIN" -eq 1 ] && command -v claude >/dev/null 2>&1; then
   say "Đăng ký marketplace howls-skills và cài plugin howls-teacher"
-  claude plugin marketplace add https://scm.howlpendragon.io.vn/howls-skills/howls-skills.git || true
+  claude plugin marketplace add https://github.com/howls-skills/howls-skills-marketplace.git || true
   claude plugin install howls-teacher@howls-skills || true
 fi
 
