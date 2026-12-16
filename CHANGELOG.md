@@ -2,6 +2,12 @@
 
 Format theo [Keep a Changelog](https://keepachangelog.com), version theo [Semantic Versioning](https://semver.org).
 
+## [5.0.2] - 2026-12-16
+
+### Removed
+
+- `docs/HANDOFF.md`: ghi chú bàn giao nội bộ đã cũ, chứa đường dẫn máy cá nhân. Chữ ký giáo viên vẫn nằm trong file cấu hình `howls.config.json` của từng người như trước.
+
 ## [5.0.1] - 2026-11-13
 
 ### Changed
