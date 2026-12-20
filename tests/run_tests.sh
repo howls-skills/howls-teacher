@@ -463,6 +463,53 @@ check "docx: watermark, cỡ chữ mặc định, ý ngắn xếp cột" bash -c
 ' _ "$PY" "$PKG"
 
 # ===========================================================================
+echo; echo "== 9. Xuất LaTeX/PDF (latex-export) =="
+LX="$S/latex-export/scripts"
+if command -v latexmk >/dev/null 2>&1; then
+  mkdir -p "$WORK/tex"
+  for n in worksheet exam exam_45p; do
+    check "build_tex --pdf $n.json" "$PY" "$LX/build_tex.py" "$SAMPLES_CORE/$n.json" "$WORK/tex/$n.tex" --pdf
+  done
+  check "đủ PDF: phiếu + đáp án, đề từng mã + đáp án gộp" bash -c '
+    for f in worksheet worksheet_DAP_AN exam_DE_01 exam_DE_02 exam_DAP_AN exam_45p_DE_01 exam_45p_DE_02 exam_45p_DAP_AN; do
+      [ -s "$1/$f.pdf" ] || { echo "thiếu $f.pdf"; exit 1; }
+    done
+  ' _ "$WORK/tex"
+  if command -v pdftotext >/dev/null 2>&1; then
+    check "PDF phiếu có tiêu đề và 'Bài 1'" bash -c '
+      title=$("$1" -c "import json,sys; print(json.load(open(sys.argv[1], encoding=\"utf-8\"))[\"title\"])" "$2")
+      t=$(pdftotext "$3" -)
+      echo "$t" | grep -qF "$title" || { echo "thiếu tiêu đề: $title"; exit 1; }
+      echo "$t" | grep -qF "Bài 1" || { echo "thiếu Bài 1"; exit 1; }
+    ' _ "$PY" "$SAMPLES_CORE/worksheet.json" "$WORK/tex/worksheet.pdf"
+  else
+    echo "SKIP pdftotext (chưa cài poppler)"
+  fi
+
+  inject() {  # inject <chuỗi> <json ra>: thêm chuỗi vào đề Bài 2 của worksheet.json
+    "$PY" -c 'import json, sys
+d = json.load(open(sys.argv[1], encoding="utf-8"))
+d["sections"][1]["problems"][1]["text"] += sys.argv[2]
+json.dump(d, open(sys.argv[3], "w", encoding="utf-8"), ensure_ascii=False)' "$SAMPLES_CORE/worksheet.json" "$1" "$2"
+  }
+  inject " Lãi 5% & phí_1 #2 \$3 ~ ^ {x}" "$WORK/tex/special.json"
+  check "test âm: % & _ # \$ trong đề vẫn biên dịch (thoát ký tự)" \
+    "$PY" "$LX/build_tex.py" "$WORK/tex/special.json" "$WORK/tex/special.tex" --answers none --pdf
+  inject " 𓀀" "$WORK/tex/glyph.json"
+  check "test âm: ký tự thiếu font ⇒ compile_tex lỗi, chỉ ra '% id:' của bài" bash -c '
+    "$1" "$2/build_tex.py" "$3/glyph.json" "$3/glyph.tex" --answers none >/dev/null 2>&1 || exit 1
+    if "$1" "$2/compile_tex.py" "$3/glyph.tex" >"$3/glyph.out" 2>&1; then echo "compile_tex exit 0"; exit 1; fi
+    cat "$3/glyph.out"
+    grep -q "% id: Bài 2\. (sections\[1\]\.problems\[1\])" "$3/glyph.out"
+  ' _ "$PY" "$LX" "$WORK/tex"
+  check "lesson_plan ⇒ exit 2 (chưa hỗ trợ)" bash -c '
+    "$1" "$2/build_tex.py" "$3/lesson_plan.json" "$4/lp.tex"; [ $? -eq 2 ]
+  ' _ "$PY" "$LX" "$SAMPLES_CORE" "$WORK/tex"
+else
+  echo "SKIP latex-export (chưa có latexmk — cài TinyTeX: https://yihui.org/tinytex/)"
+fi
+
+# ===========================================================================
 echo
 echo "KẾT QUẢ: $((STEPS - FAILS))/$STEPS bước đạt$([ "$FAILS" -gt 0 ] && echo " — $FAILS lỗi")"
 exit "$FAILS"

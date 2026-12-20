@@ -14,7 +14,7 @@
 #
 # Cũng chạy được qua npx skills (chỉ chép SKILL.md; vẫn cần install.sh --no-npx để cài deps + signature):
 #   npx skills add https://github.com/howls-skills/howls-teacher.git -a claude-code   # tương tác: chọn header nhóm "Howls Teacher" để lấy cả bộ
-#   ... -s howls-core howls-signature math-knowledge math-mcq math-essay math-worksheet math-lesson-plan math-solver-grader it-lesson-plan   # không tương tác
+#   ... -s howls-core howls-signature math-knowledge math-mcq math-essay math-worksheet math-lesson-plan math-solver-grader it-lesson-plan latex-export   # không tương tác
 #   thêm -g nếu muốn user-level.
 # Chạy từ thư mục dự án của bạn (nơi đặt tài liệu). Chạy ngay trong thư mục repo => symlink (dev).
 set -euo pipefail

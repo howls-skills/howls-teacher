@@ -33,7 +33,7 @@ explore → draft → check answers → approval → artifact → verify
    python scripts/build_docx.py _build/out.json out.docx   # [--answers separate|inline|none] [--config path]
    ```
    Mặc định `separate`: đáp án ra file `<tên>_DAP_AN.docx` riêng; `inline` chỉ khi thầy muốn đáp án chung file.
-6. **Verify — kiểm file và báo cáo.** `python scripts/check_docx.py out.docx --json _build/out.json`. Sản phẩm chỉ là .docx (kèm `_DAP_AN.docx`) — không xuất PDF, kể cả để verify (quy tắc: xem `references/quy-cach-tai-lieu.md §Kiểm tra sau khi dựng`); luôn nhắc thầy mở Word thật để soát. Báo: đường dẫn docx, số bài (nguồn / mới), kết quả check-json, những gì chưa duyệt. Giữ JSON trong `_build/` để sửa lại được; sửa lại vòng sau ⇒ copy JSON cũ vào `_build/v1/` trước.
+6. **Verify — kiểm file và báo cáo.** `python scripts/check_docx.py out.docx --json _build/out.json`. Sản phẩm chỉ là .docx (kèm `_DAP_AN.docx`) — không xuất PDF, kể cả để verify (quy tắc: xem `references/quy-cach-tai-lieu.md §Kiểm tra sau khi dựng`); luôn nhắc thầy mở Word thật để soát. Thầy yêu cầu rõ file .tex hoặc PDF bằng LaTeX ⇒ làm theo `../latex-export/SKILL.md` sau bước này. Báo: đường dẫn docx, số bài (nguồn / mới), kết quả check-json, những gì chưa duyệt. Giữ JSON trong `_build/` để sửa lại được; sửa lại vòng sau ⇒ copy JSON cũ vào `_build/v1/` trước.
 
 Ít bài (≤ 5) hoặc người dùng chỉ hỏi nhanh ⇒ trả lời trong chat, không cần file.
 
@@ -70,6 +70,7 @@ math-mcq             kỹ thuật soạn câu trắc nghiệm      math-essay   
 math-worksheet       lắp ráp phiếu / đề kiểm tra        math-lesson-plan  giáo án chuyên đề + phân hóa
 math-solver-grader   giải, kiểm chứng (math_verify.py), chấm, chẩn đoán lỗi
 it-lesson-plan       Tin học: bộ 7 file tài liệu mỗi buổi (giáo án · slide · sản phẩm · đề luyện + đáp án · phiếu + đáp án)
+latex-export         xuất .tex + PDF (XeLaTeX) từ cùng JSON, chỉ khi thầy yêu cầu
 ```
 
 Môn khác: tạo `skills/<mon>-knowledge/` (chương trình, cách trình bày) và `skills/<mon>-<viec>/SKILL.md` mở đầu bằng "Đọc `../howls-core/SKILL.md`"; nếu cần kiểm chứng máy thì thêm `scripts/<mon>_verify.py` với subcommand `check-json` cùng giao diện (PASS/FAIL theo nhãn bài, exit 1 khi FAIL). Schema JSON và build_docx dùng chung.

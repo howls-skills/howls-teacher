@@ -14,6 +14,7 @@ Bộ skill cho Claude Code (và mọi agent hỗ trợ [Agent Skills](https://ag
 | `math-worksheet` | Lắp ráp phiếu bài tập, BTVN, đề kiểm tra (nhiều mã đề), đề cương |
 | `math-lesson-plan` | Giáo án lý thuyết xúc tích + phiếu bài tập riêng theo từng Dạng (hoặc giáo án đầy đủ Lý thuyết · Bài tập 3 cấp khi yêu cầu), đáp án file riêng, phân hóa 3 mức |
 | `math-solver-grader` | Giải bài đúng cấp, `math_verify.py` kiểm chứng đáp án (kể cả đáp án in sẵn của tài liệu tham khảo), chấm bài từ ảnh, chẩn đoán bước sai đầu tiên, nhận xét phụ huynh |
+| `latex-export` | Chỉ khi bạn yêu cầu: xuất phiếu bài tập hoặc đề kiểm tra ra `.tex` và PDF (XeLaTeX) từ cùng JSON với bản `.docx`, đáp án file riêng, mỗi mã đề một file. Cần TinyTeX (`latexmk`, `xelatex`); không có thì các skill khác vẫn chạy bình thường |
 | `it-lesson-plan` | Tin học (Scratch, Python, Excel, PowerPoint, Word…): bộ 7 file tài liệu mỗi buổi 90 phút — giáo án 3–4 trang (1 dòng tiêu đề; Mục tiêu + Nối cầu · Tiến trình · Demo từng bước), slide 12 trang (font `slide_font`, mặc định Montserrat), gói sản phẩm `.zip` (đáp án mẫu + template trống + README có tên GV), đề luyện 16 trắc nghiệm + 3 bài thực hành + đáp án riêng (`4_DE_LUYEN.docx`, `4_DE_LUYEN_DAP_AN.docx`), phiếu 10 bài dễ → khó + đáp án riêng (`5_PHIEU_BT.docx`, `5_PHIEU_BT_DAP_AN.docx`); đọc khung chương trình từ `0_Design/` của dự án |
 
 Điểm khác các skill soạn bài chung chung:
@@ -56,7 +57,7 @@ Cách khác — cài trực tiếp bằng `npx skills` cho một agent (chỉ ch
 
 ```bash
 npx skills add https://github.com/howls-skills/howls-teacher.git -a codex   # tương tác: bấm space trên header nhóm "Howls Teacher" để chọn cả bộ; đổi -a theo bảng trên (-g: user-level)
-npx skills add https://github.com/howls-skills/howls-teacher.git -a codex -s howls-core howls-signature math-knowledge math-mcq math-essay math-worksheet math-lesson-plan math-solver-grader it-lesson-plan   # không tương tác
+npx skills add https://github.com/howls-skills/howls-teacher.git -a codex -s howls-core howls-signature math-knowledge math-mcq math-essay math-worksheet math-lesson-plan math-solver-grader it-lesson-plan latex-export   # không tương tác
 bash howls-teacher/install.sh --no-npx                                # rồi cài deps + signature
 ```
 
@@ -80,6 +81,7 @@ Trong Claude Code, nói tự nhiên:
 - "Soạn giáo án chuyên đề Chuyển động đều lớp 5 ôn hè, kèm 3 phiếu phân hóa."
 - "Chấm bài này (ảnh), chỉ ra em sai ở đâu và viết nhận xét gửi phụ huynh."
 - "Từ giờ ký tên GV Trần Thị B, thêm Zalo 0912 345 678 lên tài liệu."
+- "Xuất đề vừa soạn ra LaTeX, cho cả file .tex và PDF."
 
 Claude sẽ: explore (đọc chương trình, trích nguồn) → draft JSON → `math_verify.py check-json` + rubric → trình bản nháp chờ bạn duyệt → `build_docx.py` → `check_docx.py` → trả file `.docx` + JSON nguồn để sửa lại.
 
@@ -98,6 +100,7 @@ skills/
   math-worksheet/       SKILL.md · references/dinh-dang-de.md
   math-lesson-plan/     SKILL.md · references/{khung-giao-an,phan-hoa}.md
   math-solver-grader/   SKILL.md · references/chan-doan-loi.md · scripts/math_verify.py
+  latex-export/         SKILL.md · scripts/{build_tex,compile_tex}.py
   it-lesson-plan/      SKILL.md · references/{khung-bo-5,khung-giao-an-v2,khung-de-phieu,phong-cach-slide,san-pham-zip,scratch-assets}.md · rubric-tu-cham-tin.csv
                         scripts/{howls_pptx,scratch_blocks,check_pptx,check_zip,sb3,fetch_assets,zip_product}.py · assets/samples/
 tests/                  run_tests.sh (dựng lại toàn bộ sample + kiểm) · lint.sh (cú pháp, JSON, bất biến tài liệu, version)

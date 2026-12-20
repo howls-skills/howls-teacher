@@ -2,6 +2,19 @@
 
 Format theo [Keep a Changelog](https://keepachangelog.com), version theo [Semantic Versioning](https://semver.org).
 
+## [5.1.0] - 2026-12-20
+
+### Added
+
+- Skill `latex-export`: xuất phiếu bài tập và đề kiểm tra ra file `.tex` và PDF biên dịch bằng XeLaTeX. Skill chỉ chạy khi thầy yêu cầu rõ, sản phẩm mặc định vẫn là `.docx`.
+- `build_tex.py` dựng file `.tex` từ chính JSON trong `_build/` nên số bài, đáp án và thứ tự phương án A/B/C/D trùng bản `.docx`. Đáp án tách file `_DAP_AN.tex`, đề nhiều mã ra mỗi mã một file.
+- `compile_tex.py` biên dịch bằng `latexmk` vào thư mục build riêng, báo lỗi đầu tiên kèm vị trí bài trong JSON và coi ký tự thiếu trong font là lỗi. Tuỳ chọn `--preview` xuất ảnh PNG từng trang để soát.
+- `tests/run_tests.sh` dựng và biên dịch các sample bằng LaTeX, kèm test âm. Bước này tự bỏ qua khi máy không có `latexmk`.
+
+### Changed
+
+- `howls-core`: bước kiểm file chỉ sang `latex-export` khi thầy cần bản LaTeX.
+
 ## [5.0.2] - 2026-12-16
 
 ### Removed
