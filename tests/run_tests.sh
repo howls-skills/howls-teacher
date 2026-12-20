@@ -463,8 +463,8 @@ check "docx: watermark, cỡ chữ mặc định, ý ngắn xếp cột" bash -c
 ' _ "$PY" "$PKG"
 
 # ===========================================================================
-echo; echo "== 9. Xuất LaTeX/PDF (latex-export) =="
-LX="$S/latex-export/scripts"
+echo; echo "== 9. Đầu ra LaTeX/PDF (math-latex) =="
+LX="$S/math-latex/scripts"
 if command -v latexmk >/dev/null 2>&1; then
   mkdir -p "$WORK/tex"
   for n in worksheet exam exam_45p; do
@@ -506,7 +506,7 @@ json.dump(d, open(sys.argv[3], "w", encoding="utf-8"), ensure_ascii=False)' "$SA
     "$1" "$2/build_tex.py" "$3/lesson_plan.json" "$4/lp.tex"; [ $? -eq 2 ]
   ' _ "$PY" "$LX" "$SAMPLES_CORE" "$WORK/tex"
 else
-  echo "SKIP latex-export (chưa có latexmk — cài TinyTeX: https://yihui.org/tinytex/)"
+  echo "SKIP math-latex (chưa có latexmk — cài TinyTeX: https://yihui.org/tinytex/)"
 fi
 
 # ===========================================================================

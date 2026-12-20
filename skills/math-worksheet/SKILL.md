@@ -20,7 +20,7 @@ description: 'Dùng khi soạn hoặc chỉnh sửa phiếu bài tập, BTVN, đ
 | Đầu trang | Theo form chuẩn S-1…S-18 (`../howls-core/references/quy-cach-tai-lieu.md`). Phiếu: một tiêu đề căn giữa (`title`), dòng họ tên (`student_line` mặc định có); **không** dòng phụ đề kiểu "Toán 6 – Kết nối tri thức – Bài 9" (không đặt `subtitle`), **không** tóm tắt lý thuyết (không đặt `notes`, `problems_title`). Phiếu có cả trắc nghiệm và tự luận ⇒ hai mục `A. Trắc nghiệm` / `B. Tự luận` bằng khoá section `part`, các Dạng là mục con (`../howls-core/references/schema.md` § `part`). Đề kiểm tra: tiêu đề · mã đề (nếu nhiều mã: `ĐỀ LẺ (Mã đề 01)`) · thời gian · Họ tên/Điểm (không có dòng môn); **không ghi tên chương/bài/phạm vi**; tự luận `Bài 1 (2đ):` + dòng chấm; TN có dòng "Chọn chữ cái … (N câu × p điểm = X điểm)" — script tự lo khi có `points`/`points_each` |
 | Nguồn | **3 bậc, hết bậc trên mới xuống bậc dưới** (chi tiết: `../howls-core/references/nguyen-tac-ra-de.md` §1): ① tài liệu thầy đưa (đề mẫu, phiếu cũ, tài liệu tham khảo) — giữ nguyên văn, `source: "mau"` + `source_ref`; ② bài SGK — giữ dạng, cách hỏi, ngữ cảnh, **chỉ thay số liệu**, `source: "moi"` + `source_ref: "SGK … – tr. N – Bài X (đã thay số)"`; ③ tự soạn — ngữ cảnh cụ thể, **bắt buộc trình preview để thầy duyệt** (bỏ qua chỉ khi thầy nói rõ làm luôn). Thầy bảo giữ nguyên bài SGK ⇒ coi là bậc ① |
 
-Chỉ hỏi khi thiếu thứ không đoán được; gộp thành một câu.
+Chỉ hỏi khi thiếu thứ không đoán được; gộp thành một câu. Thầy muốn đầu ra LaTeX (.tex + PDF) thay cho .docx ⇒ soạn như skill này, dựng file theo `../math-latex/SKILL.md`.
 
 ## Soạn (draft)
 

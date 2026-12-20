@@ -2,6 +2,15 @@
 
 Format theo [Keep a Changelog](https://keepachangelog.com), version theo [Semantic Versioning](https://semver.org).
 
+## [6.0.0] - 2026-12-21
+
+### Changed
+
+- **Skill `latex-export` đổi tên thành `math-latex`** và đổi vai trò: từ "xuất tài liệu có sẵn" thành skill soạn phiếu bài tập và đề kiểm tra với đầu ra LaTeX. Khi thầy muốn LaTeX, tài liệu được soạn theo đúng quy trình của `math-worksheet` (explore → JSON → check-json → duyệt), sau đó dựng `.tex` và PDF thay cho `.docx`.
+- `math-latex` vẫn chuyển được phiếu hoặc đề đã soạn (JSON trong `_build/`) sang `.tex` mà không soạn lại nội dung.
+- `howls-core` và `math-worksheet` chỉ sang `math-latex` ở bước dựng file khi thầy muốn đầu ra LaTeX. Đầu ra mặc định vẫn là `.docx`.
+- Cài bằng `npx skills ... -s` cần đổi tên skill trong lệnh từ `latex-export` sang `math-latex`.
+
 ## [5.1.0] - 2026-12-20
 
 ### Added
