@@ -2,6 +2,12 @@
 
 Format theo [Keep a Changelog](https://keepachangelog.com), version theo [Semantic Versioning](https://semver.org).
 
+## [6.0.1] - 2026-12-28
+
+### Fixed
+
+- `export_pdf.sh` không còn làm Word bật hộp thoại "Grant File Access" khi xuất PDF. Script chép `.docx` vào thư mục riêng của Word (`~/Library/Containers/com.microsoft.Word/Data/howls-tmp/`), mở bản sao rồi xoá bản sao sau khi xuất xong.
+
 ## [6.0.0] - 2026-12-21
 
 ### Changed

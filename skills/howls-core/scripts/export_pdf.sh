@@ -1,20 +1,23 @@
 #!/bin/zsh
 # Xuất PDF từ .docx bằng Microsoft Word qua AppleScript (macOS).
 # Dùng: export_pdf.sh in.docx [out.pdf]     (mặc định out = cùng tên, đuôi .pdf, cạnh file docx)
-# - Word sandbox chỉ đọc được file trong /private/tmp ⇒ copy docx vào /private/tmp/howls-pdf/ rồi copy PDF về.
+# - Word chạy sandbox: mở file ngoài container sẽ bật hộp thoại "Grant File Access" ⇒ copy docx vào
+#   container của Word, mở bản sao, copy PDF về rồi xoá bản sao.
 # - Không quit Word (người dùng có thể đang mở tài liệu khác). Lần `open` đầu có thể AppleEvent timeout (-1712)
 #   nhưng tài liệu đã mở ⇒ thử lại `save as` theo tên tài liệu.
 # Exit: 0 xong · 1 lỗi tham số/xuất · 2 không có Microsoft Word.
 set -u
-SRC="${1:-}"; [ -z "$SRC" ] && { sed -n 2,7p "$0"; exit 1; }
+SRC="${1:-}"; [ -z "$SRC" ] && { sed -n 2,8p "$0"; exit 1; }
 [ -f "$SRC" ] || { echo "Không thấy $SRC" >&2; exit 1; }
 DST="${2:-${SRC%.docx}.pdf}"
 if ! mdfind "kMDItemCFBundleIdentifier == 'com.microsoft.Word'" 2>/dev/null | grep -q . && [ ! -d "/Applications/Microsoft Word.app" ]; then
   echo "Không có Microsoft Word: mở $SRC bằng Word/LibreOffice rồi File → Save As → PDF." >&2; exit 2
 fi
-TMPD=/private/tmp/howls-pdf; mkdir -p "$TMPD"
+TMPD="$HOME/Library/Containers/com.microsoft.Word/Data/howls-tmp"
+mkdir -p "$TMPD" || { echo "Không ghi được vào $TMPD — mở Word một lần rồi chạy lại." >&2; exit 1; }
 BASE="$(basename "${SRC%.docx}")"
-cp "$SRC" "$TMPD/$BASE.docx"; rm -f "$TMPD/$BASE.pdf"
+trap 'rm -f "$TMPD/$BASE.docx" "$TMPD/$BASE.pdf"' EXIT
+cp "$SRC" "$TMPD/$BASE.docx" || exit 1; rm -f "$TMPD/$BASE.pdf"
 osascript - "$TMPD/$BASE.docx" "$TMPD/$BASE.pdf" "$BASE.docx" <<'AS' 2>&1 | grep -v "^$" || true
 on run argv
   set srcPath to item 1 of argv
@@ -23,7 +26,7 @@ on run argv
   with timeout of 300 seconds
     tell application "Microsoft Word"
       try
-        open (POSIX file srcPath)
+        open file name srcPath
       end try
       -- Word khởi động lần đầu chậm: `open` trả về trước khi tài liệu được đăng ký ⇒ chờ tối đa 90 s
       repeat 90 times
